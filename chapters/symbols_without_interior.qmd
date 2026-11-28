@@ -2,11 +2,15 @@
 status: definitive
 ---
 
+>*[t]hese semantic aspects of communication are irrelevant to the engineering problem.*
+>
+>*Claude Shannon,  A Mathematical Theory of Communication, 1948*
+
 # Symbols Without Interior {#sec-ch-symbols-without-interior}
 
-In 1948, Claude Shannon defined information as the reduction of uncertainty, measured in bits [@shannon1948mathematical]. But Shannon drew a deliberate boundary: "[t]hese semantic aspects of communication are irrelevant to the engineering problem." A bit is a unit of uncertainty, not of meaning. By conscious choice, he separated the syntactic from the semantic aspects of communication.
+In 1948, Claude Shannon defined information as the reduction of uncertainty, measured in bits [@shannon1948mathematical]. But Shannon drew a deliberate boundary. A bit is a unit of uncertainty, not of meaning. By conscious choice, he separated the syntactic from the semantic aspects of communication.
 
-This chapter asks why symbols alone cannot do the job, before any vector is built. We start with what Shannon and Chomsky left out, symbols with no interior; we then see a table of one-hot symbols hit a geometric wall, the orthogonal catastrophe, and a first way out of it, the room that high dimensions have for exponentially many nearly orthogonal directions; and we see Rice's theorem put exact meaning out of reach even for programs. If exact meaning is out of reach, similarity must be graded, which is what @sec-ch-meaning-as-likeness builds. The chapter closes with what we would like from a technology of meaning, and the four tests, spread over the three Parts of the book, that turn that wish into questions a small experiment can answer.
+This chapter asks why symbols alone cannot represent meaning. We start with what Shannon and Chomsky left out, symbols with no interior. We then see how a table of one-hot vectors representing symbols hit a geometric wall, the orthogonal catastrophe. And finally, Rice's theorem puts exact meaning out of reach even for programs, symbolic expressions with specific meaning. If exact meaning is out of reach, meaning perhaps can be approximatedas vectors and higher order mathemaical objects, embedding spaces, as we will explore in later chapters. The chapter concludes with four thought experiments about what these representations should aim for and what questions they should answer.
 
 ## Shannon's Information Theory {#sec-shannon-information-theory}
 
