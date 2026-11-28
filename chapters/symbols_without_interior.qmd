@@ -14,9 +14,7 @@ This chapter asks why symbols alone cannot represent meaning. We start with what
 
 ## Shannon's Information Theory {#sec-shannon-information-theory}
 
-Shannon measured the information of a message by its surprise. A message with probability $p$ carries $-\log_2 p$ bits of surprisal. Near-certain messages ($p \approx 1$) tell us almost nothing, while rare ones ($p \approx 0$) are highly informative. The *entropy* of a source is the average of this surprisal.
-
-For a binary source that emits a one with probability $p$ and a zero with probability $1-p$, the average surprisal or entropy is:
+Shannon measured the information of a message by its surprise. A message with probability $p$ carries $-\log_2 p$ bits of surprisal. Near-certain messages ($p \approx 1$) tell us almost nothing, while rare ones ($p \approx 0$) are highly informative. The *entropy* of a source is the average of this surprisal. For example, for a binary source that emits a one with probability $p$ and a zero with probability $1-p$, the average surprisal or entropy is:
 
 $$
 H_b(p) = -p \log_2 p - (1-p)\log_2(1-p),
@@ -40,9 +38,9 @@ Consider a faulty sensor that outputs a one with probability $p=0.99$ (see @tbl-
 
 Entropy is more than a measure of uncertainty. Shannon proved in the same foundational paper that it is also the limit of lossless compression. A source that emits independent symbols with entropy $H$ bits per symbol can be encoded, on average, in about $H$ bits per symbol, and no code can do better. For the faulty sensor with $p=0.99$, a complete log of 10,000 readings occupies 10,000 bits, but the entropy of the whole log is only $10{,}000 \times 0.081 \approx 810$ bits, which tells us that, in principle, we could reduce the storage by a factor of around 12. The savings come from giving frequent outcomes short codewords and rare ones long codewords, so that the length of each codeword approaches its surprisal. Long runs of ones become almost free, and the occasional zero pays for its surprise. Optimal coding techniques like Huffman and arithmetic coding, the engines inside every compressor, are practical ways of approaching this limit.
 
-This gives entropy two readings that turn out to be the same: the average surprise of a source, and the minimum number of bits needed to describe it. This also connects compression with prediction. A good compressor is a good statistical model of its source, because the better we predict the next symbol, the shorter the code we can assign to it. We will see this identity again later in this chapter, when cross-entropy becomes the training loss function of neural networks.
+This gives entropy two readings that turn out to be the same: the average surprise of a source, and the minimum number of bits needed to describe it. This also connects compression with prediction. A good compressor is a good statistical model of its source, because the better we predict the next symbol, the shorter the code we can assign to it. We will see this identity during the rest of the book, when cross-entropy becomes the training loss function of neural networks.
 
-Notice that the compressor needed to know the probabilities of the sensor, and nothing else. It never asked what a one represents, whether a temperature, a heartbeat or a coin flip. Shannon's theory is complete at that level, and the next section examines why that is both its strength and its boundary.
+Notice that the compressor needs to know the probabilities of the sensor, and nothing else. It never asked what a one represents, whether a temperature, a heartbeat or a coin flip. Shannon's theory has a limit scope with respect to information, but it is also, both its strength and its boundary.
 
 
 ::: {.questions}
