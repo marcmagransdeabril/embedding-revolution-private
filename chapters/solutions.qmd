@@ -200,7 +200,7 @@ solutions there; `make validate` fails if this file is out of date.
        ##z  2480     ##v  2615       !   999   [SEP]   102
     ```
 
-    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of $\mathbf{E}$, the product $\mathbf{o}_i^	op \mathbf{E}$ of this section.
+    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of $\mathbf{E}$, the product $\mathbf{o}_i^\top \mathbf{E}$ of this section.
 
     `[CLS]` and `[SEP]` mark the beginning and the end of the phrase. A model receives tensors of a fixed length, so it must know where the symbols stop and the padding starts. In a generative model, stopping becomes one more symbol to predict, with its own probability, like the next word in Shannon's text generation.
 
