@@ -68,9 +68,31 @@ The statistic for this third test is the probability that a randomly chosen syno
 
 ![Percentage of the five nearest neighbours that two spaces have in common, in each frequency band (band 0 holds the 3,000 most frequent words, band 9 the 3,000 rarest; the numbers under each band are its range of word ranks, in thousands). Bootstrap 95% interval over words shown.](../figures/meaning_as_likeness/gallery_overlap.png){#fig-gallery-overlap width=100%}
 
-The answer to Q1 is in the box at the end of the chapter (@sec-likeness-answer).
+::: {.test-answer #a-likeness-1}
+**ANSWER Q1. Do the neighbours of random words look alike within and between spaces?** Yes, but "alike" is several relations, not only similarity, and the two spaces share half of the neighbours of frequent words and a fifth of those of rare ones.
+:::
 
 The gallery showed that near words are related in several ways, not just as synonyms sharing the meaning (forms of one word, words of one field, opposites). The cosine does not and cannot indicate which relation holds, which leads to the next section and to the questions that the chapter hands on (which relation holds between two near items, @sec-ch-meaning-as-difference, and whether context can disentangle the relations that one nearness mixes, @sec-ch-meaning-in-context).
+
+::: {.questions}
+1. Classify as similar, related or associated the pairs dog and puppy, dog and bark, and bee and honey. Is any of them related and not similar?
+
+2. Why must the neighbours of a word be compared with random words of the same frequency band?
+
+3. What does a judge made of WordNet not see?
+
+4. Draw a few words at random in each of ten frequency bands, list their top-5 neighbours in the PPMI-SVD and SGNS spaces, and print the overlap per band. Which band disagrees most?
+:::
+
+::: {.answers}
+1. Dog and puppy are similar, and therefore related, and also associated. Dog and bark are related and associated and not similar, since a bark is not like a dog. Bee and honey are associated, and related, and not similar. Yes: dog and bark, and bee and honey, are related and not similar.
+
+2. Frequency changes the vector, the norm and the neighbours of a word, so a control of random words of another band would differ for that reason alone.
+
+3. The judge only knows lexical relations. `pianist` near `violin` is "neither" in WordNet and alike to a reader, WordNet labels antonyms and does not decide that they are not alike, and it covers fewer rare words and proper nouns, so "neither" mixes "unrelated" with "not covered".
+
+4. Draw the words with `numpy.random.default_rng(0)` inside each band (only for display; the statistics use all pairs), rank the others by cosine by the cosine of the two vectors, and compute the overlap of the two lists of five. The overlap is largest for frequent words and smallest for rare ones, whose counts are small: 49% in band 0 and 19% in band 9 (@fig-gallery-overlap).
+:::
 
 ## Which Relations Does Nearness Tell Apart? {#sec-likeness-relation-split .definitive}
 
@@ -92,9 +114,31 @@ Two additional internal consistency checks agree with the results of this second
 
 *The third test asks whether the two losses agree.* The Spearman correlation of their eight values of the second test is 1.00 [0.98, 1.00], and both give the same order of the relations.
 
-The answer to Q2 is in the box at the end of the chapter (@sec-likeness-answer).
+::: {.test-answer #a-likeness-2}
+**ANSWER Q2. Which relations does nearness tell apart?** In two static word spaces on text8, every relation that a judge names is nearer than pairs with no relation, and both losses give the same order of the relations: forms of one word first, then derived forms, antonyms and the encyclopedic relations, then meronyms, synonyms, hypernyms and co-hyponyms. For synonym, hypernym and co-hyponym the trace is the weakest of the eight, since their distributions overlap with those of random pairs, although still well above chance (0.82, 0.78 and 0.72 in PPMI-SVD).
+:::
 
 Nearness carries every relation tested, but synonym, hypernym and co-hyponym show the weakest trace. However, what a single distance cannot do is say which relation holds, since it is one number per pair and one number cannot tell innumerable kinds of relation apart, which is why a space has many dimensions. Which relation holds between two near items is the goal of @sec-ch-meaning-as-difference, and whether context can separate what a static space mixes is the one of @sec-ch-meaning-in-context. The next section looks at the other end of the cosine. If every relation leaves a trace among near pairs, a relation could still be what keeps two words apart, and Q3 asks whether any relation is associated with far apart pairs (@sec-likeness-relations-far).
+
+::: {.questions}
+1. The probability that a pair of inflection is nearer than a pair of no relation is 0.96. Why can the reader not infer the relation from the distance?
+
+2. Co-hyponyms, two words with the same parent, are the commonest relation (384,411 pairs) but have the weakest trace in nearness. Why might a relation that holds for so many pairs be hard to see in a space built from company?
+
+3. Suppose a space put every pair of every relation above every pair of no relation. What would the probability of the second test be for each relation, and would the figure then tell the relations apart?
+
+4. Reproduce @fig-relation-collapse-neighbours: label the neighbours of every word, by rank, with each WordNet relation that they hold (inflection, derivation, synonym, antonym, hypernym, meronym, co-hyponym, and the encyclopedic relation of BATS), and draw the share that holds at least one and the share, among those whose two words WordNet holds, that holds none. In a few sentences, say what the two panels show and what the share at rank 1 means for the reading of a near pair.
+:::
+
+::: {.answers}
+1. The 0.96 says that the cosines of inflection pairs are mostly above those of pairs of no relation, and not which relation holds. The cosines of the other relations, from 0.72 to 0.94 in the same terms, overlap with it and with each other, so a cosine of a given size is compatible with several relations. One number per pair cannot tell innumerable kinds of relation apart, which is why a space has many dimensions.
+
+2. Two siblings, such as `dog` and `wolf`, share a parent in the dictionary's hierarchy, and a parent is not something that the text shows. Two words of one kind can be used in very different contexts, and a vector that serves all the senses of a word may blur the one that makes it a sibling. A relation that the dictionary draws for many pairs is then diffuse in company.
+
+3. The probability would be 1 for every relation. That would show that every relation leaves a trace, and still not tell the relations apart, since they could all lie in the same range of cosines. The probability against pairs of no relation measures a trace and not a separation between relations.
+
+4. The script `relation_collapse.py` draws it from the labels of the neighbours (`figures.neighbours`). The left panel falls from about 23% and 25% at rank 1 to 0.5% at ranks 500 to 1,000, and the right panel rises from 56% [55%, 57%] (PPMI-SVD) and 55% [54%, 56%] (SGNS) of the nearest neighbours that carry no relation to 79% at ranks 3 and 4 and 99% at ranks 500 to 1,000. The nearer a neighbour is, the more likely that a dictionary names the relation, but even the nearest one is unnamed in more than half of the cases, so near does not say that a named relation holds. The curves of the two spaces almost coincide.
+:::
 
 ## Is Any Relation Associated with Far Pairs? {#sec-likeness-relations-far .definitive}
 
@@ -135,74 +179,30 @@ The test takes five kinds of pair, all of two WordNet words, drawn uniformly and
 
 : The canonical names given to at least 15 pairs of the far pairs (2,000) and the random pairs with no relation (2,000) together. {#tbl-relation-far-names}
 
-The answer to Q3 is in the box at the end of the chapter (@sec-likeness-answer).
-
 The answer would change with another reader, another text or another loss. It cannot exclude a relation that covers less than about 0.15% of the far pairs (3 pairs of 2,000). It says nothing of the pairs that only one space puts far apart, which are most of those below the cut in each space (the other 93%): whether they are far because of the pair or because of the space is the question of @sec-ch-meaning-as-arrangement.
 
-<!-- salvaged from chapters/properties_of_meaning.qmd (snapshot: embedding-technologies-stubs-v2/properties_of_meaning.qmd), section sec-prop-nearness -->
-
-## Nearness Is Likeness {#sec-prop-nearness}
-
-## Question and Answer {#sec-likeness-answer}
-
-::: {.test-answer #a-likeness}
-**ANSWER. What can a distance between static vectors say about likeness?**
-
-*Q1, the gallery.* Yes, but "alike" is several relations, not only similarity, and the two spaces share half of the neighbours of frequent words and a fifth of those of rare ones.
-
-*Q2, the relations.* In two static word spaces on text8, every relation that a judge names is nearer than pairs with no relation, and both losses give the same order of the relations: forms of one word first, then derived forms, antonyms and the encyclopedic relations, then meronyms, synonyms, hypernyms and co-hyponyms. For synonym, hypernym and co-hyponym the trace is the weakest of the eight, since their distributions overlap with those of random pairs, although still well above chance (0.82, 0.78 and 0.72 in PPMI-SVD).
-
-*Q3, the far pairs.* No. In two static word spaces on text8, an open reader names a relation for 4.6% [3.8%, 5.5%] of the pairs that both spaces put far apart and that no dictionary names, against 10.5% [9.1%, 11.9%] of the random pairs with no relation: far pairs have fewer relations than ordinary unrelated pairs, not more. Every relation of meaning or of use that it names is between 2.6 and 4.5 times rarer among far pairs, and only the relation of spelling is as frequent (0.93 [0.54, 1.54]). The same reader names a relation for 73.5% of the near pairs and for 69% to 100% of the pairs of each known relation, so its silence on far pairs is not a habit.
+::: {.test-answer #a-likeness-3}
+**ANSWER Q3. Is any relation associated with far pairs?** No. In two static word spaces on text8, an open reader names a relation for 4.6% [3.8%, 5.5%] of the pairs that both spaces put far apart and that no dictionary names, against 10.5% [9.1%, 11.9%] of the random pairs with no relation: far pairs have fewer relations than ordinary unrelated pairs, not more. Every relation of meaning or of use that it names is between 2.6 and 4.5 times rarer among far pairs, and only the relation of spelling is as frequent (0.93 [0.54, 1.54]). The same reader names a relation for 73.5% of the near pairs and for 69% to 100% of the pairs of each known relation, so its silence on far pairs is not a habit. The answer holds for one reader, and it cannot exclude a relation that covers less than about 0.15% of the far pairs.
 :::
 
-*In one sentence:* a distance between static vectors says that some relation of company holds, and which relations leave a trace is a finding; it cannot say which relation, and what it says about far pairs is little.
-
-*Next:* a near pair says that some relation holds and not which one, so how is the step from one meaning to another, a difference, built (@sec-ch-meaning-as-difference)?
-
-## Exercises {#sec-likeness-exercises}
-
-Seven questions to think over or look up, and three to reproduce.
-
 ::: {.questions}
-1. Classify as similar, related or associated the pairs dog and puppy, dog and bark, and bee and honey. Is any of them related and not similar?
+1. Why is the share of far pairs with a relation compared with that of random pairs with no relation, and not with that of the known pairs?
 
-2. Why must the neighbours of a word be compared with random words of the same frequency band?
-
-3. What does a judge made of WordNet not see?
-
-4. The probability that a pair of inflection is nearer than a pair of no relation is 0.96. Why can the reader not infer the relation from the distance?
-
-5. Co-hyponyms, two words with the same parent, are the commonest relation (384,411 pairs) but have the weakest trace in nearness. Why might a relation that holds for so many pairs be hard to see in a space built from company?
-
-6. Suppose a space put every pair of every relation above every pair of no relation. What would the probability of the second test be for each relation, and would the figure then tell the relations apart?
-
-7. Why is the share of far pairs with a relation compared with that of random pairs with no relation, and not with that of the known pairs?
-
-8. Draw a few words at random in each of ten frequency bands, list their top-5 neighbours in the PPMI-SVD and SGNS spaces, and print the overlap per band. Which band disagrees most?
-
-9. Reproduce @fig-relation-collapse-neighbours: label the neighbours of every word, by rank, with each WordNet relation that they hold (inflection, derivation, synonym, antonym, hypernym, meronym, co-hyponym, and the encyclopedic relation of BATS), and draw the share that holds at least one and the share, among those whose two words WordNet holds, that holds none. In a few sentences, say what the two panels show and what the share at rank 1 means for the reading of a near pair.
-
-10. Compute, for PPMI-SVD and SGNS, the share of the pairs below the 1st percentile of the cosine of the pairs of two WordNet words with none of the eight relations that are also below it in the other space.
+2. Compute, for PPMI-SVD and SGNS, the share of the pairs below the 1st percentile of the cosine of the pairs of two WordNet words with none of the eight relations that are also below it in the other space.
 :::
 
 ::: {.answers}
-1. Dog and puppy are similar, and therefore related, and also associated. Dog and bark are related and associated and not similar, since a bark is not like a dog. Bee and honey are associated, and related, and not similar. Yes: dog and bark, and bee and honey, are related and not similar.
+1. The known pairs were chosen because they hold a relation, so the reader finds one in 94% of them whatever it does with far pairs. A far pair is chosen for its cosine and not for a relation, so what it shows only means something against pairs that were not chosen for a relation either, and a reader finds one in 10.5% of those.
 
-2. Frequency changes the vector, the norm and the neighbours of a word, so a control of random words of another band would differ for that reason alone.
-
-3. The judge only knows lexical relations. `pianist` near `violin` is "neither" in WordNet and alike to a reader, WordNet labels antonyms and does not decide that they are not alike, and it covers fewer rare words and proper nouns, so "neither" mixes "unrelated" with "not covered".
-
-4. The 0.96 says that the cosines of inflection pairs are mostly above those of pairs of no relation, and not which relation holds. The cosines of the other relations, from 0.72 to 0.94 in the same terms, overlap with it and with each other, so a cosine of a given size is compatible with several relations. One number per pair cannot tell innumerable kinds of relation apart, which is why a space has many dimensions.
-
-5. Two siblings, such as `dog` and `wolf`, share a parent in the dictionary's hierarchy, and a parent is not something that the text shows. Two words of one kind can be used in very different contexts, and a vector that serves all the senses of a word may blur the one that makes it a sibling. A relation that the dictionary draws for many pairs is then diffuse in company.
-
-6. The probability would be 1 for every relation. That would show that every relation leaves a trace, and still not tell the relations apart, since they could all lie in the same range of cosines. The probability against pairs of no relation measures a trace and not a separation between relations.
-
-7. The known pairs were chosen because they hold a relation, so the reader finds one in 94% of them whatever it does with far pairs. A far pair is chosen for its cosine and not for a relation, so what it shows only means something against pairs that were not chosen for a relation either, and a reader finds one in 10.5% of those.
-
-8. Draw the words with `numpy.random.default_rng(0)` inside each band (only for display; the statistics use all pairs), rank the others by cosine by the cosine of the two vectors, and compute the overlap of the two lists of five. The overlap is largest for frequent words and smallest for rare ones, whose counts are small: 49% in band 0 and 19% in band 9 (@fig-gallery-overlap).
-
-9. The script `relation_collapse.py` draws it from the labels of the neighbours (`figures.neighbours`). The left panel falls from about 23% and 25% at rank 1 to 0.5% at ranks 500 to 1,000, and the right panel rises from 56% [55%, 57%] (PPMI-SVD) and 55% [54%, 56%] (SGNS) of the nearest neighbours that carry no relation to 79% at ranks 3 and 4 and 99% at ranks 500 to 1,000. The nearer a neighbour is, the more likely that a dictionary names the relation, but even the nearest one is unnamed in more than half of the cases, so near does not say that a named relation holds. The curves of the two spaces almost coincide.
-
-10. The script `relation_unlabelled.py` does it when it draws the sample. The cut is the 1st percentile of the 174.7 million pairs of two WordNet words with none of the eight relations, at -0.096 in PPMI-SVD and -0.103 in SGNS, with 1,690,956 and 1,705,489 pairs below it. 111,332 pairs are below it in both, 6.6% and 6.5% of each, so the two spaces agree on very little of what is far.
+2. The script `relation_unlabelled.py` does it when it draws the sample. The cut is the 1st percentile of the 174.7 million pairs of two WordNet words with none of the eight relations, at -0.096 in PPMI-SVD and -0.103 in SGNS, with 1,690,956 and 1,705,489 pairs below it. 111,332 pairs are below it in both, 6.6% and 6.5% of each, so the two spaces agree on very little of what is far.
 :::
+
+## Nearness Is Likeness {#sec-prop-nearness}
+
+::: {.test-answer #a-likeness}
+**ANSWER. What can a distance between static vectors say about likeness?** It says that some relation of company holds between two words, and it cannot say which one. In two static word spaces on text8, with one seed each and one reader, the three tests found it in three steps. The nearest neighbours of a word look alike, but "alike" covers forms of one word, words of one field and even opposites (Q1). Every relation that a judge names leaves a trace, in the same order for both losses, and the weakest traces are those of synonym, hypernym and co-hyponym, so a cosine of a given size fits several relations (Q2). The far end says less than the near end. Far pairs hold fewer relations than pairs chosen at random, so a far cosine is a sign of less relation and not of a contrary one, and the test cannot exclude a rare relation (Q3).
+:::
+
+For the Ultimate Librarian this is the first piece. A librarian that ranks by nearness returns things that are related to the query, and it cannot be told which of the relations the reader meant. For a rare word, what it returns depends on the space, since the two spaces agree on a fifth of the neighbours. Whether that nearness survives another seed, another loss or another text is out of reach here and is taken up in @sec-ch-meaning-as-arrangement. Whether a word keeps its nearness when its context changes is taken up in @sec-ch-meaning-in-context.
+
+*Next:* a near pair says that some relation holds and not which one, and opposites came out nearer than synonyms, so how is the step from one meaning to another, a difference, built (@sec-ch-meaning-as-difference)?
