@@ -93,7 +93,7 @@ solutions there; `make validate` fails if this file is out of date.
                return False  # one letter ran out before the others
    ```
 
-   The script `chomsky_anbncn.py` checks it against the definition on every string of up to nine letters. The program never leaves the input. It overwrites cells and keeps a constant number of variables, which is exactly what a linear-bounded automaton may do. The stack-based solution fails because the stack is consumed. Pushing the `a`'s and popping one per `b` matches the first two counts, but when the `b`'s are done the stack is empty and nothing is left to compare the `c`'s with. The adapted program accepts $a^n b^n c^m$ for every $m$, for example `aabbccccc`, so it recognizes the context-free language $\{a^n b^n c^*\}$ and not the context-sensitive one. That no pushdown automaton can do better is proved by the pumping lemma for context-free languages.
+   The script `chomsky_anbncn.py` checks it against the definition on every string of up to nine letters. The program never leaves the input. It overwrites cells and keeps a constant number of variables, which is exactly what a linear-bounded automaton may do. The stack-based solution fails because the stack is consumed. Pushing the `a`'s and popping one per `b` matches the first two counts, but when the `b`'s are done the stack is empty and nothing is left to compare the `c`'s with. The adapted program accepts $a^n b^n c^m$ for every $m$, for example `aabbccccc`, so it recognizes the context-free language $\{a^n b^n c^*\}$ and not the context-sensitive one.
 
 8. The interpreter needs a program counter, a tape that grows on demand, and a table of matching brackets:
 
@@ -200,7 +200,7 @@ solutions there; `make validate` fails if this file is out of date.
        ##z  2480     ##v  2615       !   999   [SEP]   102
     ```
 
-    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of $\mathbf{E}$, the product $\mathbf{o}_i^\top \mathbf{E}$ of this section.
+    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of a matrix of vectors, since multiplying a one-hot vector by a matrix returns one of its rows, the pointer into a table described earlier in this section.
 
     `[CLS]` and `[SEP]` mark the beginning and the end of the phrase. A model receives tensors of a fixed length, so it must know where the symbols stop and the padding starts. In a generative model, stopping becomes one more symbol to predict, with its own probability, like the next word in Shannon's text generation.
 

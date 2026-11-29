@@ -40,7 +40,7 @@ Entropy is more than a measure of uncertainty. Shannon proved in the same founda
 
 This gives entropy two readings that turn out to be the same: the average surprise of a source, and the minimum number of bits needed to describe it. This also connects compression with prediction. A good compressor is a good statistical model of its source, because the better we predict the next symbol, the shorter the code we can assign to it. We will see this identity during the rest of the book, when cross-entropy becomes the training loss function of neural networks.
 
-Notice that the compressor needs to know the probabilities of the sensor, and nothing else. It never asked what a one represents, whether a temperature, a heartbeat or a coin flip. Shannon's theory has a limit scope with respect to information, but it is also, both its strength and its boundary.
+Notice that the compressor needs to know the probabilities of the sensor, and nothing else. It never asked what a one represents, whether a temperature, a heartbeat or a coin flip. Shannon's theory has a limited scope with respect to information, and that is both its strength and its boundary.
 
 
 ::: {.questions}
@@ -133,7 +133,7 @@ while n != 1:
     n = n // 2 if n % 2 == 0 else 3 * n + 1
 ```
 
-Its syntax, meaning whether the text is a well-formed program, is a question for the parser. The parser must check, for instance, that brackets and blocks are properly nested, which needs the stack of a pushdown automaton, so it sits one step above the bottom. The grammar is written in Backus–Naur form, and parsing is decidable and fast. The parser always finishes, and it never needs to run the program. Its runtime behaviour, meaning what happens when the program runs, can also be turned into a question about sets of strings, for example the set of all programs that eventually stop. This is a language just like the set of well-formed programs, and we can ask which machine recognizes it. A parser is not enough, because whether a program stops is not visible in its text.
+Its syntax, meaning whether the text is a well-formed program, is a question for the parser. The parser must check, for instance, that brackets and blocks are properly nested, which needs the stack of a pushdown automaton, so it sits one step above the bottom. Parsing is decidable and fast. The parser always finishes, and it never needs to run the program. Its runtime behaviour, meaning what happens when the program runs, can also be turned into a question about sets of strings, for example the set of all programs that eventually stop. This is a language just like the set of well-formed programs, and we can ask which machine recognizes it. A parser is not enough, because whether a program stops is not visible in its text.
 
 For example, does the loop above, which iterates the Collatz map, stop for every positive starting number? As of 2026, nobody knows, and reading the program text does not tell. The only general way is to run the program and wait. A Turing machine can do exactly that, by simulating the program step by step, and it answers yes if the program stops. If the program never stops, the machine runs forever and never answers no. No weaker machine recognizes this language, because simulating an arbitrary program requires an unbounded memory and arbitrary computation. General-purpose languages are Turing complete, so this aspect sits at the very top. The same program text therefore belongs to two language classes: the set of well-formed programs, which is close to context-free, and the set of programs that stop, which only a Turing machine can recognize.
 
@@ -194,7 +194,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
                return False  # one letter ran out before the others
    ```
 
-   The script `chomsky_anbncn.py` checks it against the definition on every string of up to nine letters. The program never leaves the input. It overwrites cells and keeps a constant number of variables, which is exactly what a linear-bounded automaton may do. The stack-based solution fails because the stack is consumed. Pushing the `a`'s and popping one per `b` matches the first two counts, but when the `b`'s are done the stack is empty and nothing is left to compare the `c`'s with. The adapted program accepts $a^n b^n c^m$ for every $m$, for example `aabbccccc`, so it recognizes the context-free language $\{a^n b^n c^*\}$ and not the context-sensitive one. That no pushdown automaton can do better is proved by the pumping lemma for context-free languages.
+   The script `chomsky_anbncn.py` checks it against the definition on every string of up to nine letters. The program never leaves the input. It overwrites cells and keeps a constant number of variables, which is exactly what a linear-bounded automaton may do. The stack-based solution fails because the stack is consumed. Pushing the `a`'s and popping one per `b` matches the first two counts, but when the `b`'s are done the stack is empty and nothing is left to compare the `c`'s with. The adapted program accepts $a^n b^n c^m$ for every $m$, for example `aabbccccc`, so it recognizes the context-free language $\{a^n b^n c^*\}$ and not the context-sensitive one.
 
 3. The interpreter needs a program counter, a tape that grows on demand, and a table of matching brackets:
 
@@ -366,7 +366,7 @@ But why do we need geometry at all to represent meaning? We could keep the symbo
        ##z  2480     ##v  2615       !   999   [SEP]   102
     ```
 
-    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of $\mathbf{E}$, the product $\mathbf{o}_i^\top \mathbf{E}$ of this section.
+    The numbers are the indices of the one-hot vectors. `dawn` is the entry 6440 of a vocabulary of 30,522, so its vector has a single 1 in that position. Like the order in @tbl-one-hot, the ids are arbitrary: 6440 is no closer to 6441 than to 100. A model uses the id to select a row of a matrix of vectors, since multiplying a one-hot vector by a matrix returns one of its rows, the pointer into a table described earlier in this section.
 
     `[CLS]` and `[SEP]` mark the beginning and the end of the phrase. A model receives tensors of a fixed length, so it must know where the symbols stop and the padding starts. In a generative model, stopping becomes one more symbol to predict, with its own probability, like the next word in Shannon's text generation.
 
