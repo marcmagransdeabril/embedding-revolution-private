@@ -14,24 +14,14 @@ The way out is surprisingly simple. We multiply the one-hot vector $\mathbf{o}_i
 
 *Data, models and loss.* One text, one vocabulary and two models carry the whole chapter. The text is text8 [@mahoney2006relationship], 17 million words of Wikipedia, with a vocabulary of the 30,000 most frequent words. The judges are WordNet 3.0 [@princeton2006wordnet] and the Bigger Analogy Test Set (BATS) 3.0 [@gladkova2016analogy], and a reader for the pairs that no dictionary names. The models are PPMI-SVD (@sec-zoo-ppmi-svd), which counts how often words stand near each other, takes the positive pointwise mutual information and reduces it by a singular value decomposition, and skip-gram with negative sampling, SGNS (@sec-zoo-sgns), which predicts the neighbour of a word. Both give each word a vector of $d = 100$ dimensions. Their objectives, counting, predicting and contrasting, are stated once in the zoo (@sec-zoo-objectives), and the chapter reads their results. Both are trained on the same text with one seed each, so that a difference between them comes from the loss and the optimization and not from the data.
 
-*What the chapter does.* It tells apart the nearness that the training put there on purpose from the nearness that appeared on its own. Two words that share a window of text are near because the loss pulled them together, but the same training can put near two words that never occurred together. In a space of 100 dimensions the cosine of two random directions is centred on zero with a standard deviation of $1/\sqrt{d} = 0.1$ and distances concentrate (@sec-concentration-measure), so every statistic is read against a null of random pairs and not against zero. Three tests follow, one per section, and their answers are merged in one box at the end:
+*What the chapter does.* It tells apart the nearness that the training put there on purpose from the nearness that appeared on its own. Two words that share a window of text are near because the loss pulled them together, but the same training can put near two words that never occurred together. In a space of 100 dimensions the cosine of two random directions is centred on zero with a standard deviation of $1/\sqrt{d} = 0.1$ and distances concentrate (@sec-concentration-measure), so every statistic is read against a null of random pairs and not against zero. Three tests follow, one per section, and their answers are merged in one box at the end.
 
-- Do the nearest neighbours of random words look alike within and between the two spaces (@sec-gallery-neighbours)?
-- Which relations does nearness tell apart (@sec-likeness-relation-split)?
-- Is any relation associated with far pairs (@sec-likeness-relations-far)?
-
-Eighteen more questions (Q4 to Q21) come out of the philosophical accounts of likeness and of the first results, and they are not answered with one static vector. Each was handed on to the chapter whose question it belongs to: whether company recovers likeness, whether more text gives more likeness, whether far implies not alike, whether the loss decides what is near, how much of the nearness survives another seed, algorithm or text, and whether a space is more than its coordinates (the Universal Translator, @sec-ch-meaning-as-arrangement); whether nearness is built in or emergent and whether a second sense adds meaning (@sec-ch-meaning-across-senses); whether a raw cosine can be trusted, whether the same word keeps its meaning in another situation, and how the relations that one nearness mixes can be disentangled (@sec-ch-meaning-in-context); whether likeness is a distance, where near is not alike, whether a sentence moves as a word does, whether likeness is graded around a centre, and which relation holds between two near items (@sec-ch-meaning-as-difference); whether a meaning is a point (@sec-ch-meaning-as-region); whether nearness reaches the thing named and its truth (@sec-ch-meaning-and-truth); and how well a space can represent likeness at all (the ceiling, in the Epilogue). They are kept, with their text, in the section "Questions Handed On From the Likeness Chapter" of each of those chapters, and the ceiling in the Epilogue.
-
-## What Is Likeness in Meaning? {#sec-likeness-which .definitive}
-
-Philosophy has not agreed on what meaning is, but different accounts each say something on nearness and likeness that can be asked of a space. As is clear from the history of philosophy, likeness of meaning is not a single relation. Frege (1892) separates the idea, the private image in our heads; the sense, shared by all who use the sign; and the reference, the object [@frege1892sense]. In his telescope the Moon is the reference, the image in the glass is the sense, and the image on each observer's retina is the idea. The image in the glass "is indeed one-sided and dependent upon the standpoint of observation; but it is still objective, inasmuch as it can be used by several observers", which is what a learned vector is. It depends on the corpus, the loss and the seed, and it is shared among its users.
-
-Within the sense, the shared meaning, there are still three relations that the word "alike" hides: similarity, a correspondence between properties (dog and puppy); relatedness, the wider notion of which similarity is a special case (dog and bark); and association, a tendency to occur together (bee and honey) [@budanitsky2006evaluating; @turney2010frequency]. Similarity and association can come apart. A doctor and nurse are similar and associated, horse and platypus are similar and not associated, cradle and baby are associated and not similar, and calculus and candy neither. A reader who judges neighbours has to know which of these relations is being judged. Before asking anything else, we need our null hypothesis:
+Before the tests, we need to say what "alike" can mean, since the word hides at least three relations [@budanitsky2006evaluating; @turney2010frequency]: similarity, a correspondence between properties (dog and puppy); relatedness, the wider notion of which similarity is a special case (dog and bark); and association, a tendency to occur together (bee and honey). They can come apart. A doctor and nurse are similar and associated, horse and platypus are similar and not associated, cradle and baby are associated and not similar, and calculus and candy neither. A reader who judges neighbours has to know which of these relations is being judged, and nothing in a space says which one it favours. Before asking anything else, we need our null hypothesis:
 
 ::: {.test #q-likeness-1}
 **Q1. Do the neighbours of random words look alike within and between spaces?** Before any statistic, do the nearest neighbours of randomly drawn words look alike to a reader, and do spaces built in different ways give the same neighbours for the same words?
 
-*See* @sec-gallery-neighbours; *answer*: @sec-likeness-answer.
+*See* @sec-gallery-neighbours.
 :::
 
 The first look at the neighbours leaves open how many relations nearness carries. A model trained on company has no reason to favour similarity, and the loss could as well reward any relation that leaves a trace in company, so the three relations of the literature (similarity, relatedness and association) are only a first guess at which ones apply in spaces. The question is then which relations nearness tells apart, which it collapses into the same nearness, and which are not captured at all.
@@ -39,7 +29,7 @@ The first look at the neighbours leaves open how many relations nearness carries
 ::: {.test #q-likeness-2}
 **Q2. Which relations does nearness tell apart?** Of the relations that a judge can name, which are nearer or farther than pairs of no relation, which does nearness not tell apart, how many of the near pairs carry none of them, and is the answer the same for spaces built in different ways?
 
-*See* @sec-likeness-relation-split; *answer*: @sec-likeness-answer.
+*See* @sec-likeness-relation-split.
 :::
 
 Q2 looks at the near end. In a graded space, near and far are not complements: between them lies the null, the cosine of unrelated pairs, and "not alike" can sit in the null, or even near. A far cosine does not by itself say that no relation holds, since the cosine of unrelated pairs is not what we get when something pushes two words apart, so the far end needs a test of its own, against the null and not against its opposite.
@@ -47,7 +37,7 @@ Q2 looks at the near end. In a graded space, near and far are not complements: b
 ::: {.test #q-likeness-3}
 **Q3. Is any relation associated with far pairs?** Far means at or below the 1st percentile of the cosine of the pairs of two WordNet words that no judge names, in two spaces built in different ways at once. Among the relations that a reader can name, is any of them more frequent among far pairs than among pairs in general?
 
-*See* @sec-likeness-relations-far; *answer*: @sec-likeness-answer.
+*See* @sec-likeness-relations-far.
 :::
 
 ## A Gallery of Neighbours {#sec-gallery-neighbours .definitive}
