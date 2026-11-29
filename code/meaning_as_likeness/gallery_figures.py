@@ -113,15 +113,17 @@ def overlap_by_band(overlap: dict, size: int) -> None:
     save(fig, "gallery_overlap")
 
 
-def frequency_relations(rates: dict, names: list[str], total: str, any_relation: str) -> None:
+def frequency_relations(rates: dict, names: list[str], total: str, any_relation: str, mean_cosine: dict) -> None:
     """How many relations a pair of words holds, on average, by the frequency of its words. Top, by the rarer word of the pair; bottom,
     by the more frequent one. The stacked parts are the eight relations and add up to the black line, the average number of relations
     per pair (a pair that holds two counts twice); the dashed line is the share of pairs that hold at least one. Per 1,000 pairs of the
-    vocabulary; the band is the bootstrap 95% interval over words of the total."""
+    vocabulary; the band is the bootstrap 95% interval over words of the total. Third panel: the mean cosine of a word with all the other
+    words, by the number of occurrences of the word itself, in each space (line and bootstrap 95% interval over the words of the bin; the
+    lighter band holds the middle 90% of the words)."""
     x = np.array(rates["count_of_bin"])
     colors = {n: plt.cm.tab10(k) for k, n in enumerate(names)}  # eight distinguishable relations; the groups of the next section are not drawn here
-    fig, axes = plt.subplots(2, 1, figsize=(6.5, 6.2), sharex=True)
-    for ax, (key, title) in zip(axes, (("rarer", "rarer word of the pair"), ("more_frequent", "more frequent word of the pair"))):
+    fig, axes = plt.subplots(3, 1, figsize=(6.5, 8.6), sharex=True)
+    for ax, (key, title) in zip(axes[:2], (("rarer", "rarer word of the pair"), ("more_frequent", "more frequent word of the pair"))):
         layers = [np.nan_to_num(np.array(rates[key][n])[:, 0]) * 1000 for n in names]
         ax.stackplot(x, layers, colors=[colors[n] for n in names], labels=names, lw=0.3, zorder=2)
         t = np.array(rates[key][total]) * 1000
@@ -132,7 +134,17 @@ def frequency_relations(rates: dict, names: list[str], total: str, any_relation:
         ax.set_ylabel("relations per 1,000 pairs")
         ax.set_title(title, fontsize=8)
         ax.grid(alpha=0.25)
-    axes[1].set_xlabel("occurrences of the word in the text")
+    ax = axes[2]
+    for (name, m), color in zip(mean_cosine.items(), ("tab:blue", "tab:orange")):
+        ax.fill_between(x, m["p5"], m["p95"], color=color, alpha=0.12, lw=0)
+        ax.fill_between(x, m["low"], m["high"], color=color, alpha=0.4, lw=0)
+        ax.plot(x, m["mean"], color=color, lw=1.4, label=name)
+    ax.set_xscale("log")
+    ax.set_ylabel("mean cosine with\nthe other words")
+    ax.set_title("the word itself", fontsize=8)
+    ax.legend(fontsize=6)
+    ax.grid(alpha=0.25)
+    axes[2].set_xlabel("occurrences of the word in the text")
     axes[0].legend(fontsize=6, ncol=2, loc="upper right")
     fig.tight_layout()
     save(fig, "gallery_frequency")

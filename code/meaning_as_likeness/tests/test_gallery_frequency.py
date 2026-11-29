@@ -48,12 +48,20 @@ def test_average_counts_every_pair_of_the_vocabulary():
     assert abs(frequent[0] - 1 / 3) < 1e-12 and frequent[1] == 0 and frequent[2] == 0 and np.isnan(frequent[3])
 
 
-def test_rank_edges_cover_the_vocabulary():
+def test_rank_edges_give_bins_of_equal_size():
     edges = gf.rank_edges(30000)
-    assert edges[0] == 0 and edges[-1] == 30000 and (np.diff(edges) > 0).all()
+    assert edges[0] == 0 and edges[-1] == 30000 and (np.diff(edges) == 3000).all()
     assert gf.bin_of_words(edges, 30000).max() == len(edges) - 2
 
 
 def test_a_pair_that_repeats_counts_twice():
     pairs = np.array([[0, 1], [0, 1]])  # the pair holds two relations
     assert abs(gf.average_relations(pairs, np.ones(4), np.arange(4), rarer=True)[1] - 2.0) < 1e-12
+
+
+def test_mean_cosine_per_word_matches_the_direct_average():
+    rng = np.random.default_rng(0)
+    emb = rng.standard_normal((50, 8))
+    u = emb / np.linalg.norm(emb, axis=1, keepdims=True)
+    direct = np.array([np.mean([u[i] @ u[j] for j in range(50) if j != i]) for i in range(50)])
+    assert np.allclose(gf.mean_cosine_per_word(emb), direct)
