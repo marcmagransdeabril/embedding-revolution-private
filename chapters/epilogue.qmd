@@ -7,7 +7,7 @@ The chapters before this one ask how far a vector with a distance can carry each
 
 ## The Question {#sec-epilogue-question .idea}
 
-*Question: what do current spaces represent, and what is missing?* The chapters answered one question each. This section will collect the answers by the four thought experiments (the Ultimate Librarian of Part I, the Last Exam of Part II, the universal translator and reverse engineering the Vorg Cube of Part III), in the scorecard below, and ask what none of them could reach. No test has a verdict yet; the verdicts are dated when they come (@sec-symbols-no-inside).
+*Question: what do current spaces represent, and what is missing?* The chapters answered one question each. This section will collect the answers by the four thought experiments (the Ultimate Librarian of Part I, the Last Exam of Part II, the universal translator and the Borg Cube Research Program of Part III), in the scorecard below, and ask what none of them could reach. No test has a verdict yet; the verdicts are dated when they come (@sec-symbols-no-inside).
 
 | Test | Where it is asked | Verdict | Date, model |
 |:--|:--|:--|:--|

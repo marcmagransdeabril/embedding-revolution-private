@@ -10,7 +10,7 @@ Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Pa
 |---|---|---|
 | I | The Ultimate Librarian | can a computer store and search knowledge by meaning? |
 | II | The Last Exam | can a representation be read critically: scale, context, truth, structure and generation? |
-| III | Speculative Thought Experiments | the universal translator and alien technology: no judge exists, and a failure is not informative |
+| III | The Universal Translator and Borg Cube Research Program | the universal translator and the Borg Cube: no judge exists, and a failure is not informative |
 
 ## Chapters
 
@@ -18,7 +18,7 @@ Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Pa
 |---|---|---|---|---|
 | I | meaning_as_likeness | what can a distance between static vectors say about likeness? | PPMI-SVD:sec-zoo-ppmi-svd, SGNS:sec-zoo-sgns | the refactored likeness chapter |
 | I | meaning_as_difference | do the operations between embedding vectors also have meaning? | SGNS:sec-zoo-sgns, TransE:sec-zoo-transe | the difference stub; Tversky and "Near but Not Alike" from likeness |
-| I | meaning_as_direction | are directions in space privileging certain qualities? | SGNS:sec-zoo-sgns | the direction stub; steering and SAE kept as candidates |
+| I | meaning_as_direction | do directions in space carry certain semantic qualities? | SGNS:sec-zoo-sgns | the direction stub; steering and SAE kept as candidates |
 | I | meaning_as_region | does a region hold a concept better than a point? | SGNS:sec-zoo-sgns, Poincare:sec-zoo-poincare | the region stub |
 | I | meaning_across_senses | does a second sense add meaning beyond the pairing? | CLIP:sec-zoo-clip, SGNS:sec-zoo-sgns | the senses stub; "Built In or Emergent?" from likeness |
 | I | memory_retrieval | can the librarian find the passage that answers a question? | BM25:sec-zoo-bm25, SBERT:sec-zoo-sbert | the RAG, approximate-search and hybrid-search sections of truth and scales; the ground-truth evaluation report |

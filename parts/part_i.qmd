@@ -8,7 +8,7 @@ Can a computer store and search knowledge by meaning? We will ask it of embeddin
 |:----------|:---------------------------------------|
 | @sec-ch-meaning-as-likeness | what can a distance between static vectors say about likeness? |
 | @sec-ch-meaning-as-difference | do the operations between embedding vectors also have meaning? |
-| @sec-ch-meaning-as-direction | are directions in space privileging certain qualities? |
+| @sec-ch-meaning-as-direction | do directions in space carry certain semantic qualities? |
 | @sec-ch-meaning-as-region | does a region hold a concept better than a point? |
 | @sec-ch-meaning-across-senses | does a second sense add meaning beyond the pairing? |
 | @sec-ch-memory-retrieval | can the librarian find the passage that answers a question? |
