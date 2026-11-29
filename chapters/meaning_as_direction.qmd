@@ -5,7 +5,7 @@ status: idea
 # Meaning as Direction: Qualities You Can Move Along {#sec-ch-meaning-as-direction}
 
 <!-- Task 6 template -->
-*Part I, the Librarian Test: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-difference. **Question: is a quality a direction you can move along?**
+*Part I, the Ultimate Librarian: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-difference. **Question: is a quality a direction you can move along?**
 
 *Data, models and loss.* Data: The text8 SGNS space of the likeness chapter and a labelled quality (sentiment, tense or formality), to be chosen when the chapter is written. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
 

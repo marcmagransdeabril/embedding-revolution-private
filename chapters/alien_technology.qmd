@@ -2,7 +2,7 @@
 status: idea
 ---
 
-# The Alien Technology Test {#sec-ch-alien-technology}
+# Reverse Engineering the Vorg Cube {#sec-ch-alien-technology}
 
 <!-- Task 6 template -->
 *Part III, a speculative test: there is no judge, and a failure is not informative.* This chapter follows @sec-ch-meaning-as-arrangement. **Question: can an unknown system's function be recovered from its behaviour?**
@@ -15,7 +15,7 @@ status: idea
 
 <!-- salvaged from chapters/tests_of_meaning.qmd (snapshot: embedding-technologies-stubs-v2/tests_of_meaning.qmd), section sec-test-alien -->
 
-## The Alien Technology Test {#sec-test-alien .idea}
+## Reverse Engineering the Vorg Cube {#sec-test-alien .idea}
 *A system whose function is unknown: can its function be recovered, up to isomorphism, from its behaviour alone?*
 
 Varies the system (what is embedded is a behaviour, not a text). It is Ashby's black box. No judge, and a failure says little. It stays a calibrated ladder, not a score, and it is a notes-only idea for now (`function_of_physical_systems.md`, ideas 16 and 17).

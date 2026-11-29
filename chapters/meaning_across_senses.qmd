@@ -5,7 +5,7 @@ status: idea
 # Meaning Across Senses: Many Views, One Space {#sec-ch-meaning-across-senses}
 
 <!-- Task 6 template -->
-*Part I, the Librarian Test: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-region. **Question: does a second sense add meaning beyond the pairing?**
+*Part I, the Ultimate Librarian: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-region. **Question: does a second sense add meaning beyond the pairing?**
 
 *Data, models and loss.* Data: Image-caption pairs for CLIP (to be chosen) and the toy of digits and their names; the text8 SGNS space as the text-only baseline. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
 
@@ -150,7 +150,7 @@ Sceptics and balance. For the dog test the standing is mixed. The grounding obje
 ## The Dog Test {#sec-test-dog}
 *One concept, several senses: does the photograph of a dog, the word, the sound of its bark and the video of its run land in the same neighbourhood, and far from a cat or a car?*
 
-Varies the channel (horizontal). A human can judge it. A failure is informative. Introduced in @sec-symbols-tests, and the question of this chapter; the property it asks for is @sec-prop-senses, and the literature on it is mixed: coarse structure is shared, and a fine-grained shared representation has not been shown.
+Varies the channel (horizontal). A human can judge it. A failure is informative. Introduced in @sec-symbols-no-inside, and the question of this chapter; the property it asks for is @sec-prop-senses, and the literature on it is mixed: coarse structure is shared, and a fine-grained shared representation has not been shown.
 
 Rungs (first draft, to be verified and refined):
 

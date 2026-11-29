@@ -160,7 +160,7 @@ Sources (first pass). Geometry as what survives a group of transformations [@kle
 ## The Universal Translator {#sec-test-translator .idea}
 *Two spaces, no dictionary: can the structure of one be mapped onto the structure of the other from the relations alone?*
 
-Varies the language, or the species (lateral). There may be no judge and no ground truth. The test is asymmetric: a pass is informative, a failure is not, because the spaces may differ for reasons that say nothing about meaning. It needs calibration on two human languages before any other case is claimed. Introduced in @sec-symbols-tests (idea 15 of `notes/ideas.qmd`); the property it rests on is @sec-prop-arrangement and the symmetries of @sec-prop-invariance.
+Varies the language, or the species (lateral). There may be no judge and no ground truth. The test is asymmetric: a pass is informative, a failure is not, because the spaces may differ for reasons that say nothing about meaning. It needs calibration on two human languages before any other case is claimed. Introduced in @sec-symbols-no-inside (idea 15 of `notes/ideas.qmd`); the property it rests on is @sec-prop-arrangement and the symmetries of @sec-prop-invariance.
 
 Rungs (first draft):
 

@@ -8,9 +8,9 @@ Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Pa
 
 | Part | Title | Test |
 |---|---|---|
-| I | The Librarian Test | can a computer shelve and find things by meaning alone, with one fixed place for each thing? |
-| II | Critical Literacy | can a representation be read critically: scale, context, truth, structure and generation? |
-| III | Speculative Tests | the universal translator and alien technology: no judge exists, and a failure is not informative |
+| I | The Ultimate Librarian | can a computer shelve and find things by meaning alone, with one fixed place for each thing? |
+| II | The Last Exam | can a representation be read critically: scale, context, truth, structure and generation? |
+| III | Speculative Thought Experiments | the universal translator and alien technology: no judge exists, and a failure is not informative |
 
 ## Chapters
 

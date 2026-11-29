@@ -1,3 +1,12 @@
-# The Librarian Test {.unnumbered}
+# The Ultimate Librarian {.unnumbered}
 
-Can a computer shelve and find things by meaning alone, with one fixed place for each thing? Each chapter of this Part takes one human goal and one metric: likeness (find things like this one; recall@k, AUC), difference (find the thing in a relation; hits@k), direction (rank or filter by a quality; rank correlation), region (find all members of a kind; category recall), senses (find the photo for a word; cross-modal recall@k) and retrieval (find the passage that answers a question; recall@k). A human can judge each of them, and a failure is informative.
+Imagine that we would like to have the utlimate librarian. A human or machine that knows all the existing knowledge and can retrieve it effectively een when we do not know exactly what we are looking for. It is like an extension of your favorite bookstore, when you ask for a book you do not know the title or author of. The utlimaate librarian really understands what you are looking for and finds it. But now, this utlimate librarian must store knowledge on any level of granularity and format, a book, a chapter ,a phrase, a picture, a photograph, a video, a sounds clip.
+
+Can a computer store and search knowledge by meaning? Each chapter of this Part takes one  goal and question and performs simple experiments to understand the limitation and capabilities of the different models. 
+
+* @sec-ch-meaning-as-likeness: what can a distance between static vectors say about likeness?
+* @sec-ch-meaning-as-difference: does the operations between embedding vectors has also meaning?
+* @sec-ch-meaning-as-direction: are directions in space privileging certain qualities?
+* @sec-ch-meaning-as-region: does a region hold a concept better than a point?
+* @sec-ch-meaning-across-senses: does a second sense add meaning beyond the pairing?
+* @sec-ch-memory-retrieval: can the librarian find the passage that answers a question?
