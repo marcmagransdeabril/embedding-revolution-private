@@ -5,6 +5,7 @@ from __future__ import annotations
 import textwrap
 
 import matplotlib
+import matplotlib.colors
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -110,3 +111,28 @@ def overlap_by_band(overlap: dict, size: int) -> None:
            ylabel="Percentage of top-5\nneighbours overlapping")
     ax.legend(fontsize=6)
     save(fig, "gallery_overlap")
+
+
+def frequency_relations(rates: dict, names: list[str], total: str, any_relation: str) -> None:
+    """How many relations a pair of words holds, on average, by the frequency of its words. Top, by the rarer word of the pair; bottom,
+    by the more frequent one. The stacked parts are the eight relations and add up to the black line, the average number of relations
+    per pair (a pair that holds two counts twice); the dashed line is the share of pairs that hold at least one. Per 1,000 pairs of the
+    vocabulary; the band is the bootstrap 95% interval over words of the total."""
+    x = np.array(rates["count_of_bin"])
+    colors = {n: plt.cm.tab10(k) for k, n in enumerate(names)}  # eight distinguishable relations; the groups of the next section are not drawn here
+    fig, axes = plt.subplots(2, 1, figsize=(6.5, 6.2), sharex=True)
+    for ax, (key, title) in zip(axes, (("rarer", "rarer word of the pair"), ("more_frequent", "more frequent word of the pair"))):
+        layers = [np.nan_to_num(np.array(rates[key][n])[:, 0]) * 1000 for n in names]
+        ax.stackplot(x, layers, colors=[colors[n] for n in names], labels=names, lw=0.3, zorder=2)
+        t = np.array(rates[key][total]) * 1000
+        ax.plot(x, t[:, 0], color="black", lw=1.2, label="all relations (stack)")
+        ax.fill_between(x, t[:, 1], t[:, 2], color="black", alpha=0.15, lw=0, zorder=1)
+        ax.plot(x, np.array(rates[key][any_relation])[:, 0] * 1000, color="black", lw=1.2, ls="--", label="pairs with at least one")
+        ax.set_xscale("log")
+        ax.set_ylabel("relations per 1,000 pairs")
+        ax.set_title(title, fontsize=8)
+        ax.grid(alpha=0.25)
+    axes[1].set_xlabel("occurrences of the word in the text")
+    axes[0].legend(fontsize=6, ncol=2, loc="upper right")
+    fig.tight_layout()
+    save(fig, "gallery_frequency")

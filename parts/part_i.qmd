@@ -4,9 +4,9 @@ status: provisional
 
 # The Ultimate Librarian {#sec-part-i .unnumbered}
 
-Imagine that we would like to have the ultimate librarian. A human or machine that knows all the existing knowledge and can retrieve it effectively even when we do not know exactly what we are looking for. It is like an extension of your favorite bookstore, when you ask for a book you do not know the title or author of. The ultimate librarian really understands what you are looking for and finds it. But in addition, this ultimate librarian must store knowledge on any level of granularity and format, a book, a chapter, a phrase, a picture, a photograph, a video, a sound clip.
+The ultimate librarian is a human or machine that knows all the existing knowledge and can retrieve it effectively even when we do not know exactly what we are looking for. It is like an extension of your favorite bookseller or librarian. You can ask for helpwhen you ask for a book you do not know the title or author of. The ultimate librarian really understands what you are looking for and finds it. But in addition, this ultimate librarian must store knowledge on any level of granularity and format, a book, a chapter, a phrase, a picture, a photograph, a video, or a sound clip.
 
-Can a computer store and search knowledge by meaning? We will ask it of embedding vectors: each word, image or passage becomes a list of numbers, a point in a space, and where the point sits is all the computer has to go by. Each chapter of this Part takes one goal and question and performs simple experiments to understand the limitations and capabilities of the different models (@tbl-part-i-questions).
+Can a computer store and search knowledge by meaning? Are emedding vectors a good representation of meaning? Each word, image or passage becomes a list of numbers, a point in a space, and where the point sits is all the computer has to go by. Each chapter of this Part takes one goal and question at a time and performs simple experiments to understand the limitations and capabilities of these spaces (@tbl-part-i-questions).
 
 | Chapter | Question |
 |:----------|:---------------------------------------|
