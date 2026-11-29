@@ -46,7 +46,7 @@ The scope is one semantic quality for many items. The step between one pair of m
 <!-- salvaged from embedding-technologies-stubs/contextual_vectors.qmd, section sec-sparse-autoencoders-dictionary-learning -->
 ## Sparse Autoencoders and Dictionary Learning {#sec-sparse-autoencoders-dictionary-learning}
 *Hand-off from @sec-likeness-other-objects: in an overcomplete sparse basis, likeness can be read as overlap of active features instead of a dense cosine, which interference between superimposed features can distort [@bricken2023towards]. In that paper's one-layer transformer a sparse autoencoder gives features that are more interpretable than neurons, similar across two models (median activation correlation of the closest feature 0.72, against 0.46 for neurons), and that split into finer ones as the dictionary grows from 512 to 4,096 features and beyond; how far this holds for the models of this book is not shown. That features are the circuits of the model is a separate claim, not made there.*
-*An autoencoder (@sec-ch-meaning-as-likeness) with a sparse code wider than its input, recovering more features than dimensions, which uses the near-orthogonality of @sec-room-exponentially-many-directions.*
+*An autoencoder (@sec-zoo-autoencoder) with a sparse code wider than its input, recovering more features than dimensions, which uses the near-orthogonality of @sec-room-exponentially-many-directions.*
 
 ## Technologies That Exploit Direction {#sec-dir-technologies}
 *Plan (about 1 page). Probing, activation steering and editing, sparse autoencoders and dictionary learning for interpretability, and the use of directions for control of generation. For each: cost, whether it parallelizes, and whether the evidence at scale shows that the direction is used and not only read.*
@@ -63,7 +63,7 @@ The scope is one semantic quality for many items. The step between one pair of m
 
 Figure (planned): a sentence nudged along one direction, changing tone while keeping its topic.
 
-Earned in @sec-ch-meaning-as-likeness (directions as concepts, steering), in this chapter (features as directions), and in @sec-room-exponentially-many-directions (why there is room for so many directions).
+Earned in @sec-ch-meaning-as-difference (differences as offsets), in this chapter (features as directions), and in @sec-room-exponentially-many-directions (why there is room for so many directions).
 
 Sources (first pass). Constant offsets between word vectors [@mikolov2013linguistic]; directions that also carry social bias [@caliskan2017semantics; @garg2018word]; the linear representation hypothesis for large language models [@park2024linear]; more features than dimensions, stored as nearly orthogonal directions in superposition [@elhage2022toy].
 
