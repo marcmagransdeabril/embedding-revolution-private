@@ -1,5 +1,5 @@
 ---
-status: definitive
+status: provisional
 ---
 
 >*[t]hese semantic aspects of communication are irrelevant to the engineering problem.*
@@ -12,7 +12,7 @@ In 1948, Claude Shannon defined information as the reduction of uncertainty, mea
 
 This chapter asks why symbols alone cannot represent meaning. We start with what Shannon and Chomsky left out, symbols with no interior. We then see how a table of one-hot vectors representing symbols hit a geometric wall, the orthogonal catastrophe. And finally, Rice's theorem puts exact meaning out of reach even for programs, symbolic expressions with specific meaning. If exact meaning is out of reach, meaning perhaps can be approximated as vectors and higher order mathematical objects, embedding spaces, as we will explore in later chapters. The chapter concludes with four thought experiments about what these representations should aim for and what questions they should answer.
 
-## Shannon's Information Theory {#sec-shannon-information-theory}
+## Shannon's Information Theory {#sec-shannon-information-theory .provisional}
 
 Shannon measured the information of a message by its surprise. A message with probability $p$ carries $-\log_2 p$ bits of surprisal. Near-certain messages ($p \approx 1$) tell us almost nothing, while rare ones ($p \approx 0$) are highly informative. The *entropy* of a source is the average of this surprisal. For example, for a binary source that emits a one with probability $p$ and a zero with probability $1-p$, the average surprisal or entropy is:
 
@@ -56,7 +56,7 @@ Notice that the compressor needs to know the probabilities of the sensor, and no
 :::
 
 
-## Shannon's Boundary Problem {#sec-shannon-boundary-problem}
+## Shannon's Boundary Problem {#sec-shannon-boundary-problem .provisional}
 
 Notice that the calculations above needed the probabilities of the symbols, and nothing else. The sensor could report temperatures, heartbeats or coin flips and its entropy would be the same. Ignoring meaning was not a weakness but the source of the theory's power. Because entropy depends only on probabilities, the same mathematics applies to any source and any channel, and it became foundational across computer science: the compression behind every ZIP, JPEG and MP3, the error-correcting codes in our disks, QR codes and mobile networks, the capacity limits that govern Wi-Fi and fibre, and, through cross-entropy, the loss function that trains modern neural networks. Shannon had already laid the other foundation of computing in his 1937 master's thesis, where he showed that Boolean algebra describes switching circuits [@shannon1937symbolic]. That algebra was George Boole's Laws of Thought of 1854, in which symbols that are true or false, with nothing in between, are combined by AND, OR and NOT to form any logical expression [@boole1854investigation]. But both foundations are discrete. A symbol is this one or that one, and a proposition is true or false.
 
@@ -79,7 +79,7 @@ Locally the text is plausible, since each word follows its predecessor with a be
 :::
 
 ::: {.answers}
-3. Download a book as plain text, lowercase it, count the letters `a`–`z` with `collections.Counter`, and apply $H = -\sum_i p_i \log_2 p_i$ to the relative frequencies:
+1. Download a book as plain text, lowercase it, count the letters `a`–`z` with `collections.Counter`, and apply $H = -\sum_i p_i \log_2 p_i$ to the relative frequencies:
 
    ```python
    import re
@@ -96,9 +96,9 @@ Locally the text is plausible, since each word follows its predecessor with a be
 
    The complete, self-checking script is `shannon_letter_entropy.py`. For English prose the result is about $4.1$ to $4.2$ bits per letter (4.18 for *Pride and Prejudice*), below the maximum $\log_2 26 \approx 4.70$ of a uniform alphabet because letters are very unevenly used (`e`, `t`, `a` are frequent, `z`, `q`, `j` rare). Strip the Project Gutenberg header and licence first if you want a clean estimate.
 
-4. Reuse `entropy` on the words, `Counter(re.findall(r"[a-z']+", text))` (script `shannon_word_entropy.py`). A novel gives roughly $9$ to $11$ bits per word (9.11 for *Pride and Prejudice*, with about 7,000 distinct words), far above the letter entropy. The reason is the size of the alphabet. A word is drawn from thousands of possibilities, not from 26, so each symbol carries more surprise. The fair comparison is per character. Dividing by the average word length plus the space (about 5.4 characters) gives roughly $1.7$ bits per character, much lower than $4.2$. Words capture the spelling constraints between letters, which the single-letter model ignores. Shannon's 1951 estimates, which let humans guess the next letter, reached a similar order of magnitude of about one bit per letter [@shannon1951prediction]. Note that the plug-in estimate underestimates the entropy for short texts, as rare words are under-sampled.
+2. Reuse `entropy` on the words, `Counter(re.findall(r"[a-z']+", text))` (script `shannon_word_entropy.py`). A novel gives roughly $9$ to $11$ bits per word (9.11 for *Pride and Prejudice*, with about 7,000 distinct words), far above the letter entropy. The reason is the size of the alphabet. A word is drawn from thousands of possibilities, not from 26, so each symbol carries more surprise. The fair comparison is per character. Dividing by the average word length plus the space (about 5.4 characters) gives roughly $1.7$ bits per character, much lower than $4.2$. Words capture the spelling constraints between letters, which the single-letter model ignores. Shannon's 1951 estimates, which let humans guess the next letter, reached a similar order of magnitude of about one bit per letter [@shannon1951prediction]. Note that the plug-in estimate underestimates the entropy for short texts, as rare words are under-sampled.
 
-5. Build a table that maps each context of $n$ consecutive words to the list of words that followed it in the book, then repeatedly sample the next word from the list of the current context (sampling from a list with repetitions reproduces the empirical probabilities):
+3. Build a table that maps each context of $n$ consecutive words to the list of words that followed it in the book, then repeatedly sample the next word from the list of the current context (sampling from a list with repetitions reproduces the empirical probabilities):
 
    ```python
    import random
@@ -119,7 +119,7 @@ Locally the text is plausible, since each word follows its predecessor with a be
    The script `shannon_ngram_text.py` runs this for $n = 1, 2, 3$ and measures how much of the output is copied from the book. With $n = 1$ the output resembles Shannon's sample. Each pair of neighbours is plausible, but the sentence wanders and means nothing. With $n = 2$ and $n = 3$ it becomes more fluent, and from $n = 3$ on it starts copying long passages verbatim from the book. In a single book most contexts of three words occur only once, so the model has no choice but to repeat the source. Larger contexts need exponentially more data and memory, the trade-off that neural models of natural languages solve by compressing the context into a dense vector, an embedding [@bengio2003neural].
 :::
 
-## Chomsky's Staircase: Structure Without Meaning {#sec-chomsky-staircase-structure-without}
+## Chomsky's Staircase: Structure Without Meaning {#sec-chomsky-staircase-structure-without .provisional}
 
 The same separation between the form of a message and what it means appeared in linguistics within a decade of Shannon's paper. Chomsky classified formal languages by the grammars that generate them [@chomsky1956three], and each step of his staircase was later shown to match a machine that recognizes exactly the languages those grammars generate, each machine adding a different kind of memory. A finite automaton has no memory beyond its current state, so it recognizes the regular languages, whose patterns depend only on a bounded amount of recent history. A pushdown automaton adds a stack, a last-in first-out memory of unbounded size, which is exactly what is needed to match nested structure such as balanced parentheses (push when a bracket opens, pop when it closes), recognizing context-free languages. Linear-bounded automata, which recognize the context-sensitive languages, get a working tape as long as the input, and Turing machines, at the top, get an unbounded tape.
 
@@ -154,7 +154,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
 :::
 
 ::: {.answers}
-6. Push every opening bracket onto a stack. On a closing bracket, pop and check that the popped bracket is its partner. Accept if no check failed and the stack is empty at the end:
+1. Push every opening bracket onto a stack. On a closing bracket, pop and check that the popped bracket is its partner. Accept if no check failed and the stack is empty at the end:
 
    ```python
    PAIRS = {")": "(", "]": "[", "}": "{"}
@@ -172,7 +172,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
 
    The script `chomsky_balanced_brackets.py` runs it on a few balanced and unbalanced examples. With a single kind of bracket a counter would be enough, but with several kinds the machine must remember which bracket is open, in order, which is why `([)]` is rejected.
 
-7. Cross off one `a`, one `b` and one `c` per pass, overwriting the cells in place, and accept when all three letters run out together:
+2. Cross off one `a`, one `b` and one `c` per pass, overwriting the cells in place, and accept when all three letters run out together:
 
    ```python
    def in_language(s):
@@ -196,7 +196,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
 
    The script `chomsky_anbncn.py` checks it against the definition on every string of up to nine letters. The program never leaves the input. It overwrites cells and keeps a constant number of variables, which is exactly what a linear-bounded automaton may do. The stack-based solution fails because the stack is consumed. Pushing the `a`'s and popping one per `b` matches the first two counts, but when the `b`'s are done the stack is empty and nothing is left to compare the `c`'s with. The adapted program accepts $a^n b^n c^m$ for every $m$, for example `aabbccccc`, so it recognizes the context-free language $\{a^n b^n c^*\}$ and not the context-sensitive one. That no pushdown automaton can do better is proved by the pumping lemma for context-free languages.
 
-8. The interpreter needs a program counter, a tape that grows on demand, and a table of matching brackets:
+3. The interpreter needs a program counter, a tape that grows on demand, and a table of matching brackets:
 
    ```python
    from collections import defaultdict
@@ -228,7 +228,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
    The script `chomsky_bf_interpreter.py` runs the three programs. The first prints `[65]`, since $8 \times 8 + 1 = 65$. The second, `+[>+]`, never halts and touches a new cell at every iteration. After 10,000 steps it has used 3,334 cells, and the number grows with the time allowed. The third, `+[]`, loops in place forever. With the step limit we can only give up, never conclude that they will not stop. A linear-bounded automaton cannot do this for two reasons. First, its tape is as long as its input, whereas `+[>+]`, a five-character program, needs a tape that keeps growing. Second, it has only finitely many configurations (tape contents, head position and state), so running it long enough either halts or repeats a configuration, and its halting is decidable. For Brainf*** programs the halting problem is undecidable, which is the Turing machine's extra power, and the same halting problem is behind Rice's theorem, two sections ahead.
 :::
 
-## The Orthogonal Catastrophe {#sec-orthogonal-catastrophe-why-symbolic}
+## The Orthogonal Catastrophe {#sec-orthogonal-catastrophe-why-symbolic .provisional}
 
 Shannon's theory and Chomsky's staircase are both purely symbolic, and both leave meaning out. Entropy, as we saw, depends only on probabilities, so Shannon's theory is unchanged if every symbol is relabelled. Chomsky's staircase measures how much *structure* a machine can keep track of, not how much *meaning* its symbols carry, because as far as the machine is concerned they carry none. Both theories, then, are built on symbols that share nothing with one another, no feature and no direction through which meaning could pass from one to the next. Written as vectors, every such symbol sits at a right angle to every other and equally far from all of them, and we will call this the **orthogonal catastrophe**.
 
@@ -292,7 +292,7 @@ But why do we need geometry at all to represent meaning? We could keep the symbo
 :::
 
 ::: {.answers}
-9. Let $\mathbf{s} = (1, 0)$ be the initial state "even" and let reading a `0` multiply by the identity and reading a `1` by the matrix that swaps the two states:
+1. Let $\mathbf{s} = (1, 0)$ be the initial state "even" and let reading a `0` multiply by the identity and reading a `1` by the matrix that swaps the two states:
 
     ```python
     import itertools
@@ -314,7 +314,7 @@ But why do we need geometry at all to represent meaning? We could keep the symbo
 
     The script `onehot_dfa.py` verifies `accepts(s) == (s.count("1") % 2 == 0)` on all strings of up to 10 symbols. In a deterministic automaton every column of every matrix has exactly one 1 and the rest zeros (a permutation matrix here, in general a 0/1 matrix), because each state moves to exactly one next state. In a probabilistic automaton each column holds the probabilities of the next state, so the entries are in $[0, 1]$ and every column sums to 1 (a column-stochastic matrix). For example, if a `1` flips the state with probability $0.9$, the matrix is $0.9\,T_1 + 0.1\,T_0$, and after reading `111` the state is $(0.244, 0.756)$. The one-hot vector is the special case of a state with all its probability on one entry.
 
-10. The derivation is the example in the callout "How a model learns: gradient descent": $\nabla_{\mathbf{w}} L = (p - y)\,\mathbf{x}$, and the update is $\mathbf{w} \leftarrow \mathbf{w} - \eta\,(p - y)\,\mathbf{x}$. If $\mathbf{x} = \mathbf{o}_i$ is one-hot, only $w_i$ changes, $w_i \leftarrow w_i - \eta\,(p - y)$, and every other weight stays where it was. Training on one word cannot alter what the model says about any other. The update is a single line of code, and the script `onehot_transfer.py` also checks the gradient against finite differences:
+2. The derivation is the example in the callout "How a model learns: gradient descent": $\nabla_{\mathbf{w}} L = (p - y)\,\mathbf{x}$, and the update is $\mathbf{w} \leftarrow \mathbf{w} - \eta\,(p - y)\,\mathbf{x}$. If $\mathbf{x} = \mathbf{o}_i$ is one-hot, only $w_i$ changes, $w_i \leftarrow w_i - \eta\,(p - y)$, and every other weight stays where it was. Training on one word cannot alter what the model says about any other. The update is a single line of code, and the script `onehot_transfer.py` also checks the gradient against finite differences:
 
     ```python
     import numpy as np
@@ -354,9 +354,9 @@ But why do we need geometry at all to represent meaning? We could keep the symbo
 
     The exact values depend on these choices. Without a bias the training data are separable, so the weights keep growing and the probabilities keep moving towards 0 or 1 the longer we train, but the pattern of the answers does not change. With one-hot vectors the weights $w_{\text{dusk}}$ and $w_{\text{xqzv}}$ never move from 0, since no training example has a 1 in those coordinates, so the model has learned nothing about them and answers $\sigma(0) = 0.5$ for both. With dense vectors the model learns a positive weight on "time of day" and negative ones on "person" and "royal", and `dusk` inherits the answer because it shares the first feature with `dawn`. This is transfer: what is learned about one word moves to the words that are close to it. The price is that the same mechanism acts on `xqzv`, which means nothing. Its noise vector projects onto the learned weights and the model answers $0.812$, an arbitrary value with no more meaning than the noise. Transfer is only as good as the vectors, which is why the rest of the chapter is about where they come from.
 
-11. Relabelling the words permutes the rows of the matrix of vectors, and the distances between the new rows are those of the old ones with their labels permuted. The script `onehot_renaming.py` loops over `itertools.permutations(range(5))` and confirms that `distances(E[list(perm)])` equals `distances(E)` for all 120 of them. This holds in general. A permutation of the coordinates of $\mathbb{R}^{|\mathcal{V}|}$ is an isometry, and permuting the words of a one-hot basis is the same as permuting the coordinates. In the dense table, exchanging `dawn` and `king` changes the distance between `dawn` and `dusk` from $0.80$ to $1.85$, because `dawn` now has the vector of a king. The one-hot geometry cannot tell a correct assignment of words from a scrambled one, so it contains no information about which word is which except for identity. It is the geometry of alpha-equivalence, in which `customer_balance` and `x7` are interchangeable. A representation that can contain meaning must be sensitive to this exchange, since the words keep their use while their vectors are swapped, and `dawn` still appears with `breaks`, not with `wears`.
+3. Relabelling the words permutes the rows of the matrix of vectors, and the distances between the new rows are those of the old ones with their labels permuted. The script `onehot_renaming.py` loops over `itertools.permutations(range(5))` and confirms that `distances(E[list(perm)])` equals `distances(E)` for all 120 of them. This holds in general. A permutation of the coordinates of $\mathbb{R}^{|\mathcal{V}|}$ is an isometry, and permuting the words of a one-hot basis is the same as permuting the coordinates. In the dense table, exchanging `dawn` and `king` changes the distance between `dawn` and `dusk` from $0.80$ to $1.85$, because `dawn` now has the vector of a king. The one-hot geometry cannot tell a correct assignment of words from a scrambled one, so it contains no information about which word is which except for identity. It is the geometry of alpha-equivalence, in which `customer_balance` and `x7` are interchangeable. A representation that can contain meaning must be sensitive to this exchange, since the words keep their use while their vectors are swapped, and `dawn` still appears with `breaks`, not with `wears`.
 
-12. The script `onehot_tokenizer.py` pairs `enc.tokens` with `enc.ids`, which have the same length and order (four pairs per row):
+4. The script `onehot_tokenizer.py` pairs `enc.tokens` with `enc.ids`, which have the same length and order (four pairs per row):
 
     ```
      [CLS]   101  attack  2886      at  2012    dawn  6440
@@ -401,7 +401,7 @@ What can be promised depends on the shape of the loss. A convex loss, such as th
 :::
 
 
-## Rice's Theorem: Why Exact Meaning Is Out of Reach {#sec-rice-theorem-why-exact}
+## Rice's Theorem: Why Exact Meaning Is Out of Reach {#sec-rice-theorem-why-exact .provisional}
 
 Perhaps human language is too complex and nuanced, and meaning is easier to extract from formal languages. Could we simplify the problem by extracting meaning from the symbols of our beloved programming languages? For words, the equidistance of one-hot symbols is unacceptable, but programs have an advantage, since their meaning is not vague. The meaning of a program is a mathematical object, a (partial) function that maps each input to the output of the program, or to nothing if it never halts. Then symbols might be rescued from their equidistance without any geometry. All we would need is a procedure that takes two programs and decides whether they give the same output on every input. Programs could then be sorted into classes of equal meaning. Consider bubble sort and insertion sort. Their texts differ, so as symbols they are as far apart as `dawn` and `xqzv`, yet they compute the same function and any user would call them the same program. This is equality of *meaning*, of what a program does rather than how it is written, and it is exactly what Shannon and Chomsky left out. If it is possible to extract meaning from symbols anywhere, it is in the world of programming. However, Rice's theorem says that it cannot be done.
 
@@ -456,11 +456,11 @@ We turned to programs because they looked like the easy case, a formal language 
 :::
 
 ::: {.answers}
-12. The script `rice_llm_probe.py` gives the ground truth for the variations. `steps(27)` returns 111, and so do the recursive version and the version with other names, dead code and a different control structure. A correct description is the same for all three, because they are the same behaviour in three texts. Changing `3 * n + 1` into `3 * n - 1` changes the behaviour with one character. The sequence from 27 now falls into a cycle and never reaches 1. Tracing a few steps reveals it, and a hasty description keeps describing the original. This failure is a limit of the model, since tracing settles it. Note that here the answer can be certain, because the program has no state other than `n`, so a repeated value proves that it loops forever. The last program is different. It halts if and only if Goldbach's conjecture is false, and nobody knows whether it is, although no counterexample has been found among the numbers checked, up to $4 \times 10^{18}$ as of 2014. An LLM can say that it probably never halts because the conjecture is believed true, and that is a bet and not an answer. If it answers "it halts" or "it does not halt" with confidence, nothing in the answer lets us check it. This failure is a limit of the problem. No model, however good, can settle it.
+1. The script `rice_llm_probe.py` gives the ground truth for the variations. `steps(27)` returns 111, and so do the recursive version and the version with other names, dead code and a different control structure. A correct description is the same for all three, because they are the same behaviour in three texts. Changing `3 * n + 1` into `3 * n - 1` changes the behaviour with one character. The sequence from 27 now falls into a cycle and never reaches 1. Tracing a few steps reveals it, and a hasty description keeps describing the original. This failure is a limit of the model, since tracing settles it. Note that here the answer can be certain, because the program has no state other than `n`, so a repeated value proves that it loops forever. The last program is different. It halts if and only if Goldbach's conjecture is false, and nobody knows whether it is, although no counterexample has been found among the numbers checked, up to $4 \times 10^{18}$ as of 2014. An LLM can say that it probably never halts because the conjecture is believed true, and that is a bet and not an answer. If it answers "it halts" or "it does not halt" with confidence, nothing in the answer lets us check it. This failure is a limit of the problem. No model, however good, can settle it.
 
     A good LLM does not disprove Rice's theorem, for three reasons. First, the theorem is about one fixed procedure that is correct on *every* program and always gives an answer, and a conversation tests the LLM on the programs a person thinks of, which are short, readable and mostly benign. "It was right every time we asked" is a statement about a sample. Second, an LLM is itself a program with a finite set of weights that produces its answer in finitely many steps. If it were right about every program, it would be the decider the theorem forbids. Third, we could not tell. To certify the LLM we need the correct answer for each question, and for the programs that matter, such as the Goldbach one, nobody has it. What a good LLM does is behave like a step-limited tester, with a far richer notion of "step". It answers correctly on the programs whose behaviour can be read off, and for the others it either says that it cannot tell or, worse, it is confidently wrong. In evaluations of 2026, its error rate tends to grow with the length and complexity of the programs [@sultan2026llms] and is generally somewhat higher when a program or its input is perturbed [@spiess2026how], which is the graded, approximate kind of answer that Rice's theorem leaves open and that this chapter is about.
 
-13. Call `next` on the generator once per step, and stop when the generator ends or the budget runs out:
+2. Call `next` on the generator once per step, and stop when the generator ends or the budget runs out:
 
     ```python
     def check(program, budget):
@@ -475,7 +475,7 @@ We turned to programs because they looked like the easy case, a formal language 
 
     The script `rice_semidecider.py` runs the tests. `quick` gives `True` with both budgets, and a program that returns 1 gives a firm `False`. `slow` gives `None` with a budget of 10 and `True` with a budget of 10,000, since it needs 5,001 calls to `next` to end. `forever` gives `None` with every budget, and no budget can do better. After a million steps the tester cannot tell `forever` from a program that would end at step a million and one, so it can never answer `False`. A larger budget can turn `None` into `True` or `False`, but only for programs that end. A firm `False` for every program would need a procedure that decides, for every program, whether it ends with the result 65, and since this is a question about what the program does, Rice's theorem says that no such procedure exists. What survives is one-sided: if the program ends with 65, waiting long enough will confirm it.
 
-14. The script `rice_behavioural_embedding.py` builds both representations. As symbols, the five programs are the rows of the identity matrix and every pair is at distance $\sqrt{2} \approx 1.41$. `bubble_sort` is as far from `insertion_sort` as from `identity`, the orthogonal catastrophe in a new vocabulary. As behaviour vectors of 180 numbers (30 lists of 6 digits), the distances are:
+3. The script `rice_behavioural_embedding.py` builds both representations. As symbols, the five programs are the rows of the identity matrix and every pair is at distance $\sqrt{2} \approx 1.41$. `bubble_sort` is as far from `insertion_sort` as from `identity`, the orthogonal catastrophe in a new vocabulary. As behaviour vectors of 180 numbers (30 lists of 6 digits), the distances are:
 
     | | bubble | insertion | descending | identity | unless_huge |
     |:---|:---:|:---:|:---:|:---:|:---:|
@@ -488,7 +488,7 @@ We turned to programs because they looked like the easy case, a formal language 
     The distance is graded: `bubble_sort` and `insertion_sort` coincide, `identity` is nearer to the sorters than `sort_descending` is, and the groups have a structure that one-hot vectors could not express. But `bubble_sort` and `sort_unless_huge` are also at distance 0, although they are different functions. They disagree only on lists of 1,000 items or more, such as `list(range(1000, 0, -1))`, which none of the probes comes close to. A positive distance is a proof: any probe on which the two outputs differ, for example any list that is not already sorted for `bubble_sort` and `identity`, is a counterexample to equality that can be checked. A zero distance is only the absence of evidence, since finitely many probes cannot cover the infinitely many inputs. This is Rice's theorem seen from the side of embeddings: deciding whether two programs are the same function is impossible, but we can find differences by testing and obtain a graded similarity from the tests that survive, with no guarantee for the rest. Learned code embeddings do the same with a far richer notion of behaviour.
 :::
 
-## Four Thought Experiments {#sec-symbols-no-inside}
+## Four Thought Experiments {#sec-symbols-no-inside .provisional}
 
 This chapter has gone from Shannon to Rice and from one-hot vectors to the impossibility of representing meaning exactly from the text, showing that meaning cannot be found in a symbol taken by itself. Shannon's definition of information does not include the meaning of the message at all, and Chomsky's staircase adds memory according to the grammatical structure without giving the symbols an interior. A table that gives each word its own one-hot vector puts every pair of words at the same distance, so no pair is nearer than any other. And finally, Rice's theorem shows that the obstacle is not only the vagueness of words, since even for programs, whose meaning is a precise function, no procedure can group them by meaning exactly.
 
