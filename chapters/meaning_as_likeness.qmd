@@ -1,5 +1,5 @@
 ---
-status: provisional
+status: idea
 ---
 
 # Meaning as Likeness {#sec-ch-meaning-as-likeness}
@@ -40,7 +40,7 @@ Q2 looks at the near end. In a graded space, near and far are not complements: b
 *See* @sec-likeness-relations-far.
 :::
 
-## A Gallery of Neighbours {#sec-gallery-neighbours .definitive}
+## A Gallery of Neighbours {#sec-gallery-neighbours .idea}
 
 In this section, following the questions of the introduction, we try to establish an initial baseline of the basic properties of these embedding spaces. For that, we answer [Q1](#q-likeness-1), whether nearest neighbours of randomly drawn words look alike to a reader, and whether spaces built in different ways give the same neighbours. It is the null hypothesis or exploratory phase of the chapter, because if the neighbours of random words did not look alike no later statistic would be worth computing. It also fixes the text, the vocabulary and the first two models of this chapter (other losses and texts are in @sec-ch-meaning-as-arrangement).
 
@@ -94,7 +94,7 @@ The gallery showed that near words are related in several ways, not just as syno
 4. Draw the words with `numpy.random.default_rng(0)` inside each band (only for display; the statistics use all pairs), rank the others by cosine by the cosine of the two vectors, and compute the overlap of the two lists of five. The overlap is largest for frequent words and smallest for rare ones, whose counts are small: 49% in band 0 and 19% in band 9 (@fig-gallery-overlap).
 :::
 
-## Which Relations Does Nearness Tell Apart? {#sec-likeness-relation-split .definitive}
+## Which Relations Does Nearness Tell Apart? {#sec-likeness-relation-split .idea}
 
 The loss of the models rewards any relation between words that shows in company, so near words can have any of several relations. For example, as we saw in the previous section, opposites come nearer than synonyms. In this section, in pursuit of an answer to [Q2](#q-likeness-2), we explore the relations for which we have a judge, and check which ones seem to be expressed by nearness of space. For the different tests, we will continue using the two spaces of the previous section (PPMI-SVD and SGNS, text8, $d=100$, the seed of the gallery).
 
@@ -140,7 +140,7 @@ Nearness carries every relation tested, but synonym, hypernym and co-hyponym sho
 4. The script `relation_collapse.py` draws it from the labels of the neighbours (`figures.neighbours`). The left panel falls from about 23% and 25% at rank 1 to 0.5% at ranks 500 to 1,000, and the right panel rises from 56% [55%, 57%] (PPMI-SVD) and 55% [54%, 56%] (SGNS) of the nearest neighbours that carry no relation to 79% at ranks 3 and 4 and 99% at ranks 500 to 1,000. The nearer a neighbour is, the more likely that a dictionary names the relation, but even the nearest one is unnamed in more than half of the cases, so near does not say that a named relation holds. The curves of the two spaces almost coincide.
 :::
 
-## Is Any Relation Associated with Far Pairs? {#sec-likeness-relations-far .definitive}
+## Is Any Relation Associated with Far Pairs? {#sec-likeness-relations-far .idea}
 
 The previous section found that every named relation is nearer than pairs of no relation. Here we look at the other end of the cosine, since a cosine at or below that of random pairs does not by itself say that nothing holds between two words, and a relation could even be what keeps two words apart. It answers [Q3](#q-likeness-3) for the two spaces of the gallery. A relation that nearness does not capture is not a finding, because the relations that a judge can name are a short list out of an unbounded number. The finding would be a relation that is more frequent among far pairs than among pairs in general, and a closed list of eight cannot find it, since the relation may be one that no dictionary lists. So we ask a reader that is given no list.
 
@@ -179,7 +179,7 @@ The test takes five kinds of pair, all of two WordNet words, drawn uniformly and
 
 : The canonical names given to at least 15 pairs of the far pairs (2,000) and the random pairs with no relation (2,000) together. {#tbl-relation-far-names}
 
-The answer would change with another reader, another text or another loss. It cannot exclude a relation that covers less than about 0.15% of the far pairs (3 pairs of 2,000). It says nothing of the pairs that only one space puts far apart, which are most of those below the cut in each space (the other 93%): whether they are far because of the pair or because of the space is the question of @sec-ch-meaning-as-arrangement.
+The answer would change with another reader, another text or another loss. The frequency of the words does not explain the gap, since reweighting the random pairs to the far pairs' frequencies leaves it unchanged. It cannot exclude a relation that covers less than about 0.15% of the far pairs (3 pairs of 2,000). It says nothing of the pairs that only one space puts far apart, which are most of those below the cut in each space (the other 93%): whether they are far because of the pair or because of the space is the question of @sec-ch-meaning-as-arrangement.
 
 ::: {.test-answer #a-likeness-3}
 **ANSWER Q3. Is any relation associated with far pairs?** No. In two static word spaces on text8, an open reader names a relation for 4.6% [3.8%, 5.5%] of the pairs that both spaces put far apart and that no dictionary names, against 10.5% [9.1%, 11.9%] of the random pairs with no relation: far pairs have fewer relations than ordinary unrelated pairs, not more. Every relation of meaning or of use that it names is between 2.6 and 4.5 times rarer among far pairs, and only the relation of spelling is as frequent (0.93 [0.54, 1.54]). The same reader names a relation for 73.5% of the near pairs and for 69% to 100% of the pairs of each known relation, so its silence on far pairs is not a habit. The answer holds for one reader, and it cannot exclude a relation that covers less than about 0.15% of the far pairs.
@@ -197,7 +197,7 @@ The answer would change with another reader, another text or another loss. It ca
 2. The script `relation_unlabelled.py` does it when it draws the sample. The cut is the 1st percentile of the 174.7 million pairs of two WordNet words with none of the eight relations, at -0.096 in PPMI-SVD and -0.103 in SGNS, with 1,690,956 and 1,705,489 pairs below it. 111,332 pairs are below it in both, 6.6% and 6.5% of each, so the two spaces agree on very little of what is far.
 :::
 
-## Nearness Is Likeness {#sec-prop-nearness}
+## What Can a Distance Between Static Vectors Say About Likeness? {#sec-prop-nearness .idea}
 
 ::: {.test-answer #a-likeness}
 **ANSWER. What can a distance between static vectors say about likeness?** It says that some relation of company holds between two words, and it cannot say which one. In two static word spaces on text8, with one seed each and one reader, the three tests found it in three steps. The nearest neighbours of a word look alike, but "alike" covers forms of one word, words of one field and even opposites (Q1). Every relation that a judge names leaves a trace, in the same order for both losses, and the weakest traces are those of synonym, hypernym and co-hyponym, so a cosine of a given size fits several relations (Q2). The far end says less than the near end. Far pairs hold fewer relations than pairs chosen at random, so a far cosine is a sign of less relation and not of a contrary one, and the test cannot exclude a rare relation (Q3).
