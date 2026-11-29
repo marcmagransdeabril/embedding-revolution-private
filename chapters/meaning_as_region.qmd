@@ -102,6 +102,16 @@ Sources (first pass). Concepts as convex regions of a conceptual space [@gardenf
 
 Sceptics and balance. None of the sceptical sources collected so far bears on this property, and the section says so instead of implying agreement: it rests on the sources above, has no counter-evidence gathered, and stays a hypothesis until a test is chosen.
 
+<!-- salvaged from chapters/curse_of_dimensionality.qmd (snapshot: embedding-technologies-stubs-v2/curse_of_dimensionality.qmd), section sec-high-dimensional-trap -->
+
+## The High-Dimensional Trap {#sec-high-dimensional-trap}
+*Why volume concentrates in a thin shell and corners are empty, and why the probability mass of a Gaussian, the usual distribution of a random embedding, also sits in a thin shell at a fixed radius [@bishop2024deep].*
+
+<!-- salvaged from chapters/curse_of_dimensionality.qmd (snapshot: embedding-technologies-stubs-v2/curse_of_dimensionality.qmd), section sec-concentration-measure -->
+
+## Concentration of Measure {#sec-concentration-measure}
+*Why random vectors are nearly orthogonal and Euclidean distances concentrate [@vershynin2018high], so that the nearest and the farthest neighbour become almost equally far [@beyer1999nearest], which forces the approximate search of @sec-ch-memory-retrieval. Hubness, a few points that appear among the nearest neighbours of very many, is related to distance concentration but distinct from it [@radovanovic2010hubs], and it is a practical problem of shared embedding spaces [@rostami2021transfer] (@sec-ch-meaning-across-senses). Anisotropy, by contrast, is a property of trained spaces (@sec-ch-meaning-in-context).*
+
 <!-- salvaged from chapters/curse_of_dimensionality.qmd (snapshot: embedding-technologies-stubs-v2/curse_of_dimensionality.qmd), section sec-statistical-curse-why-learning -->
 
 ## The Statistical Curse: Why Learning Needs Structure {#sec-statistical-curse-why-learning}
