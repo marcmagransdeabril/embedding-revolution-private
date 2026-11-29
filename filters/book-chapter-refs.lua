@@ -38,7 +38,9 @@ local function chapter_numbers()
 end
 
 local nums = chapter_numbers()
-local prefix = (root == "") and "chapters/" or ""
+-- Pages in parts/ sit next to chapters/, not inside it (the filter runs in the directory of the page).
+local cwd = pandoc.system.get_working_directory()
+local prefix = (root == "") and "chapters/" or (cwd:find("/parts$") and "../chapters/" or "")
 
 function Cite(c)
   local cit = c.citations[1]
