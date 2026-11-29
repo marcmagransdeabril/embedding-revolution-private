@@ -5,7 +5,9 @@ status: idea
 # Meaning Across Senses: Many Views, One Space {#sec-ch-meaning-across-senses}
 
 <!-- Task 6 template -->
-*Part I, the Ultimate Librarian: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-region. **Question: does a second sense add meaning beyond the pairing?**
+*Part I, the Ultimate Librarian: can a computer store and search knowledge by meaning?* This chapter follows @sec-ch-meaning-as-region. **Question: does a second sense add meaning beyond the pairing?**
+
+<!-- OPEN (review of parts/part_i.qmd, author: not an issue for the Part page, to be aligned here): the Part I page says the librarian must store knowledge at any granularity and format (book, chapter, phrase, picture, photograph, video, sound clip). This chapter has to say which of those senses it tests (text and image with CLIP, perhaps audio) and which stay out of reach, so that the Part promise and the chapter agree. -->
 
 *Data, models and loss.* Data: Image-caption pairs for CLIP (to be chosen) and the toy of digits and their names; the text8 SGNS space as the text-only baseline. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
 

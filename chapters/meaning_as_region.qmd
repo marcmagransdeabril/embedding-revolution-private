@@ -5,7 +5,7 @@ status: idea
 # Meaning as Region: Concepts, Hierarchies and Subspaces {#sec-ch-meaning-as-region}
 
 <!-- Task 6 template -->
-*Part I, the Ultimate Librarian: can a computer shelve and find things by meaning alone, with one fixed place for each thing?* This chapter follows @sec-ch-meaning-as-direction. **Question: does a region hold a concept better than a point?**
+*Part I, the Ultimate Librarian: can a computer store and search knowledge by meaning?* This chapter follows @sec-ch-meaning-as-direction. **Question: does a region hold a concept better than a point?**
 
 *Data, models and loss.* Data: The text8 SGNS space and the WordNet hypernym tree, for the Poincare embedding of nouns. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
 

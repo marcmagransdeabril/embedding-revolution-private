@@ -1,16 +1,16 @@
-# The Ultimate Librarian {.unnumbered}
+# The Ultimate Librarian {#sec-part-i .unnumbered}
 
-Imagine that we would like to have the utlimate librarian. A human or machine that knows all the existing knowledge and can retrieve it effectively een when we do not know exactly what we are looking for. It is like an extension of your favorite bookstore, when you ask for a book you do not know the title or author of. The utlimaate librarian really understands what you are looking for and finds it. But now, this utlimate librarian must store knowledge on any level of granularity and format, a book, a chapter ,a phrase, a picture, a photograph, a video, a sounds clip.
+Imagine that we would like to have the ultimate librarian. A human or machine that knows all the existing knowledge and can retrieve it effectively even when we do not know exactly what we are looking for. It is like an extension of your favorite bookstore, when you ask for a book you do not know the title or author of. The ultimate librarian really understands what you are looking for and finds it. But in addition, this ultimate librarian must store knowledge on any level of granularity and format, a book, a chapter, a phrase, a picture, a photograph, a video, a sound clip.
 
-Can a computer store and search knowledge by meaning? We will ask it of embedding vectors: each word, image or passage becomes a list of numbers, a point in a space, and where the point sits is all the computer has to go by. Each chapter of this Part takes one  goal and question and performs simple experiments to understand the limitation and capabilities of the different models (@tbl-part-i-questions).
+Can a computer store and search knowledge by meaning? We will ask it of embedding vectors: each word, image or passage becomes a list of numbers, a point in a space, and where the point sits is all the computer has to go by. Each chapter of this Part takes one goal and question and performs simple experiments to understand the limitations and capabilities of the different models (@tbl-part-i-questions).
 
 | Chapter | Question |
 |:----------|:---------------------------------------|
 | @sec-ch-meaning-as-likeness | what can a distance between static vectors say about likeness? |
-| @sec-ch-meaning-as-difference | does the operations between embedding vectors has also meaning? |
+| @sec-ch-meaning-as-difference | do the operations between embedding vectors also have meaning? |
 | @sec-ch-meaning-as-direction | are directions in space privileging certain qualities? |
 | @sec-ch-meaning-as-region | does a region hold a concept better than a point? |
 | @sec-ch-meaning-across-senses | does a second sense add meaning beyond the pairing? |
 | @sec-ch-memory-retrieval | can the librarian find the passage that answers a question? |
 
-: The question of each chapter of Part I. {#tbl-part-i-questions}
+: The questions of each chapter of Part I. {#tbl-part-i-questions}
