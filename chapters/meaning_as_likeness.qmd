@@ -6,11 +6,11 @@ status: idea
 
 The last chapter showed a table of one-hot symbols in which every pair of words is equally far apart, so that no pair is nearer than another, and Rice's theorem put exact meaning out of reach. What is left is a graded nearness, which is what learned embedding spaces provide. This chapter opens Part I, the Ultimate Librarian, whose question is whether a computer can store and search knowledge by meaning, and asks its first question: what can a distance between static vectors say about likeness of meaning between words?
 
-Since a symbol has no interior to read such structure from, we must look instead at its relations with other symbols. `dawn` and `dusk` are likely to keep different company, while `sunrise`, `morning` and `early` should appear close to each other. A word can be known by the company it keeps. Words that keep similar company tend to have similar meanings, an idea that linguists call the *distributional hypothesis* [@harris1954distributional; @firth1957synopsis], and the company of a word is something we can count in a large body of text. 
+Since a symbol has no interior to read such likeness from, we must look instead at its relations with other symbols. `dawn` and `dusk` are likely to keep different company, while `sunrise`, `morning` and `early` should appear close to each other. A word can be known by the company it keeps. Words that keep similar company tend to have similar meanings, an idea that linguists call the *distributional hypothesis* [@harris1954distributional; @firth1957synopsis], and the company of a word is something we can count in a large body of text.
 
-In this chapter we will exploit and test the distributional hypothesis with two different models generating embeddings of dimension $d = 100$. These models will then be used to evaluate how well nearness in the embedding space corresponds to likeness of meaning between words, the first step necessary for a faithful storage and retrieval of things alike. That is, how far the nearness of embeddings can be trusted as a measure of likeness. This chapter is only about words, one vector per word. Phrases and sentences (@sec-ch-meaning-across-scales), a word in its context (@sec-ch-meaning-in-context) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters, and so does the step from one meaning to another (@sec-ch-meaning-as-difference).
+In this chapter we will test the distributional hypothesis with two different models generating embeddings of dimension $d = 100$: Positive Pointwise Mutual Information with Singular Value Decomposition (PPMI-SVD) and Skip-Gram with Negative Sampling (SGNS), further detailed in @sec-ch-zoo-of-models. These models will then be used to evaluate how well nearness in the embedding space corresponds to likeness of meaning between words, the first step necessary for faithful storage and retrieval of things alike. That is, how far the nearness of embeddings can be trusted as a measure of likeness. This chapter is only about words, one vector per word. Phrases and sentences (@sec-ch-meaning-across-scales), a word in its context (@sec-ch-meaning-in-context) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters, and so does the step from one meaning to another (@sec-ch-meaning-as-difference).
 
-The chapter procees in three steps. First, we ask whether the nearest neighbours of random words look alike, within and between embedding spaces:
+The chapter proceeds in three steps. First, we ask whether the nearest neighbours of random words look alike, within and between embedding spaces:
 
 ::: {.test #q-likeness-1}
 **QUESTION 1.1. Do the neighbours of random words look alike within and between spaces?** Before any statistic, do the nearest neighbours of randomly drawn words look alike to a reader, and do spaces built in different ways give the same neighbours for the same words?
@@ -18,7 +18,7 @@ The chapter procees in three steps. First, we ask whether the nearest neighbours
 *See* @sec-gallery-neighbours.
 :::
 
-Then we ask which relations nearness captures at the near end. A model trained on company has no reason to favour similarity, and the loss could as well reward any relation that leaves a trace in company, so we ask which relations nearness actually separates from pairs of no relation.
+Then we ask which relations nearness captures at the near end. A model trained on company has no reason to favour similarity, and the loss could as well reward any relation that leaves a trace in company, so we test which relations nearness actually separates from pairs of no relation.
 
 ::: {.test #q-likeness-2}
 **QUESTION 1.2. Which relations does nearness tell apart?** Of the relations that a judge can name, which are nearer or farther than pairs of no relation, which does nearness not tell apart, how many of the near pairs carry none of them, and is the answer the same for spaces built in different ways?
@@ -26,10 +26,10 @@ Then we ask which relations nearness captures at the near end. A model trained o
 *See* @sec-likeness-relation-split.
 :::
 
-Finally, we turn to the far end and ask whether any relation is associated with pairs that are far apart. A cosine near zero is what unrelated pairs give, not what we get when something pushes two words apart, so the far end needs a test of its own, against the null and not against its opposite.
+Finally, we turn to the far end and ask whether any relation is associated with pairs that are far apart. A cosine near zero is what unrelated pairs give, not what we get when something pushes two words apart, so the far end needs a test of its own, against the null of random pairs and not against the near end.
 
 ::: {.test #q-likeness-3}
-**QUESTION 1.3. Is any relation associated with far pairs?** Far means at or below the 1st percentile of the cosine of the pairs of two WordNet words that no judge names, in both of two spaces built in different ways (a pair is far only if it is far in each space, with the percentile taken per space). Among the relations that a judge can name, is any of them more frequent among far pairs than among pairs in general?
+**QUESTION 1.3. Is any relation associated with far pairs?** Far means at or below the 1st percentile, taken per space, of the cosine of the pairs of two WordNet words that no judge names, and a pair counts as far only if it is far in both of two spaces built in different ways. Among the relations that a judge can name, is any of them more frequent among far pairs than among pairs in general?
 
 *See* @sec-likeness-relations-far.
 :::
