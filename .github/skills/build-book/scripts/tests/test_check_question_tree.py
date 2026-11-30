@@ -105,7 +105,7 @@ def write_chapter(root, stem, body, status="idea"):
     (root / "chapters" / f"{stem}.qmd").write_text(f"---\nstatus: {status}\n---\n\n# T {{#sec-ch-{stem}}}\n\n{body}", encoding="utf-8")
 
 
-GOOD_BODY = ("Intro @sec-zoo-a @sec-zoo-b.\n\n## Question and Answer {#sec-x}\n\n*Next:* y.\n\n## Exercises {#sec-e}\n\n"
+GOOD_BODY = ("Intro @sec-zoo-a @sec-zoo-b.\n\n## A Section {#sec-x}\n\n*Next:* y.\n\n"
              "::: {.questions}\n1. q\n:::\n\n::: {.answers}\n1. a\n:::\n")
 
 
@@ -115,11 +115,15 @@ def test_chapter_with_template_has_no_findings(tmp_path):
     assert cqt.check_chapter(c, tmp_path) == []
 
 
-def test_missing_sections_and_model_are_findings(tmp_path):
+def test_questions_may_sit_in_any_section_and_no_exercises_section_is_required(tmp_path):
+    body = "Intro @sec-zoo-a @sec-zoo-b.\n\n## One {#sec-1}\n\n::: {.questions}\n1. q\n:::\n\n::: {.answers}\n1. a\n:::\n\n## Two {#sec-2}\n\n*Next:* y.\n"
+    write_chapter(tmp_path, "alpha", body)
+    assert cqt.check_chapter(rows().chapters[0], tmp_path) == []
+
+
+def test_missing_next_and_model_are_findings(tmp_path):
     write_chapter(tmp_path, "alpha", "Intro @sec-zoo-a.\n")
     found = cqt.check_chapter(rows().chapters[0], tmp_path)
-    assert any("Question and Answer" in f for f in found)
-    assert any("Exercises" in f for f in found)
     assert any("Next" in f for f in found)
     assert any("sec-zoo-b" in f for f in found)
 
@@ -201,11 +205,3 @@ def test_part_title_is_read_from_the_part_page(tmp_path):
     assert cqt.check_quarto(rows(), tmp_path) == []
     (tmp_path / "parts" / "p2.qmd").write_text("# Other\n", encoding="utf-8")
     assert any("Part titles" in f for f in cqt.check_quarto(rows(), tmp_path))
-
-
-def test_exercises_must_be_the_last_section_after_the_answer(tmp_path):
-    write_chapter(tmp_path, "alpha", GOOD_BODY + "\n## Late {#sec-late}\n\ntext\n")
-    assert any("last section" in f for f in cqt.check_chapter(rows().chapters[0], tmp_path))
-    swapped = GOOD_BODY.replace("## Question and Answer {#sec-x}", "## Exercises {#sec-e0}").replace("## Exercises {#sec-e}", "## Question and Answer {#sec-q0}")
-    write_chapter(tmp_path, "alpha", swapped)
-    assert any("last section" in f for f in cqt.check_chapter(rows().chapters[0], tmp_path))

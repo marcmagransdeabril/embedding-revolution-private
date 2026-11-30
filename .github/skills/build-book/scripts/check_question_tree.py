@@ -6,8 +6,9 @@ grouped in Parts. Checks, in stages (a stage is run by a flag, so that the check
 restructured):
 
   (default)   the tree itself: one question each, one or two models, valid zoo anchors, no chapter twice.
-  --files     each chapter file has the template (Question and Answer, Next, Exercises), names its models by their zoo
-              anchors, and has at most 10 exercises.
+  --files     each chapter file has the template (a *Next:* line), names its models by their zoo anchors, and has at
+              most 10 exercises. The questions belong to the sections (a `.questions` block at the end of each one) and
+              the answers are gathered at the end of the book (chapters/solutions.qmd, see sync_solutions.py).
   --zoo       each model anchor exists in chapters/zoo_of_models.qmd.
   --quarto    _quarto.yml lists the chapters in the order and the Parts of the tree.
   --all       all of the above.
@@ -140,17 +141,8 @@ def check_chapter(c: Chapter, root: Path) -> list[str]:
     if text is None:
         return [f"{c.stem}: chapters/{c.stem}.qmd does not exist"]
     found = []
-    if not re.search(r"^## Question and Answer\b", text, re.M):
-        found.append(f"{c.stem}: no section '## Question and Answer'")
     if not re.search(r"^\*Next:\*", text, re.M):
         found.append(f"{c.stem}: no line starting '*Next:*'")
-    if not re.search(r"^## Exercises\b", text, re.M):
-        found.append(f"{c.stem}: no section '## Exercises'")
-    heads = re.findall(r"^## (.*?)(?:\s*\{[^}]*\})?\s*$", text, re.M)
-    names = [h.split(":")[0].strip() for h in heads]
-    if "Question and Answer" in names and "Exercises" in names:
-        if not (names.index("Question and Answer") < names.index("Exercises") == len(names) - 1):
-            found.append(f"{c.stem}: 'Question and Answer' must come before 'Exercises', and 'Exercises' must be the last section")
     for name, anchor in c.models:
         if anchor != "testbed" and f"@{anchor}" not in text:
             found.append(f"{c.stem}: model {name} is not cited by its zoo anchor @{anchor}")

@@ -8,10 +8,15 @@ be lost from the PDF. This is always an error above the limit. `_quarto.yml` ask
 reads it after `make pdf`. An overflow larger than --max-pt (default 5 pt, a bit less than the outer margin of 54 pt, so
 anything smaller is invisible) is an error. The report gives the size, the page, and the start of the offending line.
 
-Usage: check_pdf_overflow.py [--log index.log] [--max-pt 5] [--list-all]
+A second check reads the PDF itself, because a box drawn over the text above it leaves no trace in the log: the title bar of a
+"Review Questions" box must start at least MIN_GAP_PT below the last line of text above it. A box that starts too close was drawn over
+the end of the box of the answer before it (the last line and the bottom rule are hidden).
+
+Usage: check_pdf_overflow.py [--log index.log] [--pdf _book/The-Embedding-Revolution.pdf] [--max-pt 5] [--list-all]
 """
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +24,26 @@ ROOT = Path(__file__).resolve().parents[4]
 OVERFULL = re.compile(r"^Overfull \\hbox \(([\d.]+)pt too wide\)(.*)$")
 OVERFULL_V = re.compile(r"^Overfull \\vbox \(([\d.]+)pt too high\) has occurred while \\output is active")
 PAGE = re.compile(r"\[(\d+)(?=[\s\]]|$)")  # a page that was shipped out: [53] or [53 (the closing bracket comes lines later)
+
+
+PDF = ROOT / "_book" / "The-Embedding-Revolution.pdf"
+WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>')
+MIN_GAP_PT = 6.0  # the gap above the title of a box is 10 pt or more when the box is placed well; -1 pt when it covers the text above
+
+
+def box_overlaps(bbox_xml: str, min_gap: float = MIN_GAP_PT):
+    """Yields (page, gap in pt) for every "Review Questions" title that starts less than `min_gap` below the text above it.
+
+    `bbox_xml` is the output of `pdftotext -bbox`; the gap is measured against the words above the title that share its columns.
+    """
+    for page, chunk in enumerate(bbox_xml.split("<page ")[1:], 1):
+        words = [(float(a), float(b), float(c), float(d), t) for a, b, c, d, t in WORD.findall(chunk)]
+        for i, w in enumerate(words[:-1]):
+            if w[4] != "Review" or words[i + 1][4] != "Questions":
+                continue
+            gaps = [w[1] - v[3] for v in words if v[1] < w[1] and w[1] - v[1] < 30 and v[0] < w[2] and v[2] > w[0]]
+            if gaps and min(gaps) < min_gap:
+                yield page, min(gaps)
 
 
 def find_log() -> Path:
@@ -55,6 +80,7 @@ def overflows(log: Path):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--log", type=Path, help="LaTeX log (default: the latest *.log of the project root)")
+    parser.add_argument("--pdf", type=Path, default=PDF, help="PDF to check for boxes drawn over the text above them")
     parser.add_argument("--max-pt", type=float, default=5.0, help="largest overflow tolerated, in pt (default 5)")
     parser.add_argument("--list-all", action="store_true", help="also list the overflows below the limit")
     args = parser.parse_args()
@@ -67,7 +93,16 @@ def main() -> int:
             flag = "ERROR" if size > args.max_pt else "minor"
             direction = "too high" if "does not fit" in where else "too wide"
             print(f"{flag}: {size:.1f}pt {direction}, after page [{page}] (PDF page {pdf_page + 1}) {where}\n         {excerpt}", file=sys.stderr)
-    if bad:
+    covered = []
+    if args.pdf.exists():
+        xml = subprocess.run(["pdftotext", "-bbox", str(args.pdf), "-"], capture_output=True, text=True, check=True).stdout
+        covered = list(box_overlaps(xml))
+        for page, gap in covered:
+            print(f"ERROR: the Review Questions box on PDF page {page} starts {gap:.1f}pt below the text above it "
+                  f"(at least {MIN_GAP_PT:g}pt expected): it covers the end of the box above", file=sys.stderr)
+    if bad or covered:
+        if not bad:
+            return 1
         print(f"\nERROR: {len(bad)} formula(s), table(s), line(s) or page(s) stick out of the text block by more than {args.max_pt:g}pt "
               f"in {log.name}. Split the formula (aligned), narrow the table (relative column widths in the separator row) "
               f"or rephrase.", file=sys.stderr)
