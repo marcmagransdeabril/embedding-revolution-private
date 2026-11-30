@@ -6,7 +6,7 @@ vocabulary is sorted by frequency; five equal bands, 0 the most frequent):
 
 1. How many relations does a pair hold, on average, as a function of the frequency of its words? The average number of the eight
    relations of the next section per pair of the vocabulary (a pair that holds two counts twice), split by relation so that the parts
-   add up to the total, and the share of pairs that hold at least one; as a function of the frequency of the rarer word of the pair
+   add up to the total; as a function of the frequency of the rarer word of the pair
    and of the more frequent one, in ten bins of 3,000 words each (equal numbers of words, so that every bin has the same sample size). The denominator is every pair of the vocabulary. This
    describes the judges and not the spaces; the intervals resample the words.
 2. How does the cosine scale of a word depend on its frequency? For each word, its mean cosine to every other word of the
@@ -34,7 +34,6 @@ import utils
 FREQ_BANDS = 5  # bands of rank, so that the 16,086 synonym pairs fill the 15 cells (rarer band <= other band)
 RESAMPLES = 200
 RATE_BINS = 10  # bins of equal numbers of words
-ANY = relations.ANY  # pairs that hold at least one relation (a pair counts once)
 TOTAL = "all relations"  # a pair counts once for each relation that it holds: the stacked parts add up to it
 
 
@@ -126,29 +125,31 @@ def average_relations(pairs: np.ndarray, times: np.ndarray, bin_of: np.ndarray, 
     return np.where(every > 0, held / np.where(every > 0, every, 1), np.nan)
 
 
-def average_intervals(pairs: np.ndarray, bin_of: np.ndarray, rarer: bool, size: int, seed: int = 0) -> np.ndarray:
-    """(bins, 3): the average in each bin with its 95% percentile interval over the words (the same draws for every set of pairs)."""
-    point = average_relations(pairs, np.ones(size), bin_of, rarer)
+def bootstrap_averages(sets: dict, bin_of: np.ndarray, rarer: bool, size: int, seed: int = 0) -> np.ndarray:
+    """(draws, sets, bins): the average of every set of pairs in every bin, for RESAMPLES resamples of the words. All the sets share each
+    draw, so that sums of sets (the stacked layers) keep the uncertainty of the sum."""
     rng = np.random.default_rng(seed)
-    boots = np.array([average_relations(pairs, np.bincount(rng.integers(0, size, size), minlength=size).astype(float), bin_of, rarer)
-                      for _ in range(RESAMPLES)])
-    low, high = np.nanpercentile(boots, [2.5, 97.5], axis=0)
-    return np.column_stack([point, low, high])
+    out = np.empty((RESAMPLES, len(sets), bin_of.max() + 1))
+    for d in range(RESAMPLES):
+        times = np.bincount(rng.integers(0, size, size), minlength=size).astype(float)
+        for k, pairs in enumerate(sets.values()):
+            out[d, k] = average_relations(pairs, times, bin_of, rarer)
+    return out
 
 
 def relation_rates(pairs: dict, counts: np.ndarray, size: int) -> dict:
-    """The average number of relations of a pair (all together, any, and each of the eight), by frequency of the rarer and of the more
-    frequent word of the pair."""
-    sets = {name: pairs[name] for name in relations.RELATIONS}
-    keys = np.unique(np.concatenate([utils.pair_keys(p, size) for p in sets.values()]))
-    sets = {TOTAL: np.concatenate(list(sets.values())), ANY: np.column_stack([keys // size, keys % size]), **sets}
+    """The average number of relations of a pair (all together and each of the eight), by frequency of the rarer and of the more
+    frequent word of the pair, with 95% bootstrap intervals over the words (of the total and of each relation)."""
+    sets = {TOTAL: np.concatenate([pairs[name] for name in relations.RELATIONS]), **{name: pairs[name] for name in relations.RELATIONS}}
     edges = rank_edges(size)
     bin_of = bin_of_words(edges, size)
     x = [float(np.exp(np.log(counts[edges[k]:edges[k + 1]]).mean())) for k in range(len(edges) - 1)]  # geometric mean count of a bin
     out = {"edges": edges.tolist(), "count_of_bin": x, "rarer": {}, "more_frequent": {}}
     for label, rarer in (("rarer", True), ("more_frequent", False)):
-        for name, p in sets.items():
-            out[label][name] = average_intervals(p, bin_of, rarer, size).tolist()
+        boots = bootstrap_averages(sets, bin_of, rarer, size)
+        for k, (name, p) in enumerate(sets.items()):
+            low, high = np.nanpercentile(boots[:, k], [2.5, 97.5], axis=0)
+            out[label][name] = np.column_stack([average_relations(p, np.ones(size), bin_of, rarer), low, high]).tolist()
     return out
 
 
@@ -178,8 +179,7 @@ def print_rates(rates: dict) -> None:
     for label in ("rarer", "more_frequent"):
         print(f"\naverage number of relations per 1,000 pairs of the vocabulary, by the {label.replace('_', ' ')} word of the pair:")
         for k, x in enumerate(rates["count_of_bin"]):
-            total, any_ = (np.array(rates[label][n][k]) * 1000 for n in (TOTAL, ANY))
-            print(f"  count {x:>9,.0f}: all relations {gallery.fmt(tuple(total))}   at least one {gallery.fmt(tuple(any_))}")
+            print(f"  count {x:>9,.0f}: all relations {gallery.fmt(tuple(np.array(rates[label][TOTAL][k]) * 1000))}")
 
 
 def analyse(name: str, emb: np.ndarray, syn, ant, band, covered) -> dict:
@@ -226,7 +226,7 @@ def main() -> None:
         order = "kept" if table["synonym_vs_antonym"][2] < 0.5 else "not kept"
         print(f"verdict {name}: both relations stay above 0.5 when matched on frequency; antonyms nearer than synonyms is {order}")
     utils.save_results("gallery_frequency", results)
-    figures.frequency_relations(results["rates"], relations.RELATIONS, TOTAL, ANY, results["mean_cosine"])
+    figures.frequency_relations(results["rates"], relations.RELATIONS, TOTAL, results["mean_cosine"])
 
 
 if __name__ == "__main__":

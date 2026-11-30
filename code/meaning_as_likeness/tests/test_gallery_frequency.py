@@ -65,3 +65,12 @@ def test_mean_cosine_per_word_matches_the_direct_average():
     u = emb / np.linalg.norm(emb, axis=1, keepdims=True)
     direct = np.array([np.mean([u[i] @ u[j] for j in range(50) if j != i]) for i in range(50)])
     assert np.allclose(gf.mean_cosine_per_word(emb), direct)
+
+
+def test_stacked_draws_add_up_to_the_draw_of_the_union(monkeypatch):
+    """With the same word draws, the average of two sets of pairs added is the average of the two sets taken together."""
+    a, b = np.array([[0, 5], [1, 7]]), np.array([[2, 9], [3, 8], [4, 9]])
+    sets = {"a": a, "b": b, "both": np.concatenate([a, b])}
+    monkeypatch.setattr(gf, "RESAMPLES", 20)
+    boots = gf.bootstrap_averages(sets, np.arange(10), True, 10)
+    assert np.allclose(boots[:, 0] + boots[:, 1], boots[:, 2], equal_nan=True)

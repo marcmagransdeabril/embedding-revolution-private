@@ -113,23 +113,23 @@ def overlap_by_band(overlap: dict, size: int) -> None:
     save(fig, "gallery_overlap")
 
 
-def frequency_relations(rates: dict, names: list[str], total: str, any_relation: str, mean_cosine: dict) -> None:
+def frequency_relations(rates: dict, names: list[str], total: str, mean_cosine: dict) -> None:
     """How many relations a pair of words holds, on average, by the frequency of its words. Top, by the rarer word of the pair; bottom,
     by the more frequent one. The stacked parts are the eight relations and add up to the black line, the average number of relations
-    per pair (a pair that holds two counts twice); the dashed line is the share of pairs that hold at least one. Per 1,000 pairs of the
-    vocabulary; the band is the bootstrap 95% interval over words of the total. Third panel: the mean cosine of a word with all the other
+    per pair (a pair that holds two counts twice). Per 1,000 pairs of the vocabulary. The bars on the black line are the bootstrap 95%
+    interval over words of the total. Third panel: the mean cosine of a word with all the other
     words, by the number of occurrences of the word itself, in each space (line and bootstrap 95% interval over the words of the bin; the
     lighter band holds the middle 90% of the words)."""
     x = np.array(rates["count_of_bin"])
     colors = {n: plt.cm.tab10(k) for k, n in enumerate(names)}  # eight distinguishable relations; the groups of the next section are not drawn here
     fig, axes = plt.subplots(3, 1, figsize=(6.5, 8.6), sharex=True)
+    axes[1].sharey(axes[0])  # the two relation panels share the scale of the y-axis, so that their heights can be compared
     for ax, (key, title) in zip(axes[:2], (("rarer", "rarer word of the pair"), ("more_frequent", "more frequent word of the pair"))):
         layers = [np.nan_to_num(np.array(rates[key][n])[:, 0]) * 1000 for n in names]
         ax.stackplot(x, layers, colors=[colors[n] for n in names], labels=names, lw=0.3, zorder=2)
         t = np.array(rates[key][total]) * 1000
-        ax.plot(x, t[:, 0], color="black", lw=1.2, label="all relations (stack)")
-        ax.fill_between(x, t[:, 1], t[:, 2], color="black", alpha=0.15, lw=0, zorder=1)
-        ax.plot(x, np.array(rates[key][any_relation])[:, 0] * 1000, color="black", lw=1.2, ls="--", label="pairs with at least one")
+        ax.errorbar(x, t[:, 0], yerr=[t[:, 0] - t[:, 1], t[:, 2] - t[:, 0]], color="black", lw=1.2, marker="o", ms=3, capsize=2.5,
+                    label="all relations (stack), 95% interval", zorder=3)
         ax.set_xscale("log")
         ax.set_ylabel("relations per 1,000 pairs")
         ax.set_title(title, fontsize=8)
@@ -145,6 +145,6 @@ def frequency_relations(rates: dict, names: list[str], total: str, any_relation:
     ax.legend(fontsize=6)
     ax.grid(alpha=0.25)
     axes[2].set_xlabel("occurrences of the word in the text")
-    axes[0].legend(fontsize=6, ncol=2, loc="upper right")
+    axes[0].legend(fontsize=6, ncol=2, loc="upper left")
     fig.tight_layout()
     save(fig, "gallery_frequency")
