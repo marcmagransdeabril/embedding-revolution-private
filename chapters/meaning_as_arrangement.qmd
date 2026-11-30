@@ -26,6 +26,8 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 
 *Goal 3, alignment without pairs (Quine's indeterminacy, the universal translator).* The expectation is that two spaces of languages that describe a similar world can be aligned with no dictionary and that the matching is well determined where the structures are similar, which is evidence against the radical case of indeterminacy for that part of the structure and not a refutation of it. Quine's radical case would be two alignments of equal fit that disagree on the neighbours of held-out words [@quine1960word]; the run counts distinct equal-loss alignments and their disagreement (@sec-same-map-different-north). *This goal receives Q14 (@sec-likeness-handed-to-meaning-as-arrangement).*
 
+*Goal 3b, a ladder of alignments (proposed by the author).* The expectation is that alignment gets harder at each rung: same model with two seeds, two different models, two human languages, and last an animal communication system against a human-language model. The first rungs calibrate the last, which is speculative and without a judge (@sec-test-translator).
+
 *Goal 4, relative representations (Moschella and colleagues).* If each item is described by its cosines to a set of anchors, two spaces become comparable without alignment. The expectation is that relative representations of two seeds are closer than their raw coordinates by a stated margin; the run is a small experiment on the spaces of the chapter on likeness [@moschella2023relative] (@sec-arr-relative).
 
 *Goal 5, the shape of a representation.* The expectation is that the persistent homology of the point cloud of a trained space is stable across seeds and that it does or does not support the manifold hypothesis of the appendix on dimensionality; the run needs a persistence computation, which is not yet in the allowed dependencies (@sec-measuring-shape-representation).
@@ -162,14 +164,15 @@ Sources (first pass). Geometry as what survives a group of transformations [@kle
 
 Varies the language, or the species (lateral). There may be no judge and no ground truth. The test is asymmetric: a pass is informative, a failure is not, because the spaces may differ for reasons that say nothing about meaning. It needs calibration on two human languages before any other case is claimed. Introduced in @sec-symbols-no-inside (idea 15 of `notes/ideas.qmd`); the property it rests on is @sec-prop-arrangement and the symmetries of @sec-prop-invariance.
 
-Rungs (first draft):
+Rungs (first draft, in order of difficulty; each rung is the control of the next, and the null is a random rotation):
 
-0. Calibration on two human languages with no dictionary, and with a small seed dictionary, against a random rotation as the null.
-1. Recovery of structure beyond the words (relations, not points).
-2. A test of order (a shuffled text as the control).
-3. Later rungs are speculative and are not listed until the earlier ones have results.
+0. Same model, same text, different seeds: can the two spaces be mapped (orthogonal Procrustes with the words as pairs, then with no pairs)? This is the floor: if it fails, nothing above it can be claimed.
+1. Two different models on the same text (SGNS against PPMI-SVD, then models of different architecture and dimension): can their spaces be mapped, and is the map worse than between seeds by more than the seed gap?
+2. Two human languages with no dictionary, and with a small seed dictionary, against the null.
+3. Recovery of structure beyond the words (relations, not points), and a test of order (a shuffled text as the control).
+4. Speculative: an embedding of an animal communication system (whale codas, bird song units) mapped onto a human-language model. There is no ground truth and no judge, and a failure is not informative: the units may not be words, the corpus is small, and the space may differ for reasons that say nothing about meaning. A pass would be informative only if rung 2 passes and a shuffled or synthetic non-language sequence of the same size fails.
 
-Expected reach: this chapter reaches 0.
+Expected reach: this chapter reaches 1 or 2; rung 4 is stated so that it is not claimed. These tests are easier to state than to run, and the author's ideas are kept even if they prove out of reach (dropped ones go to `notes/ideas.qmd`).
 
 <!-- salvaged from chapters/meaning_as_likeness.qmd (snapshot: embedding-technologies-stubs-v2/meaning_as_likeness.qmd), section sec-likeness-which: the questions that the likeness chapter hands on -->
 
