@@ -25,7 +25,7 @@ def save(fig, name: str) -> None:
 
 
 def neighbours_gallery(vocab: list[str], counts: np.ndarray, queries, controls, neighbours: dict, rule: dict) -> None:
-    """One query per frequency band, from the most frequent to the rarest, with its number of occurrences in the training text, its five
+    """One query per frequency band, from the rarest to the most frequent, with its number of occurrences in the training text, its five
     nearest neighbours in each space, and five random words of the band."""
     names = list(neighbours)
     fig, ax = plt.subplots(figsize=(6.5, 7.0))
@@ -97,7 +97,7 @@ def auc_bars(results: dict, names: list[str]) -> None:
 
 
 def overlap_by_band(overlap: dict, size: int) -> None:
-    """Mean percentage of the top-5 neighbours that two spaces have in common in each frequency band (band 0 the most frequent words), as
+    """Mean percentage of the top-5 neighbours that two spaces have in common in each frequency band (band 0 the rarest words), as
     bars with the bootstrap interval over words. The bands are equal slices of `size` words sorted by frequency."""
     fig, ax = plt.subplots(figsize=(6.5, 3.0))
     width = 0.8 / len(overlap)
@@ -105,9 +105,9 @@ def overlap_by_band(overlap: dict, size: int) -> None:
         mean, low, high = (np.array([b[i] for b in per_band]) for i in range(3))
         x = np.arange(len(mean)) + (k - (len(overlap) - 1) / 2) * width
         ax.bar(x, 100 * mean, width * 0.9, yerr=100 * np.array([mean - low, high - mean]), capsize=2, label=pair)
-    step = size // len(mean) // 1000
-    ax.set_xticks(range(len(mean)), [f"{b}\n{b * step}-{(b + 1) * step}k" for b in range(len(mean))], fontsize=7)
-    ax.set(xlabel="frequency band, from the most to the least frequent words",
+    step, n = size // len(mean) // 1000, len(mean)
+    ax.set_xticks(range(n), [f"{b}\n{(n - 1 - b) * step}-{(n - b) * step}k" for b in range(n)], fontsize=7)
+    ax.set(xlabel="frequency band, from the rarest to the most frequent words",
            ylabel="Percentage of top-5\nneighbours overlapping")
     ax.legend(fontsize=6)
     save(fig, "gallery_overlap")

@@ -4,7 +4,7 @@ do the spaces disagree? Plan and decisions: tmp/gallery.md.
 Spaces: PPMI-SVD and SGNS trained on the same text (a difference comes from the loss), and two random models as nulls: Gaussian
 vectors, and each trained space with its words shuffled among its vectors. There is no sampling: every pair of the 30,000-word
 vocabulary (4.5 x 10^8) is scored by cosine, in blocks, and kept as a histogram. The words are shown in ten frequency bands (equal-size bands by
-rank). The judge is WordNet 3.0: a pair is a synonym (shares a synset), an antonym, or neither, and "neither" is taken among the
+rank, band 0 the rarest and band 9 the most frequent). The judge is WordNet 3.0: a pair is a synonym (shares a synset), an antonym, or neither, and "neither" is taken among the
 pairs whose two words WordNet covers, so that "unrelated" is not mixed with "not covered" (the coverage per band is printed).
 The statistic is the area under the curve (AUC): the probability that a synonym (or antonym) pair is nearer than a pair of neither,
 0.5 under the null, with a 95% interval from resampling the words. The words themselves are drawn only to be shown: one query per band
@@ -36,8 +36,9 @@ def fmt(estimate: tuple[float, float, float]) -> str:
 
 
 def band_of(size: int) -> np.ndarray:
-    """Frequency band of each word: the vocabulary is sorted by frequency, so the bands are equal slices of the ranks."""
-    return np.arange(size) * BANDS // size
+    """Frequency band of each word: the vocabulary is sorted by frequency, so the bands are equal slices of the ranks, numbered from the
+    rarest (band 0) to the most frequent (BANDS - 1), so that frequency increases from left to right in the figures."""
+    return BANDS - 1 - np.arange(size) * BANDS // size
 
 
 def to_bin(cosine: np.ndarray) -> np.ndarray:
@@ -123,12 +124,14 @@ def anchors(pairs: np.ndarray, cosine: np.ndarray, vocab: list[str], seed: int =
 
 
 def displayed_queries(vocab: list[str], band: np.ndarray, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
-    """One seeded query per band, and for each five random words of the same band (the control row)."""
+    """One seeded query per band, and for each five random words of the same band (the control row). Bands are drawn from the most
+    frequent to the rarest, as before they were renumbered, so that the words shown do not change; the rows are returned rarest first."""
     rng = np.random.default_rng(seed)
-    queries = np.array([rng.choice(np.flatnonzero(band == b)) for b in range(BANDS)])
+    order = range(BANDS - 1, -1, -1)
+    queries = np.array([rng.choice(np.flatnonzero(band == b)) for b in order])
     controls = np.array([rng.choice(np.flatnonzero((band == b) & (np.arange(len(vocab)) != q)), K, replace=False)
-                         for b, q in enumerate(queries)])
-    return queries, controls
+                         for b, q in zip(order, queries)])
+    return queries[::-1], controls[::-1]
 
 
 def overlaps(spaces: dict) -> tuple[dict, dict]:
@@ -202,7 +205,7 @@ def report_neighbours(spaces: dict, vocab, counts: np.ndarray, band, results: di
     neighbours, per_word = overlaps(trained)
     results["overlap_per_band"] = {pair: [utils.bootstrap_mean(v[band == b]) for b in range(BANDS)] for pair, v in per_word.items()}
     for pair, per_band in results["overlap_per_band"].items():
-        print(f"top-{K} overlap {pair} per band (frequent to rare; bootstrap over words):\n  " + " ".join(fmt(x) for x in per_band))
+        print(f"top-{K} overlap {pair} per band (rare to frequent; bootstrap over words):\n  " + " ".join(fmt(x) for x in per_band))
     queries, controls = displayed_queries(vocab, band)
     mean_overlap = np.mean([v[queries] for v in per_word.values()], axis=0)
     rule = {"lowest overlap": int(queries[mean_overlap.argmin()]), "highest overlap": int(queries[mean_overlap.argmax()])}
