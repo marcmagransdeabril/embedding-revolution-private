@@ -1,0 +1,5 @@
+glove_s1: trained in 390s
+sgns_s1: trained in 783s
+ppmi_svd_s2: trained in 9s
+glove_s2: trained in 362s
+sgns_s2: trained in 711s

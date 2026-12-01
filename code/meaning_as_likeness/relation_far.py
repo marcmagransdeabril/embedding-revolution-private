@@ -29,6 +29,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 import gallery
+import judges
 import relation_collapse as rc
 import relation_far_figures as figures
 import utils
@@ -45,10 +46,7 @@ def cut_bins(null_hist: np.ndarray) -> dict[str, int]:
 
 def relation_union(pairs: dict, covered: np.ndarray) -> np.ndarray:
     """The pairs of two WordNet words that hold any of the eight relations, whichever judge names them (each once)."""
-    size = len(covered)
-    held = np.concatenate([pairs[n][covered[pairs[n]].all(axis=1)] for n in rc.RELATIONS])
-    keys = np.unique(utils.pair_keys(held, size))
-    return np.column_stack([keys // size, keys % size])
+    return judges.held_pairs(pairs, covered)
 
 
 def measure(spaces: dict, pairs: dict, covered: np.ndarray, size: int) -> dict:

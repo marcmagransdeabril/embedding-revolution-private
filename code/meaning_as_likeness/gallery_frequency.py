@@ -28,10 +28,11 @@ import numpy as np
 
 import gallery
 import gallery_figures as figures
+import judges
 import relation_collapse as relations
 import utils
 
-FREQ_BANDS = 5  # bands of rank, so that the 16,086 synonym pairs fill the 15 cells (rarer band <= other band)
+FREQ_BANDS = 5  # bands of rank, so that the synonym pairs fill the 15 cells (rarer band <= other band)
 RESAMPLES = 200
 RATE_BINS = 10  # bins of equal numbers of words
 TOTAL = "all relations"  # a pair counts once for each relation that it holds: the stacked parts add up to it
@@ -182,13 +183,14 @@ def print_rates(rates: dict) -> None:
             print(f"  count {x:>9,.0f}: all relations {gallery.fmt(tuple(np.array(rates[label][TOTAL][k]) * 1000))}")
 
 
-def analyse(name: str, emb: np.ndarray, syn, ant, band, covered) -> dict:
+def analyse(name: str, emb: np.ndarray, syn, ant, held, band, covered) -> dict:
     by_cell = histograms_by_cell(emb, covered, band)
     sb, ab = gallery.pair_bins(emb, syn), gallery.pair_bins(emb, ant)
     sc, ac = cell_of(syn, band), cell_of(ant, band)
     count = lambda cells, bins: np.bincount(cells * gallery.BINS + bins, minlength=by_cell.size).reshape(by_cell.shape)
     syn_h, ant_h = count(sc, sb), count(ac, ab)
-    neither = by_cell - syn_h - ant_h
+    neither = by_cell - count(cell_of(held, band), gallery.pair_bins(emb, held))
+    assert (neither >= 0).all()
     size = len(emb)
     out = {"synonym_vs_neither": bootstrap_matched_auc(syn, sb, band, neither, size),
            "antonym_vs_neither": bootstrap_matched_auc(ant, ab, band, neither, size),
@@ -203,9 +205,10 @@ def main() -> None:
     vocab, index, counts = utils.load_vocab()
     size = len(vocab)
     band = word_band(size)
-    syn, ant, covered = utils.wordnet_pairs(index)
+    pairs, _, covered = relations.judged_pairs(vocab, index)
+    syn, ant = judges.synonyms_antonyms(pairs, covered)
+    held = judges.held_pairs(pairs, covered)
     print(f"{covered.sum():,} covered words, {len(syn):,} synonym pairs, {len(ant):,} antonym pairs")
-    pairs, _, _ = relations.judged_pairs(vocab, index)
     results = {"bands": FREQ_BANDS, "rates": relation_rates(pairs, counts, size), "matched_auc": {}}
     print_rates(results["rates"])
     top = np.array(results["rates"]["rarer"][TOTAL])
@@ -220,7 +223,7 @@ def main() -> None:
             m = results["mean_cosine"][name]
             print(f"  count {x:>9,.0f}: {gallery.fmt((m['mean'][k], m['low'][k], m['high'][k]))}  [{m['p5'][k]:.3f}, {m['p95'][k]:.3f}]")
     for name, stem in gallery.SPACES.items():
-        results["matched_auc"][name] = analyse(name, utils.load_space(stem), syn, ant, band, covered)
+        results["matched_auc"][name] = analyse(name, utils.load_space(stem), syn, ant, held, band, covered)
     for name, table in results["matched_auc"].items():
         assert table["synonym_vs_neither"][1] > 0.5 and table["antonym_vs_neither"][1] > 0.5, f"{name}: a relation lost its trace"
         order = "kept" if table["synonym_vs_antonym"][2] < 0.5 else "not kept"

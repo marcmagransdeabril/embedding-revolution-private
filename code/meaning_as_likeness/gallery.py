@@ -4,8 +4,9 @@ do the spaces disagree? Plan and decisions: tmp/gallery.md.
 Spaces: PPMI-SVD and SGNS trained on the same text (a difference comes from the loss), and two random models as nulls: Gaussian
 vectors, and each trained space with its words shuffled among its vectors. There is no sampling: every pair of the 30,000-word
 vocabulary (4.5 x 10^8) is scored by cosine, in blocks, and kept as a histogram. The words are shown in ten frequency bands (equal-size bands by
-rank, band 0 the rarest and band 9 the most frequent). The judge is WordNet 3.0: a pair is a synonym (shares a synset), an antonym, or neither, and "neither" is taken among the
-pairs whose two words WordNet covers, so that "unrelated" is not mixed with "not covered" (the coverage per band is printed).
+rank, band 0 the rarest and band 9 the most frequent). The judges are WordNet 3.0 and BATS 3.0 together (judges.py): a pair is a synonym (shares a synset, or a pair of BATS), an antonym, or
+neither, among the pairs whose two words WordNet covers, so that "unrelated" is not mixed with "not covered" (the coverage per band is
+printed). "Neither" is a pair that holds none of the eight relations of the next section, the baseline of that section too.
 The statistic is the area under the curve (AUC): the probability that a synonym (or antonym) pair is nearer than a pair of neither,
 0.5 under the null, with a 95% interval from resampling the words. The words themselves are drawn only to be shown: one query per band
 with its nearest neighbours in each space and a control row of random words of the same band.
@@ -20,6 +21,7 @@ from __future__ import annotations
 import numpy as np
 
 import gallery_figures as figures
+import judges
 import utils
 
 SPACES = {"PPMI-SVD": "ppmi_svd_s0", "SGNS": "sgns_s0"}  # same text, two losses: a difference between them comes from the loss
@@ -68,11 +70,18 @@ def pair_bins(emb: np.ndarray, pairs: np.ndarray) -> np.ndarray:
     return to_bin((u[pairs[:, 0]] * u[pairs[:, 1]]).sum(axis=1))
 
 
-def auc_table(emb, hist_covered, syn, ant) -> dict:
-    """AUC of synonyms and of antonyms against the pairs of neither, and of synonyms against antonyms. Intervals resample the words."""
+def without_pairs(emb: np.ndarray, hist: np.ndarray, pairs: np.ndarray) -> np.ndarray:
+    """The histogram `hist` of the cosine of a set of pairs, without the listed pairs (each once, and all in the set)."""
+    out = hist - np.bincount(pair_bins(emb, pairs), minlength=BINS)
+    assert (out >= 0).all()
+    return out
+
+
+def auc_table(emb, neither, syn, ant) -> dict:
+    """AUC of synonyms and of antonyms against the pairs of neither (the histogram of the cosine of the pairs of two WordNet words that
+    hold none of the eight relations), and of synonyms against antonyms. Intervals resample the words."""
     syn_bins, ant_bins = pair_bins(emb, syn), pair_bins(emb, ant)
     count = lambda bins: np.bincount(bins, minlength=BINS)
-    neither = hist_covered - count(syn_bins) - count(ant_bins)
     return {"synonyms": len(syn), "antonyms": len(ant),
             "synonym_vs_neither": utils.bootstrap_words_auc(syn, syn_bins, neither, len(emb)),
             "antonym_vs_neither": utils.bootstrap_words_auc(ant, ant_bins, neither, len(emb)),
@@ -153,14 +162,15 @@ def cosine_sd(hist: np.ndarray) -> float:
     return float(np.sqrt((hist * (centres - mean) ** 2).sum() / hist.sum()))
 
 
-def analyse_space(name: str, emb: np.ndarray, syn, ant, covered) -> tuple[dict, dict]:
+def analyse_space(name: str, emb: np.ndarray, syn, ant, held, covered) -> tuple[dict, dict]:
     """The AUC tables of one space, with the shuffled-vocabulary null, printed; and the curves to draw."""
     everything, both = pair_histograms(emb, covered)
-    table = auc_table(emb, both, syn, ant)
+    neither = without_pairs(emb, both, held)
+    table = auc_table(emb, neither, syn, ant)
     baseline = utils.bootstrap_mean_cosine(utils.unit(emb.astype(np.float32)))
     print(f"\n{name}: mean cosine of all {len(emb) * (len(emb) - 1) // 2:,} pairs of words (95% interval over words) {fmt(baseline)}")
     null = shuffled_aucs(emb, everything, syn, ant)
-    print(f"\n{name}: AUC over {both.sum():,} covered pairs of {len(emb):,} words (95% interval over words)")
+    print(f"\n{name}: AUC over {both.sum():,} pairs of two WordNet words of {len(emb):,} words (95% interval over words)")
     for contrast in ("synonym_vs_neither", "antonym_vs_neither", "synonym_vs_antonym"):
         print(f"  {contrast:20s} {fmt(table[contrast])}")
     print(f"  shuffled vocabulary ({SHUFFLES} shuffles, mean and widest bootstrap interval): synonyms {fmt(null['synonym_vs_neither'])}, "
@@ -172,9 +182,8 @@ def analyse_space(name: str, emb: np.ndarray, syn, ant, covered) -> tuple[dict, 
         assert 0.45 < table["synonym_vs_neither"][0] < 0.55, "random vectors must give 0.5"
         return {"auc": table, "shuffled_vocabulary": null, "mean_cosine": baseline, "cosine_sd": spread}, {"all pairs": everything}
     sb, ab = pair_bins(emb, syn), pair_bins(emb, ant)
-    neither = both - np.bincount(sb, minlength=BINS) - np.bincount(ab, minlength=BINS)
     return ({"auc": table, "shuffled_vocabulary": null, "mean_cosine": baseline, "cosine_sd": spread},
-            {"synonyms": np.bincount(sb, minlength=BINS), "antonyms": np.bincount(ab, minlength=BINS), "neither (covered words)": neither,
+            {"synonyms": np.bincount(sb, minlength=BINS), "antonyms": np.bincount(ab, minlength=BINS), "neither": neither,
              "all pairs": everything})
 
 
@@ -219,8 +228,11 @@ def main() -> None:
     vocab, index, counts = utils.load_vocab()
     size = len(vocab)
     band = band_of(size)
-    syn, ant, covered = utils.wordnet_pairs(index)
-    print(f"WordNet 3.0 on the {size:,} words: {covered.sum():,} covered, {len(syn):,} synonym pairs, {len(ant):,} antonym pairs")
+    pairs, _, covered = judges.judged_pairs(vocab, index)
+    syn, ant = judges.synonyms_antonyms(pairs, covered)
+    held = judges.held_pairs(pairs, covered)
+    print(f"WordNet 3.0 and BATS 3.0 on the {size:,} words: {covered.sum():,} covered by WordNet, {len(syn):,} synonym pairs, "
+          f"{len(ant):,} antonym pairs, {len(held):,} pairs of two covered words that hold one of the eight relations")
     coverage = [utils.bootstrap_mean(covered[band == b].astype(float)) for b in range(BANDS)]
     print("coverage per band (bootstrap over words): " + " ".join(fmt(c) for c in coverage))
 
@@ -231,7 +243,7 @@ def main() -> None:
                "coverage_per_band": coverage, "spaces": {}}
     curves = {}
     for name, emb in spaces.items():
-        results["spaces"][name], curves[name] = analyse_space(name, emb, syn, ant, covered)
+        results["spaces"][name], curves[name] = analyse_space(name, emb, syn, ant, held, covered)
     report_expectations(results)
     edit = report_edit_distance(spaces, vocab, results)
     report_neighbours(spaces, vocab, counts, band, results)

@@ -37,23 +37,17 @@ from scipy.stats import spearmanr
 import gallery
 import relation_collapse_figures as figures
 import utils
+from judges import (BATS_TO_RELATION, ENCYCLOPEDIC, RANDOM, RELATIONS, WORDNET, held_pairs, in_vocab, judged_pairs,  # noqa: F401
+                    random_pairs)
 
 SPACES = {"PPMI-SVD": "ppmi_svd_s0", "SGNS": "sgns_s0"}
-WORDNET = ["inflection", "derivation", "synonym", "antonym", "hypernym", "meronym", "co-hyponym"]  # the seven relations of WordNet
-ENCYCLOPEDIC = "encyclopedic"  # what only an encyclopedia holds; no dictionary lists it
-RELATIONS = WORDNET + [ENCYCLOPEDIC]  # the relations, whichever judge supplies their pairs
-RANDOM, NEITHER, UNCOVERED = "random pairs", "no relation (in WordNet)", "not in WordNet"
-# The relation that each of the 40 relations of BATS adds its pairs to, by the letter and number that start its name (I01, L07, ...)
-BATS_TO_RELATION = {**{f"I{i:02d}": "inflection" for i in range(1, 11)}, **{f"D{i:02d}": "derivation" for i in range(1, 11)},
-                    **{f"E{i:02d}": ENCYCLOPEDIC for i in range(1, 11)}, "L01": "hypernym", "L02": "hypernym", "L03": "hypernym",
-                    "L04": "meronym", "L05": "meronym", "L06": "meronym", "L07": "synonym", "L08": "synonym", "L09": "antonym",
-                    "L10": "antonym"}
+NEITHER, UNCOVERED = "no relation (in WordNet)", "not in WordNet"
 LABELS = WORDNET + [ENCYCLOPEDIC, NEITHER, UNCOVERED]  # the labels of a neighbour in test 1
 BINS = gallery.BINS
 RANK_BINS = [(1, 1), (2, 2), (3, 4), (5, 9), (10, 19), (20, 49), (50, 99), (100, 199), (200, 499), (500, 1000)]  # ranks of a neighbour
 RANK_MAX = RANK_BINS[-1][1]
 ANY = "any relation"  # the label of a pair that holds at least one of the eight relations
-RESAMPLES, FIT_RESAMPLES, RANDOM_PAIRS = 1000, 200, 200_000
+RESAMPLES, FIT_RESAMPLES = 1000, 200
 
 
 def fmt(estimate: tuple[float, float, float], sign: str = "") -> str:
@@ -61,44 +55,14 @@ def fmt(estimate: tuple[float, float, float], sign: str = "") -> str:
     return f"{estimate[0]:{sign}.3f} [{estimate[1]:{sign}.3f}, {estimate[2]:{sign}.3f}]"
 
 
-# --- the judges
-def random_pairs(size: int, n: int, seed: int = 0) -> np.ndarray:
-    """`n` seeded pairs of distinct words of the vocabulary, drawn uniformly (repeats removed)."""
-    rng = np.random.default_rng(seed)
-    a = rng.integers(0, size, n)
-    return utils.pair_array(zip(a, (a + rng.integers(1, size, n)) % size))
-
-
-def in_vocab(pairs, index: dict[str, int]) -> np.ndarray:
-    return utils.pair_array((index[a], index[b]) for a, b in pairs if a in index and b in index)
-
-
-def judged_pairs(vocab: list[str], index: dict[str, int]) -> tuple[dict, dict, np.ndarray]:
-    """The pairs of every relation of tests 1 and 2 (each relation holds the pairs of every judge that names it, WordNet and the relations
-    of BATS that belong to it, and a pair counts in every relation that it holds; and random pairs), the WordNet relations as WordNet
-    gives them, and the WordNet coverage of the vocabulary."""
-    wordnet, covered = utils.wordnet_relations(vocab)
-    pairs = {name: wordnet[name] for name in WORDNET}  # every pair holds every relation that it has, so the sets overlap
-    pairs[ENCYCLOPEDIC] = np.zeros((0, 2), dtype=np.int64)
-    for relations in utils.load_bats().values():
-        for name, rows in relations.items():
-            pairs[BATS_TO_RELATION[name[:3]]] = np.concatenate([pairs[BATS_TO_RELATION[name[:3]]], in_vocab(rows, index)])
-    for name in RELATIONS:
-        pairs[name] = pairs[name][np.unique(utils.pair_keys(pairs[name], len(vocab)), return_index=True)[1]]
-    pairs[RANDOM] = random_pairs(len(vocab), RANDOM_PAIRS)
-    return pairs, wordnet, covered
+# --- the judges are in judges.py
 
 
 def neither_histogram(emb: np.ndarray, covered: np.ndarray, pairs: dict) -> np.ndarray:
     """Histogram of the cosine of the pairs of two WordNet words that hold none of the relations, whichever judge names them (WordNet
     and BATS; exact, every pair scored). A pair that holds two relations is taken out once."""
     _, both = gallery.pair_histograms(emb, covered)
-    size = len(covered)
-    held = [pairs[name][covered[pairs[name]].all(axis=1)] for name in RELATIONS]  # an inflected form need not be in WordNet itself
-    keys = np.unique(np.concatenate([utils.pair_keys(p, size) for p in held]))
-    both = both - np.bincount(gallery.pair_bins(emb, np.column_stack([keys // size, keys % size])), minlength=BINS)
-    assert (both >= 0).all()
-    return both
+    return gallery.without_pairs(emb, both, held_pairs(pairs, covered))
 
 
 # --- the bootstrap over words, shared by tests 2 and 3
