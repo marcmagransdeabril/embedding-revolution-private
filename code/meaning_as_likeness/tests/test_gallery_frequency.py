@@ -59,12 +59,26 @@ def test_a_pair_that_repeats_counts_twice():
     assert abs(gf.average_relations(pairs, np.ones(4), np.arange(4), rarer=True)[1] - 2.0) < 1e-12
 
 
-def test_mean_cosine_per_word_matches_the_direct_average():
+def test_related_cosine_matches_the_direct_average(monkeypatch):
+    monkeypatch.setattr(gf, "RESAMPLES", 5)
     rng = np.random.default_rng(0)
-    emb = rng.standard_normal((50, 8))
+    emb = rng.standard_normal((40, 6))
     u = emb / np.linalg.norm(emb, axis=1, keepdims=True)
-    direct = np.array([np.mean([u[i] @ u[j] for j in range(50) if j != i]) for i in range(50)])
-    assert np.allclose(gf.mean_cosine_per_word(emb), direct)
+    covered = np.ones(40)
+    covered[[3, 17]] = 0
+    related = np.array([[1, 5], [2, 9], [3, 8], [10, 30], [4, 39]])
+    bin_of = np.arange(40) * 4 // 40
+    out = gf.related_cosine_by_frequency(emb, {"union": related, "sub": related[:2]}, bin_of, covered)
+    keys = {tuple(p) for p in related}
+    for k in range(4):
+        rel, unrel = [], []
+        for i in range(40):
+            for j in range(i + 1, 40):
+                if bin_of[j] == k and covered[i] and covered[j]:
+                    (rel if (i, j) in keys else unrel).append(u[i] @ u[j])
+        assert np.isclose(out["unrelated"][k][0], np.mean(unrel))
+        if rel:
+            assert np.isclose(out["union"][k][0], np.mean(rel))
 
 
 def test_stacked_draws_add_up_to_the_draw_of_the_union(monkeypatch):

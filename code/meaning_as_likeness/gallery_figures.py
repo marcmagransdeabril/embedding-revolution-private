@@ -117,9 +117,8 @@ def frequency_relations(rates: dict, names: list[str], total: str, mean_cosine: 
     """How many relations a pair of words holds, on average, by the frequency of its words. Top, by the rarer word of the pair; bottom,
     by the more frequent one. The stacked parts are the eight relations and add up to the black line, the average number of relations
     per pair (a pair that holds two counts twice). Per 1,000 pairs of the vocabulary. The bars on the black line are the bootstrap 95%
-    interval over words of the total. Third panel: the mean cosine of a word with all the other
-    words, by the number of occurrences of the word itself, in each space (line and bootstrap 95% interval over the words of the bin; the
-    lighter band holds the middle 90% of the words)."""
+    interval over words of the total. Third panel: the mean cosine of the synonym pairs (solid), of the antonym pairs
+    (dotted) and of the covered pairs that hold none (dashed), by the rarer word of the pair, in each space (bootstrap 95% interval over words)."""
     x = np.array(rates["count_of_bin"])
     colors = {n: plt.cm.tab10(k) for k, n in enumerate(names)}  # eight distinguishable relations; the groups of the next section are not drawn here
     fig, axes = plt.subplots(3, 1, figsize=(6.5, 8.6), sharex=True)
@@ -136,13 +135,14 @@ def frequency_relations(rates: dict, names: list[str], total: str, mean_cosine: 
         ax.grid(alpha=0.25)
     ax = axes[2]
     for (name, m), color in zip(mean_cosine.items(), ("tab:blue", "tab:orange")):
-        ax.fill_between(x, m["p5"], m["p95"], color=color, alpha=0.12, lw=0)
-        ax.fill_between(x, m["low"], m["high"], color=color, alpha=0.4, lw=0)
-        ax.plot(x, m["mean"], color=color, lw=1.4, label=name)
+        for key, style in (("synonyms", "-"), ("antonyms", ":"), ("unrelated", "--")):
+            v = np.array(m[key])
+            ax.fill_between(x, v[:, 1], v[:, 2], color=color, alpha=0.25, lw=0)
+            ax.plot(x, v[:, 0], color=color, ls=style, lw=1.4, label=f"{name}, {key}")
     ax.set_xscale("log")
-    ax.set_ylabel("mean cosine with\nthe other words")
-    ax.set_title("the word itself", fontsize=8)
-    ax.legend(fontsize=6)
+    ax.set_ylabel("mean cosine of the pairs")
+    ax.set_title("rarer word of the pair", fontsize=8)
+    ax.legend(fontsize=6, ncol=2)
     ax.grid(alpha=0.25)
     axes[2].set_xlabel("occurrences of the word in the text")
     axes[0].legend(fontsize=6, ncol=2, loc="upper left")

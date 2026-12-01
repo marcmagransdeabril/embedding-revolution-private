@@ -9,9 +9,9 @@ vocabulary is sorted by frequency; five equal bands, 0 the most frequent):
    add up to the total; as a function of the frequency of the rarer word of the pair
    and of the more frequent one, in ten bins of 3,000 words each (equal numbers of words, so that every bin has the same sample size). The denominator is every pair of the vocabulary. This
    describes the judges and not the spaces; the intervals resample the words.
-2. How does the cosine scale of a word depend on its frequency? For each word, its mean cosine to every other word of the
-   vocabulary (exact), and for the words of each frequency bin its mean with a bootstrap 95% interval over the words of the bin,
-   and the middle 90% of the words, in each space.
+2. How does the cosine scale depend on frequency, for pairs with and without a relation? In each bin of the rarer word of the pair,
+   the mean cosine of the pairs that hold some of the eight relations and of the covered pairs that hold none (exact for the
+   unrelated pairs, from prefix sums), with a bootstrap 95% interval over the words, in each space.
 3. Does the AUC of the gallery survive when pairs are compared only with pairs of the same frequency? A pair belongs to a cell (band
    of the rarer word, band of the other word). The matched AUC is the AUC inside each cell, averaged with the weight of the
    relation pairs of the cell, so that the pairs of neither are reweighted to the frequency profile of the relation pairs.
@@ -20,7 +20,7 @@ vocabulary is sorted by frequency; five equal bands, 0 the most frequent):
 Expectation (written before the run): the relation pairs are concentrated among frequent words, so the matched AUC is a little
 below the unmatched one but stays well above 0.5, and the order of the gallery (antonyms nearer than synonyms) is kept.
 Prints every number and a verdict; saves results/gallery_frequency.json and the figure gallery_frequency.png (drawn by gallery_figures.py),
-whose three panels are 1 (rarer word, more frequent word) and 2. Uses the exact histograms of `gallery.py` (every pair).
+whose three panels are 1 (rarer word, more frequent word) and 2 (synonyms, antonyms and unrelated pairs). Uses the exact histograms of `gallery.py` (every pair).
 """
 from __future__ import annotations
 
@@ -154,26 +154,45 @@ def relation_rates(pairs: dict, counts: np.ndarray, size: int) -> dict:
     return out
 
 
-def mean_cosine_per_word(emb: np.ndarray) -> np.ndarray:
-    """Mean cosine of each word with the other words of the vocabulary, exact: for unit vectors, (u_i . sum_j u_j - u_i . u_i) / (n - 1)."""
+def related_cosine_by_frequency(emb: np.ndarray, sets: dict, bin_of: np.ndarray, covered: np.ndarray, seed: int = 0) -> dict:
+    """Mean cosine of each set of pairs in `sets` and of the covered pairs that are in none of them, by the bin of the rarer word of the
+    pair (as in the top panel), with a 95% percentile bootstrap interval over the words. Only pairs of WordNet-covered words are counted,
+    so that "no relation" means "judged, and none found". The sets must be given as distinct pairs (a < b) and their union is what the
+    unrelated pairs are not. The mean of all pairs of a bin comes exactly from prefix sums of the unit vectors (the sum of the cosines of
+    word b with the words before it is u_b . sum_{a<b} u_a), and the unrelated mean is what is left once the union is taken out; sets
+    may overlap each other only if the union is passed as the key "union". Returns {name: [(mean, low, high) per bin]} with the key
+    "unrelated" added."""
     u = utils.unit(emb.astype(np.float64))
-    return (u @ u.sum(axis=0) - (u * u).sum(axis=1)) / (len(u) - 1)
+    nbins = bin_of.max() + 1
+    union = sets["union"]
+    cosines = {name: (p, (u[p[:, 0]] * u[p[:, 1]]).sum(axis=1)) for name, p in sets.items()}
 
+    def pair_sums(times: np.ndarray, p: np.ndarray, cos: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        w = times[p[:, 0]] * times[p[:, 1]]
+        return (np.bincount(bin_of[p[:, 1]], weights=w * cos, minlength=nbins), np.bincount(bin_of[p[:, 1]], weights=w, minlength=nbins))
 
-def mean_cosine_by_frequency(emb: np.ndarray, edges: np.ndarray, seed: int = 0) -> dict:
-    """For the words of each rank bin: the mean of their mean cosines with a 95% percentile bootstrap interval over the words of the bin,
-    and the 5th and 95th percentile of the words."""
-    per_word = mean_cosine_per_word(emb)
+    def means(times: np.ndarray) -> np.ndarray:
+        t = times * covered
+        weighted = t[:, None] * u
+        before = np.cumsum(weighted, axis=0) - weighted
+        total = np.bincount(bin_of, weights=t * (u * before).sum(axis=1), minlength=nbins)
+        count = np.bincount(bin_of, weights=t * (np.cumsum(t) - t), minlength=nbins)
+        rows = []
+        with np.errstate(invalid="ignore", divide="ignore"):
+            for name, (p, cos) in cosines.items():
+                total_n, count_n = pair_sums(t, p, cos)
+                rows.append(total_n / count_n)
+                if name == "union":
+                    rows.append((total - total_n) / (count - count_n))
+        return np.stack(rows)
+
+    names = [n for k in sets for n in ((k, "unrelated") if k == "union" else (k,))]
+    size = len(u)
     rng = np.random.default_rng(seed)
-    out = {"mean": [], "low": [], "high": [], "p5": [], "p95": []}
-    for k in range(len(edges) - 1):
-        values = per_word[edges[k]:edges[k + 1]]
-        boots = values[rng.integers(0, len(values), (RESAMPLES, len(values)))].mean(axis=1)
-        low, high = np.percentile(boots, [2.5, 97.5])
-        p5, p95 = np.percentile(values, [5, 95])
-        for key, v in zip(out, (values.mean(), low, high, p5, p95)):
-            out[key].append(float(v))
-    return out
+    boots = np.stack([means(np.bincount(rng.integers(0, size, size), minlength=size).astype(float)) for _ in range(RESAMPLES)])
+    low, high = np.nanpercentile(boots, [2.5, 97.5], axis=0)
+    point = means(np.ones(size))
+    return {name: np.column_stack([point[k], low[k], high[k]]).tolist() for k, name in enumerate(names)}
 
 
 def print_rates(rates: dict) -> None:
@@ -214,14 +233,18 @@ def main() -> None:
     top = np.array(results["rates"]["rarer"][TOTAL])
     assert np.nanmax(top[:, 0]) > 2 * top[-1, 0], "relations are expected to be commoner among frequent words than among the rarest"
     edges = np.array(results["rates"]["edges"])
+    bin_of = bin_of_words(edges, size)
+    related = np.concatenate([pairs[name] for name in relations.RELATIONS])
+    related = related[np.unique(utils.pair_keys(related, size), return_index=True)[1]]
+    sets = {"union": related, "synonyms": syn, "antonyms": ant}
     results["mean_cosine"] = {}
     for name, stem in gallery.SPACES.items():
-        results["mean_cosine"][name] = mean_cosine_by_frequency(utils.load_space(stem), edges)
-        print(f"\n{name}: mean cosine of a word with the others, by frequency bin (mean [95% interval over the words of the bin], "
-              f"5th to 95th percentile of the words):")
+        m = results["mean_cosine"][name] = related_cosine_by_frequency(utils.load_space(stem), sets, bin_of, covered)
+        print(f"\n{name}: mean cosine of the pairs with a relation and of the covered pairs with none, by the bin of the rarer word "
+              f"(mean [95% interval over words]):")
         for k, x in enumerate(results["rates"]["count_of_bin"]):
-            m = results["mean_cosine"][name]
-            print(f"  count {x:>9,.0f}: {gallery.fmt((m['mean'][k], m['low'][k], m['high'][k]))}  [{m['p5'][k]:.3f}, {m['p95'][k]:.3f}]")
+            print(f"  count {x:>9,.0f}: related {gallery.fmt(tuple(m['union'][k]))}  synonyms "
+                  f"{gallery.fmt(tuple(m['synonyms'][k]))}  antonyms {gallery.fmt(tuple(m['antonyms'][k]))}  unrelated {gallery.fmt(tuple(m['unrelated'][k]))}")
     for name, stem in gallery.SPACES.items():
         results["matched_auc"][name] = analyse(name, utils.load_space(stem), syn, ant, held, band, covered)
     for name, table in results["matched_auc"].items():
