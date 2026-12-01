@@ -250,7 +250,7 @@ solutions there; `make validate` fails if this file is out of date.
 
 3. The judge only knows lexical relations. `pianist` near `violin` is "neither" in WordNet and alike to a reader, WordNet labels antonyms and does not decide that they are not alike, and it covers fewer rare words and proper nouns, so "neither" mixes "unrelated" with "not covered".
 
-4. Draw the words with `numpy.random.default_rng(0)` inside each band (only for display; the statistics use all pairs), rank the others by the cosine of the two vectors, and compute the overlap of the two lists of five. The overlap is largest for frequent words and smallest for rare ones, whose counts are small: 49% in band 0 and 19% in band 9 (@fig-gallery-overlap).
+4. Draw the words with `numpy.random.default_rng(0)` inside each band (only for display; the statistics use all pairs), rank the others by the cosine of the two vectors, and compute the overlap of the two lists of five. The overlap is largest for frequent words and smallest for rare ones, whose counts are small: 19% in band 0 and 49% in band 9 (@fig-gallery-overlap).
 
 5. The 0.96 says that the cosines of inflection pairs are mostly above those of pairs of no relation, and not which relation holds. The cosines of the other relations, from 0.72 to 0.94 in the same terms, overlap with it and with each other, so a cosine of a given size is compatible with several relations. One number per pair cannot tell innumerable kinds of relation apart, which is why a space has many dimensions.
 
