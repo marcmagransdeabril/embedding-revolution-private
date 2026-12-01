@@ -148,7 +148,7 @@ Anyone who has searched a database with ``WHERE content LIKE '%monarch%'`` and f
 ::: {.questions}
 1. Write a program that decides whether a string of brackets `()[]{}` is balanced, using a stack.
 
-2. Write a program that decides whether a string belongs to $\{a^n b^n c^n : n \ge 0\}$ (e.g., "aabbcc" belongs to the set, but "aaabbbcc" does not) using no memory other than the input itself: a tape as long as the input, which you may overwrite, and a constant number of variables. Then try to adapt your stack-based solution of the previous question. What goes wrong?
+2. Write a program that decides whether a string belongs to $\{a^n b^n c^n : n \ge 0\}$ (e.g., "aabbcc" belongs to the set, but "aaabbbcc" does not) using no memory other than the input itself: a tape as long as the input, which you may overwrite, and a constant number of variables. Then try to adapt your stack-based solution of [](#q-symbols_without_interior-6). What goes wrong?
 
 3. Write an interpreter for MiniBrainf***, a tiny Turing-complete language. Its machine is a tape of cells, all starting at 0 and extending without limit to the right, with a head on the first cell. A program is a string of seven instructions, executed in order: `>` and `<` move the head one cell right or left; `+` and `-` add or subtract 1 from the current cell; `.` prints the current cell; `[` jumps forward to the matching `]` if the current cell is 0; `]` jumps back to the matching `[` if the current cell is not 0. Run `++++++++[>++++++++<-]>+.`, then run `+[>+]` and `+[]` with a limit on the number of steps. Why can no linear-bounded automaton do what your interpreter does?
 :::
@@ -397,7 +397,7 @@ Gradient descent therefore updates $\mathbf{w} \leftarrow \mathbf{w} - \eta\,(p 
 
 When the loss is a sum with one term per example, so is its gradient, and computing it means going through all the data. **Stochastic gradient descent** (SGD) instead takes the term of one example, or of a small batch, picked at random. Each step is cheap and noisy, but on average it points in the same direction as the full gradient, so many small steps end up in the same place.
 
-What can be promised depends on the shape of the loss. A convex loss, such as that of a logistic regression, has no false valleys. Wherever it stops decreasing, it is at its lowest point, so small enough steps head towards it. (When the data are perfectly separable, as in the exercise, the loss has no lowest point. It tends to 0 without ever reaching it, and the weights grow without bound, so the loss converges but the weights do not.) The losses of embeddings and neural networks are not convex. Gradient descent finds a low point, not necessarily the lowest, and different starting points can end at different parameters.
+What can be promised depends on the shape of the loss. A convex loss, such as that of a logistic regression, has no false valleys. Wherever it stops decreasing, it is at its lowest point, so small enough steps head towards it. (When the data are perfectly separable, as in [](#q-symbols_without_interior-10), the loss has no lowest point. It tends to 0 without ever reaching it, and the weights grow without bound, so the loss converges but the weights do not.) The losses of embeddings and neural networks are not convex. Gradient descent finds a low point, not necessarily the lowest, and different starting points can end at different parameters.
 :::
 
 

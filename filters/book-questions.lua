@@ -350,7 +350,32 @@ local function Div(el)
   return nil
 end
 
+-- Exercise references. Writing `[](#q-<stem>-<i>)` in the text of any chapter
+-- gives a link to question <i> of chapter <stem>, with the text "Exercise N.i"
+-- (N is the number of the chapter, so the text follows the numbering), and
+-- `[](#sol-<stem>-<i>)` a link, with the same text, to its solution. A link with
+-- text of its own only gets the right target. In HTML the target carries its
+-- file, because questions and solutions live in different pages.
+local function Link(el)
+  local kind, stem, num = el.target:match("^#(q)%-([%w_]+)%-(%d+)$")
+  if not kind then
+    kind, stem, num = el.target:match("^#(sol)%-([%w_]+)%-(%d+)$")
+  end
+  if not kind then return nil end
+  -- Other ids (such as the #q-likeness-1 of the tests) are not exercises.
+  if not chapter_num[stem] then return nil end
+  if kind == "q" then
+    el.target = href_to(stem, qid(stem, num))
+  else
+    el.target = href_to(SOLUTIONS_FILE, sid(stem, num))
+  end
+  if #el.content == 0 then
+    el.content = { pandoc.Str("Exercise\u{00A0}" .. chapter_num[stem] .. "." .. num) }
+  end
+  return el
+end
+
 return {
   { Pandoc = init },
-  { traverse = "topdown", Header = Header, Div = Div },
+  { traverse = "topdown", Header = Header, Div = Div, Link = Link },
 }
