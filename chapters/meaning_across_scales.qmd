@@ -91,6 +91,12 @@ Expected reach: @sec-ch-meaning-as-likeness reaches 0, and shows that nearness d
 ## Does Order Matter? {#sec-comp-order}
 *Plan (about 2 pages). Goal 1. Swap tests on averaged static vectors, on contrastive sentence encoders and on contextual encoders; the baseline of a bag of words; the pairs that differ only in order, and the control of pairs that differ in meaning.*
 
+## Skills That Appear With Scale {#sec-scales-emergent-skills .idea}
+<!-- OPEN (author, 2026-12-02): idea, not run; abstract read only. -->
+*When a larger model succeeds where a smaller one fails, is it a new skill or a sum of old ones?*
+
+Arora and Goyal relate the cross-entropy of a language model to its competence on basic skills with a simple statistical framework, and argue that competence on complex skills, which combine t basic ones, appears at about the same scale as competence on the basic ones [@arora2023skills]. It is a theory, with assumptions that the book has not checked, and a claim about language models, not about embeddings. For this chapter it is a way to state the scale test: a property that appears at a larger scale of text (word, sentence, document) is either a new level or a combination of the ones below it, and the chapter's experiments could ask which, with a combination as the null.
+
 ## Candidate Sections {#sec-meaning-across-scales-candidates}
 
 Experiments that could go in this chapter, not run:

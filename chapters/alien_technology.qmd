@@ -28,6 +28,18 @@ Rungs (first draft):
 
 Expected reach: this chapter reaches 0, as a toy and flagged as a smoke test.
 
+## Sorting Algorithms as a Minimal Black Box {#sec-alien-sorting .idea}
+<!-- OPEN (author, 2026-12-02): idea, not run. Source read in the PDF only in its abstract and first page; the claims below are taken from how Levin cites it [@levin2026ingressing] and must be checked against the paper before use. -->
+*A short deterministic algorithm whose code is fully known: is its behaviour predicted by its code?*
+
+Zhang, Goldstein and Levin study classical sorting algorithms (bubble sort among them) as a model of morphogenesis, and report that they show a competency that is not in the code: when a cell cannot move, the array is temporarily less sorted so as to reach the order later ("delayed gratification") [@zhang2025sorting]. The lesson for this chapter is a caution for rung 0: if the behaviour of a system with known rules already exceeds what the rules say, recovering the function of an unknown system from its behaviour is harder than the toy suggests, and the behaviour must be probed by obstacles and not only by common inputs. A possible rung: embed sorting algorithms by their responses to common inputs and to perturbed ones (a frozen element), and test whether the embedding separates algorithms that sort the same way on clean inputs. No judge; a pass is a smoke test.
+
+## Competency in Navigating Arbitrary Spaces {#sec-alien-competency .idea}
+<!-- OPEN (author, 2026-12-02): idea, not run; read only the abstract. -->
+*If an unknown system is recognised by what it does, what counts as an invariant of what it does?*
+
+Fields and Levin propose competent navigation in arbitrary spaces (physical, anatomical, transcriptional, a space of problems) as an invariant for comparing cognition across embodiments, and argue that people recognise agency in unfamiliar forms much worse than in familiar ones [@fields2022competency]. Read with this chapter: the behaviour that is embedded is a trajectory in some space, and the choice of space is the choice of what the embedding can see. A possible test: embed the same systems by trajectories in two different state spaces, and check whether the nearness of the systems survives the change (the three-difference test of @sec-likeness-many-spaces applied to spaces of behaviour).
+
 ## Candidate Sections {#sec-alien-technology-candidates}
 
 Experiments that could go in this chapter, not run:

@@ -329,6 +329,12 @@ Here we check how much of what the previous sections found belongs to the meanin
 3. The script `stability.py` takes 2,000 query words and, for each pair of spaces, the share of the $k$ nearest neighbours that they have in common (for $k$ from 1 to 50), averaged over the words: seeds (three seeds of each loss), losses (counting against SGNS against GloVe), texts (the two halves of text8, the text with 10 per cent of it removed, and text8 against an equal amount of fil9 that does not overlap it, the same source with disjoint text). It also gives the agreement of the global geometry, the Spearman correlation of the cosines of 200,000 random pairs. The seed gap is the floor: a difference between losses or texts counts only if it lies clearly below it. The scripts were written and not yet run together, so the figure of the chapter is still the stub.
 :::
 
+## A Latent Space of Papers That Could Exist {#sec-arr-fieldshift .idea}
+<!-- OPEN (author, 2026-12-02): idea, not run; the PDF held is the 2023 preprint, not the published version in Digital Discovery, and only its abstract was read. -->
+*Two fields with a deep symmetry: can the structure of one suggest what is missing in the other?*
+
+O'Brien and colleagues build a tool (FieldSHIFT) that rewrites published studies of neuroscience as studies of developmental bioelectricity, and present the result as a way to explore a latent space of papers that could exist, then test one prediction of it with bioinformatics [@obrien2024latent]. It is a translation between two fields with no dictionary, which makes it a case for rung 3 of @sec-test-translator (relations beyond the words), with a judge that the animal-communication case lacks: the translated hypotheses can be checked against data. What to keep: the control (a random mapping of terms between the fields) and the claim to test (the conservation of mechanisms that the mapping predicts), not the language model that does the rewriting.
+
 ## Candidate Sections {#sec-meaning-as-arrangement-candidates}
 
 Experiments that could go in this chapter, not run:
