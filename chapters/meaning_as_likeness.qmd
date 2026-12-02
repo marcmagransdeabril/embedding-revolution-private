@@ -218,3 +218,9 @@ The evidence from these two spaces shows that nearness between static vectors us
 For the Ultimate Librarian thought experiment this is the first piece of the goal. A librarian that ranks by nearness returns things that are related to the query, however it cannot be told and does not know which of the relations the reader meant. For a rare word, what it returns depends on the space, since the two spaces agree on a fifth of the neighbours. Whether that nearness survives another seed, another loss or another text is out of reach here and will be taken up in @sec-ch-meaning-as-arrangement. Whether a word keeps its nearness when its context changes will be taken up in @sec-ch-meaning-in-context.
 
 But once we have a vector space, we can operate over them, do vector operations have a meaning? 
+
+## Further Reading {.unnumbered}
+
+PPMI-SVD, in the form used here, is described with its hyperparameters by @levy2015improving, and SGNS is introduced by @mikolov2013efficient and @mikolov2013distributed. @levy2014neural show that SGNS implicitly factorizes a shifted PMI matrix, which is why the two spaces give so similar a cosine to the pairs of each relation.
+
+The distributional hypothesis itself is in @harris1954distributional and @firth1957synopsis. @sahlgren2008distributional reads it critically. The hypothesis says that differences of meaning correlate with differences of distribution, but it does not say which distributional information to look for nor which kind of meaning it mediates. That is the gap that Questions 1.2 and 1.3 probe, since a nearness built from company can follow any relation that leaves a trace in company.
