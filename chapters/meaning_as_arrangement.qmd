@@ -203,6 +203,18 @@ Rungs (first draft, in order of difficulty; each rung is the control of the next
 
 Expected reach: this chapter reaches 1 or 2; rung 4 is stated so that it is not claimed. These tests are easier to state than to run, and the author's ideas are kept even if they prove out of reach (dropped ones go to `notes/ideas.qmd`).
 
+## A Geometry of Truth, or a Platonic Space? {#sec-arr-platonic .idea}
+<!-- OPEN (author, 2026-11-29): speculative, kept as an idea. The author's intuition is that if the universal translator (@sec-test-translator) and the Borg Cube (@sec-ch-alien-technology) worked, the embedding spaces would capture a fundamental geometry of truth and not only an improved retrieval system. The note below records why that does not follow by itself, and what would make it testable. -->
+*If two spaces can be aligned from relations alone, and a function recovered from behaviour alone, is there one structure that both are about?*
+
+Levin proposes that the forms and functions of bodies, including bodies that evolution never selected, are drawn from a structured latent space of patterns, from static truths of mathematics to behavioural policies (kinds of minds), which he treats as causal and real in the engineer's sense: what one has to worry about or can exploit [@levin2026ingressing]. He lists the Platonic representation hypothesis [@huh2024platonic] among the ideas to unify with his model, and nothing more; the paper brings no embedding result. The author's reading is that a successful translator and a successful Borg Cube would be evidence for such a space, a geometry of truth, of "the things that work".
+
+What a pass would and would not show. A pass at rung 2 or 4 of @sec-test-translator says that the two systems share relational structure. Three readings fit it, and the book's own tests separate only the first two: (1) the data and the objective explain it (two texts about the same world, trained with the same kind of loss); (2) the world has statistics that any learner on it must recover, so the structure is shared because the world is; (3) a space of forms exists beyond the world, and both systems point into it. A pass at a rung with a null that shuffles the order or uses a non-language sequence (see rung 4) excludes some versions of (1). Nothing in the book's methods distinguishes (3) from (2), and Levin concedes that physicalism and emergence are flexible enough to absorb a single anomaly, so he asks for a research program, not a single result. Convergence is itself contested (@sec-likeness-many-spaces; [@groger2026aristotelian; @koepke2026plato]): after calibration the agreement is mostly local.
+
+A testable version, which does not need his ontology: a direction of truth fitted in one model, tested in another model, in another language and in another modality, and against the contrast of true with commonly asserted (@sec-ch-meaning-and-truth). If it transfers where the text of the corpora differs, it is a candidate for a property of the world and not of a corpus; if it does not, the "geometry of truth" is a geometry of what is said.
+
+Expected reach: none. This section states a reading, and its status is `idea`; the reference stays in the book so that the reading is not lost.
+
 <!-- salvaged from chapters/meaning_as_likeness.qmd (snapshot: embedding-technologies-stubs-v2/meaning_as_likeness.qmd), section sec-likeness-which: the questions that the likeness chapter hands on -->
 
 ## Questions Handed On From the Likeness Chapter {#sec-likeness-handed-to-meaning-as-arrangement}
