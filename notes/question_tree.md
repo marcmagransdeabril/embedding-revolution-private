@@ -17,7 +17,7 @@ Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Pa
 | Part | Chapter | Question | Models | Main text it reuses |
 |---|---|---|---|---|
 | I | meaning_as_likeness | what can a distance between static vectors say about likeness? | PPMI-SVD:sec-zoo-ppmi-svd, SGNS:sec-zoo-sgns | the refactored likeness chapter |
-| I | meaning_as_difference | do the operations between embedding vectors also have meaning? | SGNS:sec-zoo-sgns, TransE:sec-zoo-transe | the difference stub; Tversky and "Near but Not Alike" from likeness |
+| I | meaning_as_difference | do the operations between embedding vectors also have meaning? | SGNS:sec-zoo-sgns | the difference stub; Tversky and "Near but Not Alike" from likeness |
 | I | meaning_as_direction | do directions in space carry certain semantic qualities? | SGNS:sec-zoo-sgns | the direction stub; steering and SAE kept as candidates |
 | I | meaning_as_region | does a region hold a concept better than a point? | SGNS:sec-zoo-sgns, Poincare:sec-zoo-poincare | the region stub |
 | I | meaning_across_senses | does a second sense add meaning beyond the pairing? | CLIP:sec-zoo-clip, SGNS:sec-zoo-sgns | the senses stub; "Built In or Emergent?" from likeness |

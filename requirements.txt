@@ -1,0 +1,25 @@
+# Python packages for the book: the solution scripts in code/, the skills in .github/skills/, the Quarto code cells,
+# and the experiments in tmp/. Install into the repository virtual environment:
+#   .venv/bin/pip install -r requirements.txt
+# Versions are pinned to the ones the scripts were last run with.
+
+# numerics and models (code/, tmp/skipgram_autoencoder_tests/)
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+torch==2.14.1          # the venv has the CUDA 13.0 build (2.14.1+cu130); the CPU build is enough for every script
+sympy==1.14.0          # symbolic checks of the mathematics (tmp/skipgram_autoencoder_tests/verify_reversibility.py)
+tokenizers==0.23.3     # code/symbols_without_interior/onehot_tokenizer.py
+matplotlib==3.11.2
+pillow==10.4.0
+
+# ground-truth review: PDF index and page rendering
+pymupdf==1.28.2
+
+# book build, validators and tests
+PyYAML==6.0.3
+jupyter==1.1.1
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+pytest==9.1.1
