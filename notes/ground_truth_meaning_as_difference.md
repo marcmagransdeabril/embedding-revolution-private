@@ -1,0 +1,27 @@
+# Ground-truth pass: precedent for decoding a vector difference (offset) into words
+
+Run on 2026-12-03 for `chapters/meaning_as_difference.qmd` (questions 2.1 and 2.2, round 7 of `tmp/difference_plan.md`). Scope: one question only, "has anyone decoded the difference of two embedding vectors into words, and with what readout?" This is not yet a pass over the whole chapter. PDFs were added to `references/` with `fetch_references.py` (11 new entries in `references.bib`, venues filled from memory and still to be checked) and the page text was read directly (PDF page numbers).
+
+## Supported (read in the page text)
+
+- OK    Bolukbasi 2016, PDF 2 and 8: the most extreme occupations "as projected on to the she-he gender direction" are listed as ranked words (Figure 1), and occupation words are projected on a softball-football direction (Figure 3). Static word2vec/GloVe spaces, an offset read as a ranking of words, no softmax, a hand-chosen candidate list (occupations).
+- OK    Kozlowski, Taddy, Evans 2019, PDF 1 and 13: dimensions induced by word differences (man-woman, rich-poor) and projection of words onto them, validated against surveys. Same readout, words chosen by the analyst.
+- OK    Tuomi 2026 (arXiv 2609.09902, a single-author preprint, not peer reviewed as far as checked), PDF 1-3: the logit lens of one hidden state is dominated by generic tokens; subtracting two matched hidden states and projecting through the unembedding "cancels the shared component"; the operation is the arithmetic of a RepE/ActAdd steering vector read through a logit lens (the paper says the primitive is not new, and cites Du et al. 2026); a cross-seed control gives top-10 token overlap 0.08 across five networks that differ only in initialization, so the tokens are network-specific while the distinction is not; projecting through the input embedding instead returns noise. Language-model hidden states, not static embeddings.
+- OK    Merullo, Eickhoff, Pavlick 2024, PDF 1-3: hidden states decoded into the vocabulary with the language-modelling head, then a softmax gives a distribution over tokens; for capital cities, upper-casing and past tense a key part of the mechanism is an additive update by the feed-forward layers, a word2vec-style vector arithmetic. Language models.
+- OK    Hernandez et al. 2024, PDF 1, 4, 8: for a subset of relations the computation is well approximated by one linear (affine) map on the subject representation, "many cases" are not linearly encoded; faithfulness is defined through the model's decoder head D; the attribute lens "decodes a representation into an open-vocabulary distribution of output tokens" (p. 8). Language models.
+- OK    Geva et al. 2022, PDF 1 (abstract): each feed-forward update decomposes into sub-updates that promote concepts that are often human-interpretable, in the vocabulary space. Language models.
+- OK    Press and Wolf 2017, PDF 1: the topmost weight matrix of a neural language model "constitutes a valid word embedding"; tying input and output embeddings reduces perplexity.
+- OK    Mitra et al. 2016, PDF 1: word2vec trained with both the input and the output projections kept; query words mapped to the input space and document words to the output space, scored by cosine. The output matrix of SGNS as a space of its own is established.
+- OK    Goldberg and Levy 2014, PDF 1: skip-gram models p(c|w; theta), the conditional probability of a context given a word; negative sampling is the objective derived in the note.
+- OK    Montalvao 2022, PDF 1 and 3: "soft accuracy" is an estimator from the position (rank) of the right answer, not a softmax over words; on GloVe 300-d and two analogy sets he finds that "proximity hints are much more relevant than analogies", about one bit of information for the analogy. Closest to scoring the offset by a graded quantity, but not decoding.
+- OK    Morris et al. 2023, PDF 1: embedding inversion by a trained iterative model, 92% of 32-token inputs recovered exactly. A trained inverter for sentence embeddings, not a readout of an offset.
+- OK    Ghandeharioun et al. 2024, PDF 1: Patchscopes decodes a hidden representation into natural language by patching it into another prompt, and covers vocabulary-projection methods as special cases. Language models.
+
+## What was not found
+
+- No source in `references/` or in the web searches that decodes the offset of a pair of **static** word vectors into a distribution over words with a trained output matrix and a softmax (the readout proposed for question 2.2). The static-embedding precedent is the ranking of a candidate list by projection on the offset (Bolukbasi, Kozlowski). The softmax-over-vocabulary readout of a difference has precedent only in transformer hidden states (Tuomi, Merullo, Geva, Hernandez). Absence in a few searches is not proof of absence.
+- The logit lens itself (nostalgebraist 2020) is a blog post, so there is no PDF: unverifiable locally, cited through Merullo (PDF 2) and Tuomi (PDF 1-2).
+- Cited by Tuomi and not fetched: Du et al. 2026 (activation difference decoded through the logit lens), Zou et al. 2023 (RepE), Turner et al. 2023 (ActAdd).
+- Not read in this pass: Belrose et al. 2023 (tuned lens), Geva et al. 2021, Dar et al. 2023 (downloaded, indexed, not read).
+- No paper found that makes an autoencoder on one-hot vectors reversible by a later negative-sampling stage.
+- Venues in the new bib entries (EMNLP, ACL Findings, EACL, ICML) are from memory; only the arXiv titles, authors and years come from the arXiv API.
