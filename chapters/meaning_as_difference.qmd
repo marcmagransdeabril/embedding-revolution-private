@@ -4,78 +4,165 @@ status: idea
 
 # Meaning as Difference: Opposition, Relation and Negation {#sec-ch-meaning-as-difference}
 
-The last chapter ended with a near pair that holds some relation and a cosine that cannot say which. A near pair is a fact about two points. This chapter asks about the step between them: from man to woman, from hot to cold, from Paris to France, from a sentence to its negation. Part I, the Ultimate Librarian, asks whether a computer can store and search knowledge by meaning, and a librarian that finds things like this one must also find the thing in a given relation to it, and things like this one but not that. The question of this chapter is whether the operations between vectors also have meaning: the difference of two vectors, the removal of one vector from another, and the operator that turns one vector into another.
+The last chapter ended with a near pair that holds some relation and a cosine that cannot say which. A near pair is a fact about two points, and this chapter asks about the step between them: from `man` to `woman`, from `hot` to `cold`, from `paris` to `france`. Part I, the Ultimate Librarian, asks whether a computer can store and search knowledge by meaning, and a librarian that finds things like a query must also find the thing in a given relation to it. The question of this chapter is whether the operations between embedding vectors, the difference of two vectors and the linear maps that take one word of a pair to the other, also have meaning.
 
-The idea behind all of them is that a relation belongs to pairs and not to points. For Saussure a sign has value through its differences from the other signs [@saussure1916cours]. Turney and Pantel separate the likeness of two words (attributional) from the likeness of two pairs of words (relational), and the second does not reduce to the first [@turney2010frequency, §2.4]. For Gentner an analogy is a mapping of the relations between parts [@gentner1983structure]. If a space keeps meaning in this way, the same step taken from another word should be the same relation, and that is the claim that the analogy $a:b::c:d$ made famous [@mikolov2013linguistic]. It has also been taken apart. The usual test returns one of its input words almost always, baselines that ignore the first pair recover part of its success, and the result depends on how it is implemented [@linzen2016analogies; @rogers2017toomany; @schluter2018analogy]. So this chapter does not assume that the offset works. It asks what survives the sceptics.
+The idea behind them is that a relation belongs to pairs and not to points. For Saussure a sign has value through its differences from the other signs [@saussure1916cours], and for Gentner an analogy maps the relations between parts [@gentner1983structure]. If a space keeps meaning in this way, the same step taken from another word should be the same relation, which is the claim that the analogy $a:b::c:d$ made famous [@mikolov2013linguistic]. It has also been taken apart: the usual test returns one of its input words almost always, baselines that ignore the first pair recover part of its success, and the result depends on the implementation [@linzen2016analogies; @rogers2017toomany; @schluter2018analogy]. So we do not assume that the offset works, and ask what survives the sceptics.
 
-In this chapter we use the SGNS space of the previous chapter (text8, the 30,000 most frequent words, $d = 100$), with the PPMI-SVD space of that chapter as a check that a result does not depend on the loss. Pairs of words with a named relation come from WordNet 3.0 and from BATS 3.0, the judges of the previous chapter [@princeton2006wordnet; @gladkova2016analogy; @gladkova2016batsdata], and the last question uses small knowledge graphs. The models are in @sec-ch-zoo-of-models, where the loss of each is stated once.
+We use the SGNS space of the previous chapter (text8, the 30,000 most frequent words, $d = 100$, @sec-zoo-sgns), with its PPMI-SVD space as a check that a result does not depend on the loss. Pairs with a named relation come from BATS 3.0, WordNet 3.0 and the Google analogy set [@gladkova2016analogy; @princeton2006wordnet; @mikolov2013linguistic], and every relation that has a judge is analysed in the same pass, so each result is a table with one row per relation. We stay with words and with the step between two of them. What a sum or a binding does to vectors is @sec-ch-meaning-across-scales and @sec-ch-meaning-and-structure, a quality shared by many items is @sec-ch-meaning-as-direction, the extent of a concept is @sec-ch-meaning-as-region, what one dot product can rank, negated queries included, is @sec-ch-memory-retrieval, and the truth of a negation is @sec-ch-meaning-and-truth. Opposition is one relation among the others.
 
-| Model | Zoo | Role in this chapter |
-|:--|:--|:--|
-| SGNS | @sec-zoo-sgns | offsets between word vectors |
-| TransE | @sec-zoo-transe | a relation as a translation; two variants that change only the operator (a product, a rotation) |
-
-The scope is the step between two meanings. Phrases and sentences, and what a sum or a binding of vectors does to them, belong to @sec-ch-meaning-across-scales and @sec-ch-meaning-and-structure. A direction that carries one quality for many items at once is @sec-ch-meaning-as-direction, the extent of a concept around a point is @sec-ch-meaning-as-region, whether a negated sentence is false is a verdict on the world (@sec-ch-meaning-and-truth), and what one dot product can rank, with sentence negation, is taken up with retrieval (@sec-ch-memory-retrieval).
-
-The chapter proceeds in four steps. First, we ask whether the step between related words is the same across pairs, once the usual test has been stripped of what the sceptics found in it:
+The chapter proceeds in four steps. Every step ends by reading a vector back as words, so first we check that a vector can be decoded at all:
 
 ::: {.test #q-difference-1}
-**QUESTION 2.1. Is the offset between related pairs consistent?** For a relation such as plural, capital of or antonym, is the step from the first word of a pair to the second more alike across pairs than across random pairs, in both directions and against the baselines that ignore the first pair, and for which relations?
+**QUESTION 2.1. Can we decode an embedding vector, or a noisy counterpart?** Does the vector of a word give back the word, and does a vector slightly away from it, by a fraction of the distance to the nearest other word, give it back too? How large can the noise be before it stops?
+
+*See* @sec-diff-decoding.
+:::
+
+Then we ask whether the step between related words repeats, once the usual test is stripped of what the sceptics found in it:
+
+::: {.test #q-difference-2}
+**QUESTION 2.2. Does the step between related words repeat?** For every relation that has a judge, is the step from the first word of a pair to the second the same across pairs, so that $a + (d - c)$ lands on $b$ for two pairs $(a, b)$ and $(c, d)$ of the relation, in both directions and against baselines that ignore the first pair? For which relations?
 
 *See* @sec-diff-offset.
 :::
 
-Then we ask whether the step can be read back. A cosine said that some relation holds; the offset might say which.
-
-::: {.test #q-difference-2}
-**QUESTION 2.2. Can the offset say which relation holds?** For a pair that was never seen with its label, can the relation be recovered from the offset alone, better than a classifier on the two vectors that may learn only what kind of word each one is, and for which relations?
-
-*See* @sec-diff-which-relation.
-:::
-
-Next, the step that a librarian needs most and a nearest-neighbour query cannot take: saying no.
+A step that repeats is the simplest linear statement about a pair. Richer ones (a rotation, a linear map) fit more, and fit anything when the pairs are few, so each must pay for its freedom on pairs it has not seen:
 
 ::: {.test #q-difference-3}
-**QUESTION 2.3. Can a space say "not"?** Do opposites differ along a consistent step, and does taking the vector of one word out of a query, by subtracting it or by projecting it out, keep what the query meant without it?
+**QUESTION 2.3. Which linear statement about a relation pays off?** For a judged relation, is there a statement (the partner is near, a translation, a rotation, a linear map) that names the held-out partner in fewer bits than the one below it, against a null in which the pairing is destroyed?
 
-*See* @sec-diff-not.
+*See* @sec-diff-ladder.
 :::
 
-Finally, we leave words for relations between things, where a relation is applied as an operator and not read from a pair.
+Finally, if the steps are meaningful, we ask whether they differ between relations or are all one generic step from a word to a related word:
 
 ::: {.test #q-difference-4}
-**QUESTION 2.4. Which relation patterns can an operator express?** A knowledge-graph model turns the vector of a head into that of a tail by a translation, a product or a rotation. Which patterns of relation (symmetric, antisymmetric, inverse, composed) can each express, and do the trained models agree with what the operator allows?
+**QUESTION 2.4. Are the relations distinguishable, or are they all the same step?** Do the steps of different relations point in different directions, and does the statement fitted on a relation identify a held-out pair of it better than a classifier that sees only the first word? Which relations are interchangeable?
 
-*See* @sec-diff-operators.
+*See* @sec-diff-distinguishable.
 :::
 
 Put simply, we ask: *do the operations between embedding vectors also have meaning?*
 
-## Is the Offset Consistent? {#sec-diff-offset .idea}
+## Can We Decode an Embedding Vector, or a Noisy Counterpart? {#sec-diff-decoding .idea}
 
-In this section, we try to answer [Question 2.1](#q-difference-1). It is the null phase of the chapter, because if the offset were an artefact of its test no later question about it would be worth asking.
+In this interlude (about 1 page) we answer [Question 2.1](#q-difference-1). The following sections compute a vector (an offset, a word plus a step) and ask which word it is, so the way of reading a vector as words is fixed and checked here once.
 
-*Plan (about 3.5 pages; none of it has been run). Three tests on the SGNS space and, as a check, on PPMI-SVD. (1) The analogy test with the input words excluded, in both directions, per relation, against the two baselines of Linzen (answer from the third word only; ignore the first pair), with the 40 relations of BATS as judge and the Google analogy set as the common check [@linzen2016analogies; @gladkova2016analogy]. (2) The concentration of the offsets without a nearest-neighbour step: the mean cosine between the offsets of pairs of one relation, against the same quantity for shuffled pairings and for random pairs [@fournier2020analogies]. The standard test is itself a combination of three cosines [@levy2014linguistic], so a failure of (1) may come from the nearness and not from the relation, and (2) is the control. (3) Optional, to be confirmed: the sum, since $a:b::c:d$ says $a + d \approx b + c$; the nearest word to $a + b$ against the word that a lexicon gives for the pair, with $a$ alone and $b$ alone as nulls. Expectation, to be kept or dropped by the run: the offset is consistent for inflections and some derivations, less for lexicographic and encyclopedic relations, and the baselines recover part of the success. Limit: text8 is small, so the coverage of BATS will be partial.*
+*The decoder.* Take the words as unit vectors $u_1, \dots, u_V$ (the vectors of the space divided by their norm, $V = 30{,}000$). To decode a vector $q$ we return the word $i$ with the largest cosine, $\cos(q, u_i) = q \cdot u_i / \lVert q \rVert$. The factor $\lVert q \rVert$ is the same for every word, so it does not change which word wins, and the decoder is the word with the largest $q \cdot u_i$. Because $\lVert q - u_i \rVert^2 = \lVert q \rVert^2 - 2\, q \cdot u_i + 1$, and only the middle term depends on $i$, this is also the word whose vector is nearest to $q$ in Euclidean distance. So the decoder is nearest-point decoding, and its answers are the cells of the Voronoi partition of the space around the $V$ points.
 
-## Can the Offset Say Which Relation Holds? {#sec-diff-which-relation .idea}
+*The margin.* For the word $i$, let $\delta_i = \min_{j \ne i} \lVert u_i - u_j \rVert$ be the distance to the nearest other word. For unit vectors $\lVert u_i - u_j \rVert^2 = 2 - 2\cos(u_i, u_j)$, so $\delta_i$ is small exactly when the word has a neighbour with a cosine close to 1. The vector $u_i$ itself decodes to $i$ since its distance to itself is 0, and the distance to any other word is at least $\delta_i > 0$ whenever two words do not share a vector. This is the exact check below. It is a fact about distinct points and not about meaning, and it is the reason the check cannot fail unless two vectors coincide.
 
-In this section, we try to answer [Question 2.2](#q-difference-2), which the previous chapter handed on (@sec-likeness-handed-to-meaning-as-difference). It uses the labelled pairs of the previous section.
+*Noise that cannot cross.* Let $q = u_i + n$ with $\lVert n \rVert < \delta_i / 2$. For any other word $j$ the triangle inequality gives $\lVert q - u_j \rVert \ge \lVert u_i - u_j \rVert - \lVert n \rVert \ge \delta_i - \lVert n \rVert > \delta_i / 2 > \lVert n \rVert = \lVert q - u_i \rVert$. The word $i$ is nearer than every other, whatever the direction of $n$. So the margin $\delta_i / 2$ is a radius inside which decoding is certain.
 
-*Plan (about 1.5 pages; none of it has been run). The relation of a BATS pair is the label. Three readers of a held-out pair: the nearest class mean of the offsets, a classifier on the two vectors, and a shuffled-label null [@vylomova2016take]. The control is the split: no word of a test pair may occur in training, because a classifier on a pair can learn only whether one word is a prototypical member of a class [@levy2015supervised]. The previous chapter's counts of which relations sit near and which far (`relation_collapse.py`, `relation_far.py`) say where the cosine fails, and this section asks where the offset succeeds. Expectation: possible for the relations on which the previous section finds a consistent offset and not for the others, with the classifier losing more than the offset when the split is by word. People themselves do not rate relational likeness as symmetric or as a distance [@chen2017evaluating], so the label is a simplification and is stated as one.*
+*Noise that can cross, and how often.* Beyond the radius, whether $q$ crosses to word $j$ depends on the direction of $n$. Write $w = (u_j - u_i) / \delta_j$, a unit vector. Expanding the squares,
+$$\lVert q - u_j \rVert^2 - \lVert q - u_i \rVert^2 = \delta_j^2 - 2\, n \cdot (u_j - u_i) = \delta_j^2 - 2\delta_j\, n \cdot w,$$
+so word $j$ beats word $i$ exactly when $n \cdot w > \delta_j / 2$: the noise must have a component along the line to $j$ larger than half the distance. For noise of fixed norm $\rho$ in a uniformly random direction in $d$ dimensions, $n \cdot w$ has mean 0 and variance $\rho^2 / d$ (the $d$ squared coordinates of a unit vector add to 1 and are alike, so each has mean $1/d$). For $d = 100$ it is close to normal, so with $\Phi$ the standard normal distribution function,
+$$P(\text{cross to } j) \approx 1 - \Phi\!\left(\frac{\delta_j \sqrt{d}}{2\rho}\right).$$
+With $\rho = r\,\delta_i$ and $j$ the nearest word, $\delta_j = \delta_i$ and the argument is $\sqrt{d} / (2r)$: for $d = 100$, $r = 1$ it is 5 and the probability is about $3 \times 10^{-7}$, and for $r = 1.5$ it is 3.33 and the probability is about $4 \times 10^{-4}$. The chance of crossing to some word is at most the sum of this over all $j$ (the union bound), which counts the words at nearly the same distance as the nearest. Two things follow. A random direction is almost orthogonal to the one direction that matters, which is why noise as large as the margin hardly ever crosses, much later than the guarantee of the previous paragraph. And the risk rises with the number of neighbours at a distance close to $\delta_i$, which is what separates trained spaces from random vectors.
 
-## Can a Space Say "Not"? {#sec-diff-not .idea}
+*Noise of a fixed size per coordinate.* If each coordinate of $n$ is Gaussian with standard deviation $\sigma$, then $n \cdot w$ is Gaussian with standard deviation $\sigma$ whatever $d$ (the sum of independent Gaussians with weights of squared sum 1), so $P(\text{cross to } j) = 1 - \Phi(\delta_j / 2\sigma)$. Now $\rho \approx \sigma \sqrt{d}$ grows with the dimension while the margin does not, and what decides the result is $\delta_j / \sigma$ alone. For random unit vectors in 100 dimensions the cosines of two words are around 0 with standard deviation 0.1 (the previous chapter), so $\delta \approx \sqrt{2}$ for most pairs and the nearest of 30,000 has a cosine near 0.4. In a trained space the nearest neighbours have higher cosines (the distribution of cosines is shifted to the right, @fig-gallery-null), so $\delta_j$ is smaller, $1 - \Phi(\delta_j/2\sigma)$ larger, and the same $\sigma$ crosses more often. This is the reason to expect the trained spaces to break earlier than random vectors under absolute noise, and the check below tests it.
 
-In this section, we try to answer [Question 2.3](#q-difference-3). A near pair can be an opposite, since opposites keep the company of what they oppose (the previous chapter's gallery), and a nearest-neighbour query returns what is near and has no way to exclude it.
+*Plan, not run.* The decoder is the nearest word by cosine, with no parameter; if a distribution is wanted, a softmax over the cosines with a stated temperature. Two checks. The exact one: the vector of each of the 30,000 words decodes to its word, which cannot fail unless two words share a vector and which random vectors also pass, so it checks the code and is not a result. The noisy one: the vector plus a random perturbation of norm $r$ times the distance to the nearest other word ($r$ from 0.25 to 1.5), and plus Gaussian noise of a stated size per coordinate, against random Gaussian vectors as the null. We expect accuracy near 100% up to $r = 1$ in both spaces and a fall at $r = 1.5$ (a first check gives 0.990 for SGNS, 0.997 for PPMI-SVD and 0.955 for random vectors), and a steeper fall at large absolute noise than for random vectors, since words of a trained space sit closer together. Figure: accuracy against noise. A decoded word is not yet a meaning; whether a vector that is no word's vector decodes to what the step means is the question of the next sections.
 
-*Plan (about 2 pages; none of it has been run). (1) Opposition. Antonyms are as near as near-synonyms under a distributional measure [@mohammad2013computing], and for Osgood the two ends of an opposition lie on one axis [@osgood1957measurement]. The test is whether the offsets of antonym pairs (WordNet and BATS) align with each other more than the offsets of random pairs and less than those of a grammatical relation, with the design of Mohammad and colleagues for the controls (a shared focus word per triple). If they do not align, the opposite is a region around the word, not a direction (@sec-ch-meaning-as-region). (2) Negation of a query. "A and not B" by subtracting the vector of B, and by projecting it out, which is negation as the orthogonal complement [@birkhoff1936logic; @widdows2003orthogonal], on toy queries with a polysemous A and WordNet as judge. Expectation: subtraction removes the neighbours of B and the intended sense with them, projection does better and still cannot say that a thing is not B. Handed on: sentence negation and the limits of one query vector (@sec-ch-memory-retrieval), and the truth of a negation (@sec-ch-meaning-and-truth).*
+::: {.questions}
+1. Why does the exact check not count as a result, and what is the only way it can fail?
 
-## Which Relation Patterns Can an Operator Express? {#sec-diff-operators .idea}
+2. Why can noise of Euclidean norm below half the distance to the nearest other word never change the decoded word, and why can it above that?
 
-In this section, we try to answer [Question 2.4](#q-difference-4). It moves from relations read from pairs to relations used as operators, and it claims the salvaged sections @sec-what-relation-can-be and @sec-knowledge-graph-embeddings-historical below.
+3. Why can decoding by the nearest cosine be more fragile in a trained space than in random vectors, under the same absolute noise?
 
-*Plan (about 2.5 pages; none of it has been run). A toy graph with one relation of each pattern (symmetric, antisymmetric, inverse, composed), and three models that differ only in the operator: TransE, a translation [@bordes2013translating]; DistMult, a bilinear product [@yang2015embedding]; and RotatE, a rotation [@sun2019rotate]. A model that cannot express a pattern must fail on it, and the expectation has an analytic answer in the papers [@allen2021interpreting], so the run checks that the implementations agree with it, and the result is a table of patterns against models. Tversky's asymmetry of judged likeness [@tversky1977features] is the reason a symmetric operator is not enough. Optional, to be confirmed: the same comparison on a graph built from WordNet, with equal tuning for every model, since rankings of models change when each is tuned [@ruffinelli2020you]. DistMult and RotatE need stubs in the zoo.*
+4. Reproduce the figure: for SGNS, PPMI-SVD and Gaussian vectors, decoding accuracy against $r$ and against the size of the coordinate noise.
+:::
 
-<!-- Material below, up to the section "Candidate Sections", was salvaged from other chapters or stubs and has not yet been claimed by one of the four sections above. -->
+::: {.answers}
+1. It can only fail if two words share a vector, and any set of distinct vectors passes it, random ones included, so it does not say anything about the space.
+
+2. If the noise has norm below half that distance, the noisy vector is closer to its own word than to any other by the triangle inequality, so the nearest word is unchanged (for the Euclidean nearest word; the cosine of normalized vectors orders the words in the same way). At a full distance or more the noisy vector can lie nearer another word, but only if the noise points that way, so accuracy falls gradually and not at once.
+
+3. Words of a trained space are not spread evenly: frequent words cluster and the nearest other word is closer than in random vectors, so the same absolute noise crosses to another word more often.
+
+4. To be written with the script (`decoding.py`).
+:::
+
+## Does the Step Between Related Words Repeat? {#sec-diff-offset .idea}
+
+In this section (about 4 pages) we answer [Question 2.2](#q-difference-2). It is the basic check of the chapter: if no relation with a judge repeated its step, no later question about it would be worth asking. For two pairs $(a, b)$ and $(c, d)$ of one relation the claim is $a + (d - c) = b$; read as a triplet, from $a$, $b$ and $c$ the word $d$ is predicted.
+
+*Plan, not run.* First the judge, reported before any result: pairs of the 40 relations of BATS 3.0, the 14 categories of the Google set and WordNet 3.0 with both words in the vocabulary; a quadruple is valid when its four words differ, and the accepted answers of $(a, b, c)$ are every $d$ with $(c, d)$ in the relation; relations with fewer than 30 pairs are listed and not interpreted (8 of 40 in BATS); broad WordNet relations (hypernym, co-hyponym) are split into sub-relations; pairs duplicated across sources are removed; a sample of quadruples per relation is read by hand; nothing is mined from the space. Test A, the readout: decode $e(b) - e(a) + e(c)$ with the input words excluded, in both directions, and report accuracy at 1, hits at 5 and 10, mean reciprocal rank and the rank of the accepted answer, on pairs of pairs sampled with a fixed seed, with intervals by resampling words. Test B, with no nearest-neighbour step: the cosine between offsets of pairs of one relation against shuffled pairings and random pairs [@fournier2020analogies], which separates a failure of the relation from a failure of nearness, since the standard test combines three cosines [@levy2014linguistic]. Baselines: the third word only, ignoring the first word, the offset of a random pair, the rank of $c$ itself, and for morphological relations a spelling rule (add `s`, add `ed`) as control for "the step is only a suffix". Controls: frequency band, PPMI-SVD, and the half of the text of the previous chapter. Expectation: the step repeats for inflections and some derivations, less for lexicographic and encyclopedic relations, and the baselines recover part of the success (a first check, accuracy at 1 on held-out pairs: 0.78 plural, 0.88 capital, 0.66 past tense, 0.30 male-female, 0.17 `un` + adjective). Figures: accuracy and hits at $k$ per relation against the baselines. Opposition (`hot`, `cold`) is a row here, with the Mohammad numbers on lexical contrast as a note [@mohammad2013computing].
+
+::: {.questions}
+1. Why must the input words be excluded from the answers, and what does the test return when they are not [@linzen2016analogies]?
+
+2. The offset method maximizes a sum of three cosines [@levy2014linguistic]. Why can a high accuracy then come without any relation being encoded, and what do the baselines that ignore the first pair measure?
+
+3. Why is a one-to-many relation (hypernym, name to occupation) scored against a set of accepted answers, and what would a single answer do to the accuracy?
+
+4. Reproduce the figure: for each relation of BATS with at least 30 pairs in the vocabulary, the accuracy at 1 of test A in SGNS against the baselines "third word only" and "ignore the first word".
+:::
+
+::: {.answers}
+1. Without exclusion the nearest word to $b - a + c$ is usually $b$ or $c$ themselves, so accuracy measures how often an input word is returned and not the relation; with exclusion, the answer must be a new word.
+
+2. A word near $b$ and near $c$ scores high whatever $a$ is, so if the answer is recovered by "near $b$" or "near $c$" alone, nothing about the step was used. The baselines say how much of the accuracy needs no relation at all.
+
+3. A word can have several correct partners, so counting only one as right would punish correct answers; it lowers the accuracy of exactly the relations that are not functions.
+
+4. To be written with the script (`offset.py`).
+:::
+
+## Which Linear Statement About a Relation Pays Off? {#sec-diff-ladder .idea}
+
+In this section (about 3 pages) we answer [Question 2.3](#q-difference-3). The translation is the simplest linear statement about a pair; this section asks whether a richer one fits by more than the freedom it was given, which would fit anything.
+
+*Plan, not run.* The ladder, from least to most freedom, for pairs $(a, b)$: the partner is near, $b \approx a$ (no parameter); a translation, $b \approx a + t$ ($d$ parameters); a rotation ($d(d-1)/2$); a diagonal map ($d$); an affine map $b \approx Ma + t$ ($d^2 + d$, as Hernandez and colleagues fit in language models [@hernandez2024linearity]); and $R_1 a \approx R_2 b$ with two $k \times d$ matrices, which adds something only for $k < d$. The score is the cost in bits of naming the held-out partner, $-\log_2 p$ with $p$ a softmax over the cosines of the predicted vector (temperature fitted on training pairs only), against $\log_2 30{,}000 = 14.9$ bits for a guess and the code length of word frequencies. A rung pays off when its gain over the rung below is positive on held-out pairs with no shared word [@levy2015supervised]; the whole procedure (split, regularization, choice of rung) is bootstrapped by resampling first words, and the simplest rung within one standard error is reported. Nulls: the pairing destroyed, and pairs of no relation of the same number; a rung counts above the 95th percentile of the null gain. The full map is kept for relations with many more pairs than dimensions (WordNet inflection, 11,354 pairs); BATS relations (30 to 50 pairs) get the first rungs. A column compares $a$ to $b$ with $b$ to $a$ in bits, which is where the asymmetry of judged likeness [@tversky1977features] shows. Expectation, from a first check in accuracy and not yet in bits: with about 50 pairs the affine map fits any pairing in the training pairs (1.000) and fails on held-out ones (0.12 for plural against 0.78 for the translation and 0.60 for "near"), the destroyed pairing gives 0.000, and antonyms and hyponyms never climb above "near". Figure: gain in bits per rung and relation, with intervals and the null band.
+
+::: {.questions}
+1. Why does a full linear map fit any pairing of 50 pairs in 100 dimensions exactly, and what does a perfect fit then say about the relation?
+
+2. Why must test pairs share no word with the training pairs [@levy2015supervised]?
+
+3. What does the null with the pairing destroyed estimate, and why is it needed in addition to the held-out split?
+
+4. Reproduce the figure for the relations plural, past tense and capital of SGNS: bits to name the held-out partner for "near", translation and affine map, and for the same relation with the pairing shuffled.
+:::
+
+::: {.answers}
+1. With $n = 50 < d = 100$ unknowns per output coordinate there are more parameters than equations, so some matrix maps each $a_i$ to its $b_i$ exactly whatever the pairs are. The fit says nothing about the relation, which is why only held-out pairs count.
+
+2. A word seen in training would be recognised, and a classifier or map can learn that word is a typical partner without learning the relation, so the score would measure memory of words.
+
+3. It estimates how many bits a rung wins from nothing, by fitting freedom to noise. A rung counts only above that, since a held-out split removes the memory of pairs and not the chance of fitting a pairing of the right size.
+
+4. To be written with the script (`ladder.py`).
+:::
+
+## Are the Relations Distinguishable, or Are They All the Same Step? {#sec-diff-distinguishable .idea}
+
+In this section (about 2 pages) we answer [Question 2.4](#q-difference-4), and it receives the question that the previous chapter handed on: which relation holds between two near words (@sec-likeness-handed-to-meaning-as-difference). If the steps repeat, around each word there is, to first order, a direction that means a relation (a tangent vector, @sec-tangent-spaces-geodesics). That does not yet say the relations differ: each could be the same generic step towards a related word, towards more frequent words or towards the same part of speech, and "work" for that reason alone.
+
+*Plan, not run.* Over the relations that passed the judge, with held-out words and the nulls of the previous section. (1) Geometry between relations: cosines between mean steps and the number of independent directions (singular values, rank for 90%), against shuffled labels and random sets of pairs, with and without the generic first principal component. (2) Cross-prediction: the statement fitted on relation $R$ tested on $R'$, in bits, as a matrix; the diagonal must beat the rest, and interchangeable relations form blocks. (3) Identification: the relation of a held-out pair, against a classifier on the first word alone (a country is enough to say "capital"), a classifier on both vectors and a shuffled-label null, with a word-disjoint split [@vylomova2016take; @levy2015supervised]. (4) The unlabelled form: a word plus a step is decoded (never the step alone, which no word was trained to match), against $b$ alone, $-a$ alone and a frequency-matched random vector. Expectation: relations with a large effect (plural, capital) are told apart, relations of one family are confused with each other, relations that never climbed above "near" cannot be told apart, and the number of independent directions is far below the number of relations. Figures: cross-prediction matrix; confusion matrix of identification.
+
+::: {.questions}
+1. Why is it not enough that every relation has a repeating step to conclude that the relations differ?
+
+2. Why is a classifier on the first word alone the right baseline for identifying the relation of a pair?
+
+3. What does a cross-prediction matrix with equal values in all cells say, and what does a block structure say?
+
+4. Reproduce the figure: the matrix of bits for the relations plural, past tense, capital and male-female, the statement fitted on one and tested on the others.
+:::
+
+::: {.answers}
+1. A generic step (towards frequent words, or a common part of speech) would make every relation's offset repeat and still be one step. Repeating shows a step; telling relations apart needs steps that differ from each other and from that generic one.
+
+2. Some relations are recognised from the first word alone (only countries have capitals), so a classifier that sees the pair needs to beat what the word already says before the step can be credited.
+
+3. Equal cells say that a statement fitted on any relation predicts any other equally, so there is one step and the labels add nothing. Blocks say that the relations in a block share their step, and those of different blocks do not.
+
+4. To be written with the script (`distinguishable.py`).
+:::
+
+<!-- Material below, up to the section "Candidate Sections", was salvaged from other chapters or stubs and has not yet been claimed by one of the sections above. -->
 
 <!-- salvaged from embedding-technologies-stubs/graph_embeddings.qmd, section sec-what-relation-can-be -->
 ## What a Relation Can Be {#sec-what-relation-can-be}
@@ -272,6 +359,10 @@ Here we check where nearness and likeness part, that is, which neighbours of a v
 ## Candidate Sections {#sec-meaning-as-difference-candidates}
 
 Experiments that could go in this chapter, not run:
+
+- **Can a space say "not"? (question dropped from the chapter; opposition is analysed in bulk with the other relations).** *Plan (about 2 pages; none of it has been run). (1) Opposition. Antonyms are as near as near-synonyms under a distributional measure [@mohammad2013computing], and for Osgood the two ends of an opposition lie on one axis [@osgood1957measurement]. The test is whether the offsets of antonym pairs (WordNet and BATS) align with each other more than the offsets of random pairs and less than those of a grammatical relation, with the design of Mohammad and colleagues for the controls (a shared focus word per triple). If they do not align, the opposite is a region around the word, not a direction (@sec-ch-meaning-as-region). (2) Negation of a query. "A and not B" by subtracting the vector of B, and by projecting it out, which is negation as the orthogonal complement [@birkhoff1936logic; @widdows2003orthogonal], on toy queries with a polysemous A and WordNet as judge. Expectation: subtraction removes the neighbours of B and the intended sense with them, projection does better and still cannot say that a thing is not B. Handed on: sentence negation and the limits of one query vector (@sec-ch-memory-retrieval), and the truth of a negation (@sec-ch-meaning-and-truth).*
+
+- **Which relation patterns can an operator express? (question dropped from the chapter as not necessary; the salvaged sections on relations in a graph stay below, unclaimed).** *Plan (about 2.5 pages; none of it has been run). A toy graph with one relation of each pattern (symmetric, antisymmetric, inverse, composed), and three models that differ only in the operator: TransE, a translation [@bordes2013translating]; DistMult, a bilinear product [@yang2015embedding]; and RotatE, a rotation [@sun2019rotate]. A model that cannot express a pattern must fail on it, and the expectation has an analytic answer in the papers [@allen2021interpreting], so the run checks that the implementations agree with it, and the result is a table of patterns against models. Tversky's asymmetry of judged likeness [@tversky1977features] is the reason a symmetric operator is not enough. Optional, to be confirmed: the same comparison on a graph built from WordNet, with equal tuning for every model, since rankings of models change when each is tuned [@ruffinelli2020you]. DistMult and RotatE need stubs in the zoo.*
 
 - **What Does a Sum Say?** *Plan (about 2 pages; scope to be decided with the author). The difference is one half of the arithmetic; the sum is the other, and the analogy $a:b::c:d$ is the same statement as $a + d \approx b + c$. The sum of two word vectors as the vector of the pair is explained for skip-gram under assumptions on the corpus [@gittens2017skip]; as a model of composition it is compared with the product and a matrix per word [@blacoe2012comparison; @baroni2010nouns], with the result that the shallow operations are hard to beat on phrase similarity. Question: which pairs of words have a sum that is near the word that names them (man + royal, a sum of attributes), which do not (a sum is symmetric, and "dog bites man" differs from "man bites dog"), and does the sum of the sentence of a negation and its content give the negation? The order is the chapter on structure, so here only the operation is tested. Run: the nearest word to $a + b$ against the word of a lexicon that names the pair, with the nulls of $a$ alone and $b$ alone (the sum is near each of its terms by construction). Sources: the composition role above.*
 
