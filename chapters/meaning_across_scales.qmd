@@ -104,6 +104,8 @@ Experiments that could go in this chapter, not run:
 - SimCSE against SBERT on sentence pairs (candidate, not run).
 - ColBERT, one vector per token, against one pooled vector.
 
+- **Analogy at sentence level (gap from the citation search).** The offset test of @sec-ch-meaning-as-difference applied to sentence vectors: Zhu and de Melo 2020, "Sentence Analogies: Linguistic Regularities in Sentence Embeddings" (to add to the bib, then check). Run the same decoder and baselines as the word chapter, with the sentence-pair relations of a paraphrase set as the judge.
+
 ## Question and Answer {#sec-meaning-across-scales-answer}
 
 *Question:* what does a fixed-size vector keep of a text as it grows?

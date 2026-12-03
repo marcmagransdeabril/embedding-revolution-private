@@ -146,6 +146,8 @@ Experiments that could go in this chapter, not run:
 
 - Attention as similarity-weighted retrieval.
 
+- **Norm and frequency of static vectors, and polysemy as a sum (gaps from the citation search).** (1) Schakel and Wilson 2015, "Measuring Word Significance using Distributed Representations of Words", and Wilson and Schakel 2015, "Controlled Experiments for Word Embeddings": vector length depends roughly linearly on frequency and on the noise of the co-occurrences of a word (to add; no chapter tests the norm of a trained space, and the sum of @sec-ch-meaning-as-difference depends on it). (2) Arora and colleagues 2018, "Linear Algebraic Structure of Word Senses, with Applications to Polysemy": the senses of a word reside in linear superposition in its static vector and can be recovered by sparse coding (to add), the static counterpart of the contextual question of this chapter. (3) Mimno and Thompson 2017 on the cone of SGNS vectors, cited in @sec-ch-meaning-as-arrangement, belongs with the anisotropy of this chapter.
+
 ## Question and Answer {#sec-meaning-in-context-answer}
 
 *Question:* does a word keep its meaning when its situation changes?

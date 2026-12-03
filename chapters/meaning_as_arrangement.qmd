@@ -344,6 +344,8 @@ Experiments that could go in this chapter, not run:
 - The shape of a representation (persistent homology).
 - Curse of dimensionality: the shape of a representation (persistent homology).
 
+- **Linear maps between spaces and what else changes between them (gaps from the citation search).** (1) Mikolov, Le and Sutskever 2013, "Exploiting Similarities among Languages for Machine Translation", a linear map fitted from a few thousand word pairs, the ancestor of the alignment here and the affine rung of @sec-diff-ladder (to add). (2) Faruqui and Dyer 2014, "Improving Vector Space Word Representations Using Multilingual Correlation", CCA between two spaces (to add). (3) Hubness as the failure of fitting a map and decoding by nearest neighbour: Dinu, Lazaridou and Baroni 2015 [@dinu2015hubness] and the ridge-regression analysis of Shigeto and colleagues 2015 (to add). (4) Dimension as a source of difference between spaces: Yin and Shen 2018, "On the Dimensionality of Word Embedding", a bias-variance trade-off in $d$ (to add). (5) Time as the other axis of alignment: Hamilton, Leskovec and Jurafsky 2016, laws of semantic change, and Szymanski 2017, temporal word analogies (to add; maybe a section, maybe out of scope).
+
 ## Question and Answer {#sec-meaning-as-arrangement-answer}
 
 *Question:* can two spaces be aligned from relations alone?

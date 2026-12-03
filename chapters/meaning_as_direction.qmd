@@ -92,6 +92,8 @@ Experiments that could go in this chapter, not run:
 - Sparse autoencoders on a small model's hidden states (candidate, not run).
 - Curse of dimensionality: room for many directions, superposition, separability and Johnson-Lindenstrauss.
 
+- **Linear representations in language models (gaps from the citation search).** Beyond word2vec: Park and colleagues on the linear representation hypothesis [@park2024linear] and Jiang and colleagues on its origins [@jiang2024origins] (the second is in the bib and cited by no chapter); Nanda and colleagues 2023 on emergent linear representations in world models, Engels and colleagues 2025, "Not All Language Model Features Are One-Dimensionally Linear", and Park and colleagues 2025 on the geometry of categorical and hierarchical concepts (all three to add). The last two bear on whether a quality is one direction at all (see also @sec-diff-distinguishable) and on the region chapter.
+
 ## Question and Answer {#sec-meaning-as-direction-answer}
 
 *Question:* do directions in space carry certain semantic qualities?

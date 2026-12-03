@@ -143,6 +143,8 @@ Experiments that could go in this chapter, not run:
 - Boxes, cones and Gaussian densities against a point of the same size, on a stated judge.
 - Curse of dimensionality: the manifold hypothesis, local intrinsic dimension and the statistical curse.
 
+- **Categorical and hierarchical concepts as geometry (gap from the citation search).** Park and colleagues 2025, "The Geometry of Categorical and Hierarchical Concepts in Large Language Models": a category as a polytope and a hierarchy as orthogonality of the step between levels (to add; claim unchecked). Read against the Poincaré space of this chapter.
+
 ## Question and Answer {#sec-meaning-as-region-answer}
 
 *Question:* does a region hold a concept better than a point?
