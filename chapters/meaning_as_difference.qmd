@@ -62,14 +62,26 @@ With $\rho = r\,\delta_i$ and $j$ the nearest word, $\delta_j = \delta_i$ and th
 
 *Noise of a fixed size per coordinate.* If each coordinate of $n$ is Gaussian with standard deviation $\sigma$, then $n \cdot w$ is Gaussian with standard deviation $\sigma$ whatever $d$ (the sum of independent Gaussians with weights of squared sum 1), so $P(\text{cross to } j) = 1 - \Phi(\delta_j / 2\sigma)$. Now $\rho \approx \sigma \sqrt{d}$ grows with the dimension while the margin does not, and what decides the result is $\delta_j / \sigma$ alone. For random unit vectors in 100 dimensions the cosines of two words are around 0 with standard deviation 0.1 (the previous chapter), so $\delta \approx \sqrt{2}$ for most pairs and the nearest of 30,000 has a cosine near 0.4. In a trained space the nearest neighbours have higher cosines (the distribution of cosines is shifted to the right, @fig-gallery-null), so $\delta_j$ is smaller, $1 - \Phi(\delta_j/2\sigma)$ larger, and the same $\sigma$ crosses more often. This is the reason to expect the trained spaces to break earlier than random vectors under absolute noise, and the check below tests it.
 
-*Plan, not run.* The decoder is the nearest word by cosine, with no parameter; if a distribution is wanted, a softmax over the cosines with a stated temperature. Two checks. The exact one: the vector of each of the 30,000 words decodes to its word, which cannot fail unless two words share a vector and which random vectors also pass, so it checks the code and is not a result. The noisy one: the vector plus a random perturbation of norm $r$ times the distance to the nearest other word ($r$ from 0.25 to 1.5), and plus Gaussian noise of a stated size per coordinate, against random Gaussian vectors as the null. We expect accuracy near 100% up to $r = 1$ in both spaces and a fall at $r = 1.5$ (a first check gives 0.990 for SGNS, 0.997 for PPMI-SVD and 0.955 for random vectors), and a steeper fall at large absolute noise than for random vectors, since words of a trained space sit closer together. Figure: accuracy against noise. A decoded word is not yet a meaning; whether a vector that is no word's vector decodes to what the step means is the question of the next sections.
+*The test.* We decode with the nearest word by cosine, which has no parameter, in the two spaces of the previous chapter (SGNS and PPMI-SVD, text8, $d = 100$, the vectors as trained) and in Gaussian vectors of the same size as the null (script `decoding.py`, one draw of noise per word and per level). Every word is tested. The distance $\delta_i$ to the nearest other word has a median of 0.86 in SGNS, 0.67 in PPMI-SVD and 1.10 in the Gaussian vectors, and a 1st percentile of 0.53, 0.26 and 1.03, so the trained spaces are denser than random vectors and PPMI-SVD more than SGNS.
+
+*First, the exact check.* The vector of each of the 30,000 words decodes to its word in all three spaces (accuracy 1.0000), as the argument says it must. It is a check of the code, since the Gaussian vectors pass it too.
+
+*Second, noise relative to the margin.* @fig-decoding (left) adds noise of norm $r\,\delta_i$ in a random direction. For $r \le 1$ every word is still decoded in all three spaces (1.0000), and the guarantee for $r < 0.5$ holds, as it must. At $r = 1.5$ the accuracy is 0.992 in SGNS, 0.997 in PPMI-SVD and 0.956 in the Gaussian vectors, and at $r = 3$ it is 0.28, 0.53 and 0.12. The trained spaces are more robust than random vectors at the same $r$, the opposite of what we may have expected, and the reason is that $r$ is relative: the noise added is $r\,\delta_i$, which is smaller in absolute terms where words are closer. The bound of the previous argument (dashed lines) is below every curve, as a bound should be, and far below for large $r$ since it adds up the chances of crossing to each other word, counting twice words that cannot both win.
+
+*Third, noise of the same size for every word.* @fig-decoding (right) adds noise of the same norm $s$ to every word, where a word vector has norm 1. Up to $s = 1$ the three spaces are all above 0.98. At $s = 2$ the accuracy is 0.58 in SGNS and 0.49 in PPMI-SVD against 0.74 in the Gaussian vectors, and at $s = 3$ it is 0.12, 0.10 and 0.18. So under the same absolute noise the trained spaces break earlier than random vectors, as the margins predict, and PPMI-SVD, whose words are closest, breaks first.
+
+![Share of words decoded to themselves, for noise of norm $r$ times the distance to the nearest other word (left) and for noise of the same norm for every word (right), in SGNS, PPMI-SVD and Gaussian vectors of the same size. The dashed lines are the union bound of the text, which is a lower bound on the accuracy.](../figures/meaning_as_difference/decoding.png){#fig-decoding width=100%}
+
+::: {.test-answer #a-difference-1}
+**ANSWER QUESTION 2.1. Can we decode an embedding vector, or a noisy counterpart?** In these two spaces on text8, yes. The vector of every word gives back the word, and so does the vector plus noise as large as the distance to the nearest other word, in all of them, so what protects a word is its margin. With noise of the same size for every word the trained spaces fail sooner than random vectors, because their words sit closer together. A decoded word still says nothing about meaning: that the vector of a step decodes to the word it should is the question of the next sections.
+:::
 
 ::: {.questions}
 1. Why does the exact check not count as a result, and what is the only way it can fail?
 
 2. Why can noise of Euclidean norm below half the distance to the nearest other word never change the decoded word, and why can it above that?
 
-3. Why can decoding by the nearest cosine be more fragile in a trained space than in random vectors, under the same absolute noise?
+3. Why is decoding by the nearest cosine more fragile in a trained space than in random vectors under the same absolute noise, and less fragile under noise relative to the margin?
 
 4. Reproduce the figure: for SGNS, PPMI-SVD and Gaussian vectors, decoding accuracy against $r$ and against the size of the coordinate noise.
 :::
@@ -79,9 +91,9 @@ With $\rho = r\,\delta_i$ and $j$ the nearest word, $\delta_j = \delta_i$ and th
 
 2. If the noise has norm below half that distance, the noisy vector is closer to its own word than to any other by the triangle inequality, so the nearest word is unchanged (for the Euclidean nearest word; the cosine of normalized vectors orders the words in the same way). At a full distance or more the noisy vector can lie nearer another word, but only if the noise points that way, so accuracy falls gradually and not at once.
 
-3. Words of a trained space are not spread evenly: frequent words cluster and the nearest other word is closer than in random vectors, so the same absolute noise crosses to another word more often.
+3. Words of a trained space are not spread evenly: frequent words cluster and the nearest other word is closer than in random vectors, so the same absolute noise crosses to another word more often. If the noise is instead a fixed multiple of each word's own margin, it is smaller exactly where words are close, and the difference reverses (@fig-decoding).
 
-4. To be written with the script (`decoding.py`).
+4. The script `decoding.py` draws it (@fig-decoding): for each space, the share of words whose vector plus noise decodes to the word, for noise of norm $r\,\delta_i$ with $r$ from 0.25 to 3, and for noise of norm $s$ from 0.25 to 3, with Gaussian vectors as the null. In the first case the trained spaces are above the Gaussian vectors from $r = 1.5$, in the second they are below it from $s = 1.5$.
 :::
 
 ## Does the Step Between Related Words Repeat? {#sec-diff-offset .idea}
