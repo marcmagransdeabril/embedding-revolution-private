@@ -1,0 +1,648 @@
+{"blind_sha256": "3a5c0749c2d5cfaa9cad7acd7881b78b7646e0a365924206d1af1326548fd5e6", "model": "qwen3.6:35b-a3b (think)"}
+{"id": "p0006", "relations": ["antonym", "contrast", "thermodynamic_property"]}
+{"id": "p0001", "relations": []}
+{"id": "p0007", "relations": ["derivation", "morphological_variant", "verb_form"]}
+{"id": "p0016", "relations": ["ethnic_group", "geographic_association", "language_of_region"]}
+{"id": "p0020", "relations": []}
+{"id": "p0005", "relations": ["action_method", "functional_association", "postal_term"]}
+{"id": "p0008", "relations": ["derivation", "morphological_variant", "verb_form"]}
+{"id": "p0003", "relations": ["architectural_element", "component_of", "part_whole"]}
+{"id": "p0002", "relations": ["slang synonym", "synonym"]}
+{"id": "p0009", "relations": ["antonym", "opposite"]}
+{"id": "p0017", "relations": ["surname"]}
+{"id": "p0021", "relations": ["antonym", "prefix derivation"]}
+{"id": "p0026", "relations": ["color attribute", "common noun"]}
+{"id": "p0035", "relations": []}
+{"id": "p0012", "relations": ["ancestry association", "related concept"]}
+{"id": "p0014", "relations": ["plural", "singular-plural pair"]}
+{"id": "p0004", "relations": ["etymological root", "material component"]}
+{"id": "p0018", "relations": ["associated-with", "symbol-of"]}
+{"id": "p0010", "relations": ["antonym", "opposite"]}
+{"id": "p0022", "relations": ["decision-action", "synonym"]}
+{"id": "p0025", "relations": ["agent-state", "derivation"]}
+{"id": "p0042", "relations": ["habitat", "lays-in"]}
+{"id": "p0047", "relations": []}
+{"id": "p0015", "relations": ["emptying-action", "synonym"]}
+{"id": "p0032", "relations": ["conjugation", "inflection", "lemma"]}
+{"id": "p0011", "relations": ["derivation", "root_word", "semantic_field"]}
+{"id": "p0031", "relations": ["near_synonym", "process_similarity", "synonymy"]}
+{"id": "p0013", "relations": ["antonymy", "morphological_parallel", "semantic_opposite"]}
+{"id": "p0040", "relations": ["agent_noun", "morphological_parallel", "role_category"]}
+{"id": "p0028", "relations": ["adjective_to_noun", "derivation", "semantic_related"]}
+{"id": "p0048", "relations": ["biological_link", "characteristic_association", "sound_source"]}
+{"id": "p0059", "relations": []}
+{"id": "p0019", "relations": ["movement-related"]}
+{"id": "p0033", "relations": ["morphological-derivative", "state-process", "synonym"]}
+{"id": "p0023", "relations": ["material-for", "product-of"]}
+{"id": "p0038", "relations": ["causes", "induces", "similar-state"]}
+{"id": "p0030", "relations": ["antonym", "opposite-size"]}
+{"id": "p0051", "relations": ["alphabetical-order", "letter-abbreviation"]}
+{"id": "p0029", "relations": ["adjective-form", "derivation"]}
+{"id": "p0060", "relations": ["occupation", "profession"]}
+{"id": "p0064", "relations": []}
+{"id": "p0024", "relations": ["hypernym", "military-facility", "type-of"]}
+{"id": "p0034", "relations": ["morphological-variant", "plural-form"]}
+{"id": "p0036", "relations": ["component", "legal-structure", "part-of"]}
+{"id": "p0041", "relations": ["formal-equivalent", "semantic-overlap", "synonym"]}
+{"id": "p0045", "relations": ["antonym", "prefix_derivation", "reversal"]}
+{"id": "p0061", "relations": ["antonym", "contrast", "process_noun"]}
+{"id": "p0037", "relations": ["adjective_noun_pair", "derivation", "word_family"]}
+{"id": "p0069", "relations": ["composer_origin", "nationality", "proper_common_association"]}
+{"id": "p0065", "relations": []}
+{"id": "p0027", "relations": ["communication_verb", "formal_say", "synonym"]}
+{"id": "p0044", "relations": ["inflection", "participle_pair", "word_family"]}
+{"id": "p0039", "relations": ["abbreviation", "city_state", "location"]}
+{"id": "p0049", "relations": ["judgment", "near_synonym", "negative_evaluation", "speech_act", "synonym"]}
+{"id": "p0052", "relations": ["antonym", "containment_state", "legal_status", "opposite", "spatial_state"]}
+{"id": "p0062", "relations": ["ancient_mediterranean_location", "geographical_name", "historical_figure_city", "proper_noun_pair", "roman_history_reference"]}
+{"id": "p0043", "relations": ["grammatical_relation", "morphological_derivation", "semantic_core", "verb_noun_pair", "word_family"]}
+{"id": "p0073", "relations": ["animal_young_adult", "biological_classification", "livestock_type", "mammal_species", "zoological_category"]}
+{"id": "p0079", "relations": ["etymological_link", "linguistic_element", "morphological_component", "partial_word", "suffix_match"]}
+{"id": "p0046", "relations": ["alliteration", "botanical_anatomical_contrast", "noun_pair", "phonetic_similarity", "word_structure_pattern"]}
+{"id": "p0057", "relations": ["base_form", "conjugation", "grammatical_relation", "morphological_derivation", "verb_tense_pair", "word_family"]}
+{"id": "p0074", "relations": ["country_continent", "geographical_location", "part_whole", "political_geography", "regional_classification"]}
+{"id": "p0054", "relations": ["formal_equivalent", "hypernym", "synonym"]}
+{"id": "p0053", "relations": ["antonym", "derivative", "opposite"]}
+{"id": "p0063", "relations": ["chemical_element", "coordinate_term", "metal"]}
+{"id": "p0056", "relations": ["activity_doer", "agent_noun", "derivative"]}
+{"id": "p0082", "relations": ["attribute", "color", "flower", "shade"]}
+{"id": "p0085", "relations": []}
+{"id": "p0050", "relations": []}
+{"id": "p0066", "relations": ["base_form", "inflectional_relation"]}
+{"id": "p0087", "relations": ["contained_in", "geographic_location"]}
+{"id": "p0071", "relations": ["derivation", "nominalization"]}
+{"id": "p0055", "relations": ["antonym", "philosophical_opposite"]}
+{"id": "p0080", "relations": ["geographic_association", "place_name"]}
+{"id": "p0083", "relations": ["inflectional_relation", "participle_form"]}
+{"id": "p0084", "relations": ["color_attribute", "compound_association"]}
+{"id": "p0090", "relations": ["application", "contextual"]}
+{"id": "p0058", "relations": ["attribute", "descriptor"]}
+{"id": "p0070", "relations": ["inflectional-variant", "lemma-relationship"]}
+{"id": "p0100", "relations": ["configuration-attribute", "technical-terms"]}
+{"id": "p0101", "relations": ["hypernym-hyponym", "networking-terms"]}
+{"id": "p0068", "relations": ["antonym", "temperature-opposite"]}
+{"id": "p0081", "relations": ["action-product", "photography-terms"]}
+{"id": "p0096", "relations": ["adjective_form", "derivation", "morphological_relation"]}
+{"id": "p0092", "relations": ["geographical_derivation", "place_name_origin", "toponymic_relation"]}
+{"id": "p0094", "relations": ["abbreviation_for", "formatting_command", "markup_language"]}
+{"id": "p0067", "relations": ["category_relation", "hypernym", "hyponym", "part_of"]}
+{"id": "p0089", "relations": ["grammatical_number", "morphological_variant", "singular_plural"]}
+{"id": "p0115", "relations": ["celestial_body", "representation_of", "synonym"]}
+{"id": "p0102", "relations": ["near_synonym", "semantic_similarity", "synonym"]}
+{"id": "p0072", "relations": ["chemical-scale", "related-to", "scientific-domain"]}
+{"id": "p0086", "relations": ["associated-with", "execution-action", "media-format"]}
+{"id": "p0109", "relations": ["adjectival-form", "country-derivative", "demonym"]}
+{"id": "p0111", "relations": ["color-of", "descriptive-modifier", "food-type"]}
+{"id": "p0126", "relations": ["adjective-class", "descriptive-attribute", "semantic-unrelated"]}
+{"id": "p0078", "relations": ["near-synonym", "predictive-action", "synonym"]}
+{"id": "p0091", "relations": ["chemical-class", "grammatical-number", "plural-of"]}
+{"id": "p0116", "relations": ["component-of", "part-of", "tool-part"]}
+{"id": "p0104", "relations": ["attribute", "collocation", "property"]}
+{"id": "p0075", "relations": ["antonym", "derivation", "morphological opposite"]}
+{"id": "p0088", "relations": []}
+{"id": "p0114", "relations": ["demonym", "geographical origin", "toponym"]}
+{"id": "p0127", "relations": ["attribute", "color", "property"]}
+{"id": "p0130", "relations": []}
+{"id": "p0093", "relations": ["clinical term", "collocation"]}
+{"id": "p0095", "relations": ["inflection", "morphological variant", "verb form"]}
+{"id": "p0121", "relations": ["city-country", "location", "part-of"]}
+{"id": "p0107", "relations": ["no-relation"]}
+{"id": "p0076", "relations": ["antonym", "complementary-opposite", "opposite-role"]}
+{"id": "p0099", "relations": ["antonym", "opposite-action", "social-contrast"]}
+{"id": "p0137", "relations": ["base-form", "derivative", "morphological-pair", "noun-adjective"]}
+{"id": "p0144", "relations": ["associated-with", "attribute", "property-of", "typical-color"]}
+{"id": "p0133", "relations": ["no-relation"]}
+{"id": "p0117", "relations": ["composition", "contains", "food-source", "nutrient-of", "source-of"]}
+{"id": "p0103", "relations": ["plural_of"]}
+{"id": "p0125", "relations": ["located_in"]}
+{"id": "p0108", "relations": ["etymologically_related", "homophone", "synonym"]}
+{"id": "p0077", "relations": ["antonym"]}
+{"id": "p0106", "relations": ["synonym"]}
+{"id": "p0139", "relations": ["derives_from", "plays_instrument"]}
+{"id": "p0157", "relations": ["capital_of", "located_in"]}
+{"id": "p0147", "relations": []}
+{"id": "p0135", "relations": ["action-object", "derivation", "hyponymy"]}
+{"id": "p0110", "relations": ["inflection", "lemma-derivative"]}
+{"id": "p0148", "relations": ["abbreviation", "etymology", "shortening"]}
+{"id": "p0119", "relations": ["process-result", "synonymy"]}
+{"id": "p0097", "relations": ["antonymy", "hyponymy", "morphological-suffix"]}
+{"id": "p0113", "relations": ["author-association", "surname"]}
+{"id": "p0150", "relations": ["adjective_form", "derivation", "domain_topic"]}
+{"id": "p0158", "relations": ["country_language", "official_language"]}
+{"id": "p0152", "relations": ["person_work", "related_to"]}
+{"id": "p0141", "relations": ["academic_term", "method_statement", "related_concept"]}
+{"id": "p0112", "relations": ["morphological_relation", "plural_singular", "word_form"]}
+{"id": "p0156", "relations": ["country_alliance", "geopolitical_relation", "member_organization"]}
+{"id": "p0120", "relations": ["component_of", "ingredient", "material_product"]}
+{"id": "p0098", "relations": ["antonym", "opposite"]}
+{"id": "p0123", "relations": ["antonym", "opposite"]}
+{"id": "p0155", "relations": ["derivation", "word_family"]}
+{"id": "p0159", "relations": ["association", "habitat"]}
+{"id": "p0165", "relations": []}
+{"id": "p0146", "relations": ["hypernym", "synonym"]}
+{"id": "p0118", "relations": ["inflection", "same_lemma"]}
+{"id": "p0162", "relations": ["abbreviation", "city_in_state", "geographic_relation"]}
+{"id": "p0122", "relations": ["semantic similarity", "synonym"]}
+{"id": "p0105", "relations": ["antonym", "derivation", "opposite"]}
+{"id": "p0124", "relations": ["related process", "transformation"]}
+{"id": "p0160", "relations": ["adjective-noun pair", "derivation", "morphological relation"]}
+{"id": "p0172", "relations": ["biological category"]}
+{"id": "p0177", "relations": ["no semantic relation"]}
+{"id": "p0161", "relations": ["related action", "synonym"]}
+{"id": "p0132", "relations": ["inflection", "morphological relation", "plural form"]}
+{"id": "p0179", "relations": ["hypernym", "location", "part-of"]}
+{"id": "p0131", "relations": ["decimal_roman_conversion", "numeral_equivalence", "symbolic_representation"]}
+{"id": "p0129", "relations": ["credibility_attribute", "semantic_similarity", "truthfulness_domain"]}
+{"id": "p0128", "relations": ["cultural_reference", "geographic_region", "music_genre"]}
+{"id": "p0175", "relations": ["derivation", "lexical_family", "morphological_relation", "verb_noun_pair"]}
+{"id": "p0174", "relations": ["color_shade", "hyponym_hypernym", "semantic_category", "visual_similarity"]}
+{"id": "p0180", "relations": []}
+{"id": "p0168", "relations": []}
+{"id": "p0138", "relations": ["plural_form", "singular_form"]}
+{"id": "p0186", "relations": ["demonym_of", "derived_from_place"]}
+{"id": "p0134", "relations": ["similar_meaning", "synonyms"]}
+{"id": "p0163", "relations": ["antonyms", "opposite_evaluations"]}
+{"id": "p0140", "relations": ["normative_terms", "theological_concepts"]}
+{"id": "p0192", "relations": ["base_word", "derived_form", "verb_noun_pair"]}
+{"id": "p0176", "relations": ["historical_figure", "nationality_of"]}
+{"id": "p0187", "relations": []}
+{"id": "p0182", "relations": ["describes-outcome"]}
+{"id": "p0151", "relations": ["contains", "substring"]}
+{"id": "p0200", "relations": ["computing-context", "hardware-software", "runs-on"]}
+{"id": "p0136", "relations": ["action-method", "intent-difference", "near-synonym", "synonym"]}
+{"id": "p0164", "relations": ["antonym", "complement", "logical-opposite", "verification-direction"]}
+{"id": "p0143", "relations": []}
+{"id": "p0196", "relations": ["adjective-form", "derivational"]}
+{"id": "p0185", "relations": ["hypernym", "instance-of", "occupation"]}
+{"id": "p0189", "relations": []}
+{"id": "p0183", "relations": []}
+{"id": "p0166", "relations": ["plural", "singular-plural"]}
+{"id": "p0223", "relations": ["component", "material-for"]}
+{"id": "p0142", "relations": []}
+{"id": "p0170", "relations": ["antonym", "phase_opposite"]}
+{"id": "p0145", "relations": ["agent_noun", "suffix_er"]}
+{"id": "p0220", "relations": ["base_form", "derivation", "morphological_relation"]}
+{"id": "p0193", "relations": ["capital_of", "country_city"]}
+{"id": "p0191", "relations": []}
+{"id": "p0184", "relations": ["instance_of", "occupation", "profession"]}
+{"id": "p0167", "relations": ["morphological_derivation", "tense_relation", "verb_form"]}
+{"id": "p0233", "relations": ["country_region", "political_affiliation"]}
+{"id": "p0171", "relations": ["etymological_similarity", "near_synonym", "noun", "synonym"]}
+{"id": "p0251", "relations": ["antonym", "compound_word", "geographical_term", "opposite"]}
+{"id": "p0149", "relations": ["financial_domain", "noun_adjective_pair"]}
+{"id": "p0222", "relations": ["derivation", "morphological_base", "verb_form"]}
+{"id": "p0201", "relations": ["geographical_association", "language_of_place", "spoken_in"]}
+{"id": "p0205", "relations": []}
+{"id": "p0190", "relations": ["textile_process", "verb"]}
+{"id": "p0173", "relations": ["lexeme", "morphological_relation", "plural", "singular"]}
+{"id": "p0241", "relations": []}
+{"id": "p0198", "relations": ["synonym"]}
+{"id": "p0252", "relations": ["antonym", "morphological_derivation"]}
+{"id": "p0153", "relations": []}
+{"id": "p0227", "relations": ["morphological_derivation", "verb_form"]}
+{"id": "p0211", "relations": ["hypernym_hyponym", "instance_of"]}
+{"id": "p0207", "relations": []}
+{"id": "p0195", "relations": ["group_collection", "synonym"]}
+{"id": "p0178", "relations": ["inflection", "same_lexical_root", "tense_variation"]}
+{"id": "p0258", "relations": ["collective_noun", "derivation", "hypernymy"]}
+{"id": "p0199", "relations": ["cause_effect", "hypernymy", "hyponymy", "psychological_relation"]}
+{"id": "p0253", "relations": ["antonymy", "numerical_opposite", "quantity_relation"]}
+{"id": "p0154", "relations": ["historical_figure", "literary_reference", "poet_synonym"]}
+{"id": "p0229", "relations": ["adjective_form", "derivation", "same_lexical_root"]}
+{"id": "p0212", "relations": ["antonymy", "complementary_pair", "gender_opposite"]}
+{"id": "p0209", "relations": []}
+{"id": "p0197", "relations": []}
+{"id": "p0188", "relations": ["derived-from", "past-tense"]}
+{"id": "p0268", "relations": ["located-in", "part-of"]}
+{"id": "p0210", "relations": ["format-equivalent", "synonym"]}
+{"id": "p0254", "relations": ["antonym", "prefix-derived"]}
+{"id": "p0169", "relations": []}
+{"id": "p0238", "relations": ["action_result", "derivation", "verb_noun_pair"]}
+{"id": "p0216", "relations": ["city_in_county", "county_seat", "geographical_location"]}
+{"id": "p0214", "relations": []}
+{"id": "p0202", "relations": ["colloquial_equivalent", "informal_variant", "synonym"]}
+{"id": "p0231", "relations": ["grammatical_number", "morphological_variant", "plural_singular"]}
+{"id": "p0292", "relations": ["country_in_organization", "founding_member", "historical_affiliation"]}
+{"id": "p0213", "relations": ["formal_common_equivalent", "near_synonym", "synonym"]}
+{"id": "p0260", "relations": ["antonym", "opposite"]}
+{"id": "p0181", "relations": []}
+{"id": "p0256", "relations": ["adjective_form", "derivation"]}
+{"id": "p0217", "relations": ["color_association", "modifier"]}
+{"id": "p0221", "relations": []}
+{"id": "p0203", "relations": ["hyponym", "instance_of"]}
+{"id": "p0232", "relations": ["inflection", "participle", "past_tense"]}
+{"id": "p0312", "relations": ["media_format", "related_to"]}
+{"id": "p0225", "relations": ["synonym", "verb-equivalent"]}
+{"id": "p0267", "relations": ["antonym", "opposite-length"]}
+{"id": "p0194", "relations": ["auditory-event", "synonym"]}
+{"id": "p0259", "relations": ["morphological-derivation", "noun-verb-pair"]}
+{"id": "p0218", "relations": ["historical-association", "nationality"]}
+{"id": "p0230", "relations": []}
+{"id": "p0206", "relations": ["process-step", "related-action"]}
+{"id": "p0236", "relations": ["morphological-derivation", "tense-form"]}
+{"id": "p0314", "relations": ["component", "part-of"]}
+{"id": "p0239", "relations": ["agent-instrument", "folklore-association", "practitioner-action"]}
+{"id": "p0271", "relations": ["antonym", "complementary-state", "opposite"]}
+{"id": "p0204", "relations": ["cause-effect", "emotional-cognitive", "psychological-link"]}
+{"id": "p0262", "relations": ["country-demonym", "derivative", "place-adjective"]}
+{"id": "p0246", "relations": ["language-country", "official-language", "spoken-in"]}
+{"id": "p0237", "relations": ["different-categories", "title-demonym"]}
+{"id": "p0208", "relations": ["advice-giving", "communication-type", "guidance-context"]}
+{"id": "p0240", "relations": ["action_process", "morphological_base", "verb_form"]}
+{"id": "p0318", "relations": ["city_state", "located_in", "part_of"]}
+{"id": "p0242", "relations": ["adverbial_emphasis", "factual_modifier", "synonym"]}
+{"id": "p0275", "relations": ["matter_phase", "opposite_states", "physical_property"]}
+{"id": "p0219", "relations": []}
+{"id": "p0278", "relations": ["morphological_derivation", "noun_adjective", "root_derivative"]}
+{"id": "p0263", "relations": ["ecological_relation", "environment_organism", "habitat_species"]}
+{"id": "p0244", "relations": []}
+{"id": "p0215", "relations": ["domain_overlap", "hypernym", "synonym"]}
+{"id": "p0249", "relations": ["base_form", "morphological_derivation", "participle"]}
+{"id": "p0325", "relations": ["component", "meronym", "publication_section"]}
+{"id": "p0243", "relations": ["holonym", "metaphorical_equivalent", "structural_analogy", "synonym"]}
+{"id": "p0289", "relations": ["antonym", "body_type_contrast", "opposite_attribute"]}
+{"id": "p0224", "relations": ["holonym", "part_whole", "structural_component"]}
+{"id": "p0280", "relations": ["derivation", "morphological_base"]}
+{"id": "p0288", "relations": ["language_spoken_in", "location"]}
+{"id": "p0248", "relations": ["etymology", "language_origin"]}
+{"id": "p0226", "relations": ["semantic_overlap", "synonymy"]}
+{"id": "p0274", "relations": ["morphological_relation", "plural_form"]}
+{"id": "p0327", "relations": ["hyponymy", "occupational_role"]}
+{"id": "p0270", "relations": ["semantic_overlap", "synonymy"]}
+{"id": "p0297", "relations": ["antonym", "opposite_state", "prefix_derivation"]}
+{"id": "p0234", "relations": ["functional_relation", "management_concept", "synonym"]}
+{"id": "p0291", "relations": ["base_form", "morphological_derivation", "verb_inflection"]}
+{"id": "p0303", "relations": ["capital_of", "country_city", "geographical_hierarchy"]}
+{"id": "p0255", "relations": []}
+{"id": "p0228", "relations": ["ethnographic_category", "hyponym", "subgroup_of"]}
+{"id": "p0279", "relations": ["degree_comparison", "morphological_derivation", "superlative_form"]}
+{"id": "p0328", "relations": ["measurement_unit", "scale_relation", "unit_prefix"]}
+{"id": "p0283", "relations": []}
+{"id": "p0300", "relations": ["antonym"]}
+{"id": "p0245", "relations": ["numeral"]}
+{"id": "p0299", "relations": ["derivation"]}
+{"id": "p0321", "relations": ["leader-of"]}
+{"id": "p0257", "relations": []}
+{"id": "p0235", "relations": ["related-concept"]}
+{"id": "p0286", "relations": ["derivation"]}
+{"id": "p0329", "relations": []}
+{"id": "p0284", "relations": ["quality", "synonym"]}
+{"id": "p0317", "relations": ["antonym", "opposite-state"]}
+{"id": "p0247", "relations": ["growth", "progression"]}
+{"id": "p0304", "relations": ["demonym", "origin"]}
+{"id": "p0324", "relations": ["attribute", "color"]}
+{"id": "p0264", "relations": []}
+{"id": "p0250", "relations": ["agent", "possessor"]}
+{"id": "p0305", "relations": ["base_form", "inflected_form", "plural", "singular"]}
+{"id": "p0332", "relations": []}
+{"id": "p0285", "relations": ["near_synonym", "related_adjectives", "semantic_field", "synonym"]}
+{"id": "p0333", "relations": ["adverb_of_intent", "antonym", "opposite"]}
+{"id": "p0266", "relations": ["african_nation", "country", "former_country", "geographical_entity"]}
+{"id": "p0307", "relations": ["agent_activity", "derivation", "plays_game", "profession_field"]}
+{"id": "p0334", "relations": ["hypernym", "hyponym", "instance_type", "occupation_person"]}
+{"id": "p0265", "relations": ["etymological origin", "linguistic derivation", "loanword source"]}
+{"id": "p0261", "relations": ["chain", "metaphor", "progression", "sequence", "synonym"]}
+{"id": "p0315", "relations": ["grammatical number", "morphological variant", "plural", "singular"]}
+{"id": "p0340", "relations": ["administrative division", "contains", "geography", "location", "part-of"]}
+{"id": "p0293", "relations": ["color symbolism", "cultural connotation", "historical reference", "metaphor", "royal association"]}
+{"id": "p0339", "relations": ["antonym", "economic property", "opposite", "semantic opposition", "value contrast"]}
+{"id": "p0272", "relations": ["antonym", "contrast", "disclosure type", "narrative structure", "temporal opposition"]}
+{"id": "p0309", "relations": ["etymological_root", "morphological_derivation", "noun_adjective_pair", "semantic_related"]}
+{"id": "p0344", "relations": ["colonial_history", "cultural_association", "language_origin", "official_language", "spoken_in_country"]}
+{"id": "p0273", "relations": ["controversial_subject", "historical_criticism", "religious_figure", "semantic_weakly_related"]}
+{"id": "p0269", "relations": ["cognitive_action", "evaluation_process", "formal_vs_personal", "semantic_related", "synonym"]}
+{"id": "p0316", "relations": ["grammatical_number", "morphological_inflection", "orthographic_change", "singular_plural"]}
+{"id": "p0347", "relations": ["administrative_subdivision", "city_in_country", "geographic_location", "regional_identity"]}
+{"id": "p0294", "relations": ["action_similarity", "conceptual_expansion", "semantic_related", "synonym", "verb_pair"]}
+{"id": "p0345", "relations": ["antonym", "complement", "opposite"]}
+{"id": "p0277", "relations": ["action-object", "bookbinding-related", "process-material"]}
+{"id": "p0319", "relations": ["agent-action", "derived-from", "morphological-derivation"]}
+{"id": "p0348", "relations": ["hyponym-hypernym", "instance-of", "specific-general"]}
+{"id": "p0276", "relations": []}
+{"id": "p0281", "relations": ["historical-association", "hyponym-hypernym", "instance-of"]}
+{"id": "p0359", "relations": ["morphological-derivation", "plural-singular"]}
+{"id": "p0360", "relations": ["listener-group", "part-of", "role-association"]}
+{"id": "p0306", "relations": ["derivation", "morphological_variant", "same_concept"]}
+{"id": "p0346", "relations": ["antonym", "opposite"]}
+{"id": "p0282", "relations": []}
+{"id": "p0323", "relations": ["concept_belief_system", "derivation", "ideology_adherent"]}
+{"id": "p0356", "relations": ["animal_behavior", "associated_action", "typical_sound"]}
+{"id": "p0287", "relations": []}
+{"id": "p0296", "relations": ["category_member", "hyponym", "is_a"]}
+{"id": "p0364", "relations": ["derivation", "morphological_variant", "process_product"]}
+{"id": "p0374", "relations": ["geographic_location", "located_in"]}
+{"id": "p0331", "relations": ["intensity-adjective", "near-synonym", "synonym"]}
+{"id": "p0355", "relations": ["antonym", "morphological-derivative", "prefix-relation"]}
+{"id": "p0295", "relations": ["city", "sports-team-name", "us-city"]}
+{"id": "p0326", "relations": ["adjective-form", "derivative", "related-to"]}
+{"id": "p0373", "relations": ["country-language", "demonym", "geographic-culture"]}
+{"id": "p0290", "relations": []}
+{"id": "p0301", "relations": []}
+{"id": "p0365", "relations": ["identical_meaning", "inflection", "lemma"]}
+{"id": "p0383", "relations": ["contextual_modifier", "decade", "temporal_reference"]}
+{"id": "p0337", "relations": ["cultural_association", "pre_meal_practice", "ritual_component"]}
+{"id": "p0362", "relations": ["antonym", "binary_pair", "conceptual_opposite"]}
+{"id": "p0298", "relations": ["contemporary", "cross_cultural_general", "historical_figure", "military_leader"]}
+{"id": "p0338", "relations": ["adjective_form", "etymological_derivation", "religious_denomination", "root_word"]}
+{"id": "p0380", "relations": ["animal_habitat", "containment", "farming_context", "idiom_source"]}
+{"id": "p0302", "relations": []}
+{"id": "p0310", "relations": ["abstract_noun", "semantic_association", "suffix_match"]}
+{"id": "p0367", "relations": ["base_form", "grammatical_form", "morphological_derivation"]}
+{"id": "p0385", "relations": ["anatomical_reference", "colloquial_equivalent", "synonym"]}
+{"id": "p0343", "relations": ["cause_effect", "semantic_overlap", "synonym"]}
+{"id": "p0363", "relations": ["antonym", "contradiction", "opposite"]}
+{"id": "p0322", "relations": ["author_reference", "literary_figure", "shared_surname"]}
+{"id": "p0342", "relations": ["adjective_form", "derivation", "semantic_field"]}
+{"id": "p0389", "relations": ["biological_comparison", "developmental_analogy", "metaphor"]}
+{"id": "p0308", "relations": ["behavioral_trait", "contrast", "psychological_concept"]}
+{"id": "p0311", "relations": ["betrayer_concept", "metaphor", "slang_synonym"]}
+{"id": "p0375", "relations": ["homophone", "phonetic_similarity"]}
+{"id": "p0393", "relations": ["collocation", "occupational_association", "physical_interaction"]}
+{"id": "p0349", "relations": ["archetype_role", "hypernymy", "synonym"]}
+{"id": "p0369", "relations": ["antonym", "opposite-scale"]}
+{"id": "p0330", "relations": ["associated-context"]}
+{"id": "p0357", "relations": ["base-form", "derivation", "word-family"]}
+{"id": "p0399", "relations": ["attribute-color", "seasonal-association"]}
+{"id": "p0335", "relations": []}
+{"id": "p0313", "relations": ["hyponym", "instance-of", "type-of"]}
+{"id": "p0405", "relations": ["morphological-variant", "singular-plural"]}
+{"id": "p0397", "relations": ["geographic-part", "location-city", "state-abbreviation"]}
+{"id": "p0354", "relations": ["related-concept", "synonym"]}
+{"id": "p0371", "relations": ["antonym", "grammatical-case"]}
+{"id": "p0341", "relations": []}
+{"id": "p0376", "relations": ["base-form", "morphological-derivative"]}
+{"id": "p0402", "relations": ["hypernym", "hyponym", "instance-of"]}
+{"id": "p0370", "relations": []}
+{"id": "p0320", "relations": ["chemical-class", "hyponym"]}
+{"id": "p0426", "relations": ["morphological-derivative", "singular-plural"]}
+{"id": "p0398", "relations": ["depiction", "related-concept"]}
+{"id": "p0390", "relations": ["cast_forward", "projection_action", "synonym"]}
+{"id": "p0372", "relations": ["antonym", "consciousness_cycle", "opposite_state"]}
+{"id": "p0350", "relations": ["cause_effect", "harm_vs_experience", "moral_consequence"]}
+{"id": "p0379", "relations": ["derivation", "noun_verb_pair", "word_form_relation"]}
+{"id": "p0435", "relations": ["city_part_of", "geographical_hierarchy", "location_in_region"]}
+{"id": "p0378", "relations": ["contextual_association", "effort_indicator", "stress_response"]}
+{"id": "p0336", "relations": ["legal_procedure", "liberation_action", "release_synonym"]}
+{"id": "p0431", "relations": ["morphological", "participle", "past_tense", "verb_form"]}
+{"id": "p0404", "relations": ["anatomical", "functional_association", "part_of", "protective"]}
+{"id": "p0391", "relations": ["formal_tone", "semantic_similarity", "synonym"]}
+{"id": "p0392", "relations": ["antonym", "opposite_direction", "spatial_scope"]}
+{"id": "p0352", "relations": ["cultural_icon", "historical_figure", "political_leader", "writer"]}
+{"id": "p0419", "relations": ["derivation", "morphological", "noun_verb_pair"]}
+{"id": "p0436", "relations": ["biological_development", "life_stage", "metamorphosis"]}
+{"id": "p0382", "relations": []}
+{"id": "p0351", "relations": ["etymology", "process", "semantic field"]}
+{"id": "p0440", "relations": ["base word", "derivation", "inflection"]}
+{"id": "p0409", "relations": ["etymology", "hyponym", "naming origin", "slang"]}
+{"id": "p0395", "relations": ["gymnastics", "hyponym", "synonym"]}
+{"id": "p0415", "relations": ["antonym", "financial term", "opposite"]}
+{"id": "p0366", "relations": ["compartment", "storage"]}
+{"id": "p0430", "relations": ["derivation", "morphological_relation", "property_of"]}
+{"id": "p0437", "relations": ["biological_relation", "parent_offspring", "species_young"]}
+{"id": "p0386", "relations": ["expression_type", "linguistic_function", "semantic_hedging"]}
+{"id": "p0353", "relations": ["collocation", "contextual_alternative", "verb_pair"]}
+{"id": "p0470", "relations": ["derivation", "morphological_relation", "verb_form"]}
+{"id": "p0410", "relations": ["city_in_country", "location", "part_of"]}
+{"id": "p0406", "relations": ["near_synonym", "semantic_similarity", "synonym"]}
+{"id": "p0416", "relations": ["anatomical_direction", "antonym", "coordinate_term"]}
+{"id": "p0377", "relations": ["antonym", "verb_of_acceptance_rejection"]}
+{"id": "p0448", "relations": ["base_adjective", "derivation", "morphological_relation"]}
+{"id": "p0443", "relations": ["animal_sound", "characteristic_action", "sound_association"]}
+{"id": "p0411", "relations": []}
+{"id": "p0358", "relations": ["art_term", "related_to_drawing", "verb_noun_pair"]}
+{"id": "p0501", "relations": ["inflection", "morphological_relation", "past_tense"]}
+{"id": "p0413", "relations": ["country_city", "location", "part_of"]}
+{"id": "p0408", "relations": ["emotion_association", "metaphor", "symbolism"]}
+{"id": "p0427", "relations": ["antonym", "opposite", "state_contrast"]}
+{"id": "p0388", "relations": ["co-hyponym", "geographical_pair", "river"]}
+{"id": "p0459", "relations": ["derivation", "etymology", "noun_verb_pair"]}
+{"id": "p0458", "relations": ["country_language", "language_of_country", "official_language"]}
+{"id": "p0451", "relations": []}
+{"id": "p0361", "relations": ["conceptual_overlap", "similar_meaning", "synonym"]}
+{"id": "p0502", "relations": ["morphological_variant", "plural"]}
+{"id": "p0421", "relations": []}
+{"id": "p0417", "relations": ["measure_of_output", "result_of_process", "synonym"]}
+{"id": "p0428", "relations": ["antonym", "opposite_taste", "sensory_opposite"]}
+{"id": "p0396", "relations": ["city_name", "geographic_location", "place_name"]}
+{"id": "p0468", "relations": ["morphological_derivation", "noun_verb_pair", "semantic_equivalence", "word_family"]}
+{"id": "p0472", "relations": ["animal_category", "mammal_type", "unrelated_youth_term"]}
+{"id": "p0473", "relations": ["domain_mismatch"]}
+{"id": "p0368", "relations": ["emotional_state", "idiomatic_association", "metaphorical_location"]}
+{"id": "p0514", "relations": ["morphological_derivation", "singular_plural"]}
+{"id": "p0424", "relations": ["city_in_state", "state_abbreviation"]}
+{"id": "p0418", "relations": ["synonym", "temporal_duration"]}
+{"id": "p0432", "relations": ["antonym", "opposite"]}
+{"id": "p0400", "relations": ["proper_noun", "shared_surname"]}
+{"id": "p0476", "relations": ["adjective_noun_pair", "derivation"]}
+{"id": "p0492", "relations": ["country_language", "official_language_of"]}
+{"id": "p0480", "relations": []}
+{"id": "p0381", "relations": ["semantic_similarity", "synonym"]}
+{"id": "p0516", "relations": ["inflection", "morphological_derivation"]}
+{"id": "p0447", "relations": []}
+{"id": "p0422", "relations": ["semantic_similarity", "synonym"]}
+{"id": "p0438", "relations": ["antonym", "opposite_state"]}
+{"id": "p0401", "relations": ["coordinate", "geographical_category"]}
+{"id": "p0484", "relations": ["morphological_derivation", "semantic_related"]}
+{"id": "p0513", "relations": ["country_language", "official_language"]}
+{"id": "p0508", "relations": []}
+{"id": "p0384", "relations": ["geographic_reference", "semantic_related"]}
+{"id": "p0522", "relations": ["singular_plural"]}
+{"id": "p0461", "relations": ["city_in_state", "geographic_location"]}
+{"id": "p0425", "relations": ["semantic_related", "synonym_contextual"]}
+{"id": "p0444", "relations": ["antonyms", "collocation", "rhyme", "verbs"]}
+{"id": "p0403", "relations": ["culinary_ingredients", "end_in_a", "plants"]}
+{"id": "p0495", "relations": ["derivation", "root_word", "semantic_hierarchy"]}
+{"id": "p0518", "relations": ["color_association", "semantic_association"]}
+{"id": "p0515", "relations": ["orthographic_similarity", "suffix_relation", "word_ending"]}
+{"id": "p0387", "relations": ["degree_descriptor", "semantic_similarity", "synonyms"]}
+{"id": "p0524", "relations": ["morphological_derivation", "singular_plural"]}
+{"id": "p0464", "relations": ["anatomical_region", "semantic_overlap", "synonyms"]}
+{"id": "p0429", "relations": ["measure", "synonym"]}
+{"id": "p0450", "relations": ["antonym", "co_hyponym"]}
+{"id": "p0407", "relations": ["co_hyponym", "container"]}
+{"id": "p0504", "relations": ["adherent_of", "movement"]}
+{"id": "p0519", "relations": ["animal_sound", "sound_made_by"]}
+{"id": "p0530", "relations": []}
+{"id": "p0394", "relations": ["movement", "synonym"]}
+{"id": "p0532", "relations": ["inflection_of", "morphological_variant"]}
+{"id": "p0475", "relations": ["adjective_form", "demonym"]}
+{"id": "p0439", "relations": ["directional_verb", "semantic_equivalence", "synonym"]}
+{"id": "p0454", "relations": ["antonym", "morphological_derivation", "prefix_addition"]}
+{"id": "p0423", "relations": []}
+{"id": "p0517", "relations": ["morphological_derivation", "noun_adjective_pair", "word_family"]}
+{"id": "p0525", "relations": ["gender_counterpart", "royal_title", "semantic_opposite"]}
+{"id": "p0534", "relations": []}
+{"id": "p0412", "relations": ["action_association", "liquid_interaction", "surface_coverage"]}
+{"id": "p0537", "relations": ["plural_of", "singular_form"]}
+{"id": "p0485", "relations": ["coordinate_units", "subunit_relation"]}
+{"id": "p0441", "relations": ["need_vs_desire", "synonym_approximate"]}
+{"id": "p0460", "relations": ["antonym", "opposite_meaning"]}
+{"id": "p0433", "relations": ["both_cities", "geographic_locations"]}
+{"id": "p0521", "relations": ["adjective_noun_pair", "morphological_derivation"]}
+{"id": "p0527", "relations": ["gender_counterpart", "nobility_titles"]}
+{"id": "p0541", "relations": []}
+{"id": "p0414", "relations": ["instance_of", "technical_standard"]}
+{"id": "p0546", "relations": ["inflectional_relation", "morphological_derivation", "verb_forms"]}
+{"id": "p0486", "relations": ["antonym", "holonymy", "meronymy", "part_whole_relation"]}
+{"id": "p0442", "relations": ["antonym", "domain_overlap", "semantic_contrast"]}
+{"id": "p0478", "relations": ["antonym", "linguistic_concepts", "methodological_contrast"]}
+{"id": "p0446", "relations": []}
+{"id": "p0528", "relations": ["adjective_noun", "derivation"]}
+{"id": "p0543", "relations": ["action", "animal_reference", "homonymy"]}
+{"id": "p0564", "relations": ["abbreviation", "institutional_context"]}
+{"id": "p0420", "relations": ["circular_order", "synonymy", "temporal_sequence"]}
+{"id": "p0566", "relations": ["base_form", "morphology", "verb_inflection"]}
+{"id": "p0487", "relations": ["country_continent", "geographic_location", "part_of"]}
+{"id": "p0445", "relations": ["journalism_term", "synonymy"]}
+{"id": "p0488", "relations": ["antonym", "derivational_prefix", "opposite_state"]}
+{"id": "p0452", "relations": ["city", "co-hyponym", "geographic_location"]}
+{"id": "p0536", "relations": ["agent_action", "derivational_suffix", "doer_action"]}
+{"id": "p0549", "relations": ["color_object", "compound_base", "semantic_component"]}
+{"id": "p0598", "relations": []}
+{"id": "p0434", "relations": ["exonym_endonym", "language_name", "synonym"]}
+{"id": "p0571", "relations": ["base_form", "inflectional_past", "verb_conjugation"]}
+{"id": "p0512", "relations": ["hyponym_hypernym", "instance_class", "religious_figure"]}
+{"id": "p0462", "relations": ["causative", "synonym", "verb"]}
+{"id": "p0489", "relations": ["antonym", "opposite", "state"]}
+{"id": "p0456", "relations": ["mathematical concept", "physical property", "scientific term"]}
+{"id": "p0545", "relations": ["derivation", "morphological pair", "root relation"]}
+{"id": "p0550", "relations": ["ecological association", "habitat", "organism-environment"]}
+{"id": "p0608", "relations": []}
+{"id": "p0449", "relations": ["hyponym", "payment type", "synonym"]}
+{"id": "p0576", "relations": ["inflection", "plural", "singular"]}
+{"id": "p0531", "relations": ["automotive part", "component", "part-whole"]}
+{"id": "p0463", "relations": ["collocation_pair", "evaluative_terms", "semantic_field_food_quality", "synonymous_in_context"]}
+{"id": "p0491", "relations": ["antonym", "binary_opposition", "opposite_state", "spatial_metaphor", "verb_noun_pairs"]}
+{"id": "p0474", "relations": ["compound_candidate", "modifier_head", "quantifier_noun", "tech_context_association"]}
+{"id": "p0547", "relations": ["adjective_noun_pair", "derivative_relation", "grammatical_term", "linguistic_field", "morphological_derivation"]}
+{"id": "p0562", "relations": ["avian_class", "both_birds", "folklore_antagonists", "predator_prey_dynamic", "taxonomic_category"]}
+{"id": "p0609", "relations": []}
+{"id": "p0453", "relations": ["causal_relationship", "cognitive_process", "psychological_state", "semantic_field_anticipation", "synonym_overlap"]}
+{"id": "p0582", "relations": ["inflection", "morphological_derivation", "verb_form"]}
+{"id": "p0542", "relations": ["bordering_country", "geographical_association", "regional_reference"]}
+{"id": "p0466", "relations": ["conceptual_overlap", "semantic_similarity", "synonym"]}
+{"id": "p0503", "relations": ["antonym", "negation", "opposite_state"]}
+{"id": "p0479", "relations": ["compound_term", "domain_association", "field_concept"]}
+{"id": "p0552", "relations": ["derivation", "morphological_pair", "verb_noun_relation"]}
+{"id": "p0570", "relations": ["country_language", "linguistic_relation", "official_language"]}
+{"id": "p0623", "relations": []}
+{"id": "p0455", "relations": ["counteraction", "legal_relation", "synonym"]}
+{"id": "p0590", "relations": ["inflection", "tense_form", "verb_conjugation"]}
+{"id": "p0556", "relations": ["currency", "monetary_unit", "related_concept"]}
+{"id": "p0469", "relations": ["prefix", "root"]}
+{"id": "p0540", "relations": ["antonym", "opposite_direction", "spatial_opposite"]}
+{"id": "p0490", "relations": ["contextual_association", "display_relation", "visual_medium"]}
+{"id": "p0572", "relations": ["concept_agent", "derivation"]}
+{"id": "p0575", "relations": ["association", "habitat"]}
+{"id": "p0644", "relations": []}
+{"id": "p0457", "relations": ["contextual_overlap", "method_of"]}
+{"id": "p0591", "relations": ["derivation", "property_process"]}
+{"id": "p0559", "relations": ["location", "part_of"]}
+{"id": "p0477", "relations": ["functional_overlap", "synonym"]}
+{"id": "p0548", "relations": ["antonym", "opposite_state"]}
+{"id": "p0506", "relations": ["city", "geographical_location", "proper_noun"]}
+{"id": "p0585", "relations": ["adjective_noun", "derivation", "morphological_pair"]}
+{"id": "p0578", "relations": ["capital_of", "city_country", "geographical_relation"]}
+{"id": "p0647", "relations": []}
+{"id": "p0465", "relations": ["game_component", "hyponym", "object_type"]}
+{"id": "p0614", "relations": ["derivation", "process_state", "verb_noun_pair"]}
+{"id": "p0617", "relations": ["country_continent", "geographical_hierarchy", "located_in"]}
+{"id": "p0493", "relations": ["hypernym", "near_synonym", "synonym"]}
+{"id": "p0555", "relations": ["contextual", "coordinate", "synonym"]}
+{"id": "p0509", "relations": ["causes", "related_to", "status_of"]}
+{"id": "p0586", "relations": ["adjective_form", "derivation", "pertains_to"]}
+{"id": "p0583", "relations": ["hyponym", "instance_of", "is_a"]}
+{"id": "p0652", "relations": []}
+{"id": "p0467", "relations": ["activity_involves", "part_of", "related_to"]}
+{"id": "p0616", "relations": ["derivation", "tense_aspect", "verb_form"]}
+{"id": "p0622", "relations": ["city_in_country", "location", "part_of"]}
+{"id": "p0496", "relations": ["hypernym_hyponym", "navigation_role", "synonym"]}
+{"id": "p0557", "relations": ["antonym", "dimension_opposite"]}
+{"id": "p0526", "relations": ["historical_writer", "literary_author"]}
+{"id": "p0589", "relations": ["comparative_form", "morphological_derivation"]}
+{"id": "p0584", "relations": ["ideology_founder", "political_association"]}
+{"id": "p0656", "relations": ["citation_abbreviation", "schedule_reference"]}
+{"id": "p0471", "relations": ["purpose_realization", "utility_concept"]}
+{"id": "p0619", "relations": ["past-tense", "present-participle", "same-lemma", "verb-forms"]}
+{"id": "p0631", "relations": ["geographical-location", "part-of", "region-in-country"]}
+{"id": "p0499", "relations": ["audio-to-text", "media-processing-step", "related-process"]}
+{"id": "p0560", "relations": ["antonym", "complementary-manner", "opposite-adverb"]}
+{"id": "p0535", "relations": ["cross-cultural-literature", "historical-influence", "literary-figures"]}
+{"id": "p0594", "relations": ["adjective-form", "derived-from-noun", "same-root"]}
+{"id": "p0592", "relations": ["held-role", "instance-of-class", "military-leader"]}
+{"id": "p0661", "relations": []}
+{"id": "p0481", "relations": ["support"]}
+{"id": "p0624", "relations": ["adjective-form", "derivative"]}
+{"id": "p0633", "relations": ["geographical-location", "part-of"]}
+{"id": "p0507", "relations": ["measure-of-range", "synonym"]}
+{"id": "p0568", "relations": ["antonym", "opposite"]}
+{"id": "p0539", "relations": []}
+{"id": "p0595", "relations": ["etymological_root", "morphological_derivation", "semantic_related"]}
+{"id": "p0593", "relations": ["attribute_color", "collocation", "food_category"]}
+{"id": "p0673", "relations": []}
+{"id": "p0482", "relations": ["action_similar", "etymological_latin", "synonym_contextual"]}
+{"id": "p0626", "relations": ["lexeme_same", "morphological_inflection", "singular_plural"]}
+{"id": "p0649", "relations": ["abbreviation_type", "acronym_pair", "domain_contrast"]}
+{"id": "p0510", "relations": ["orthographic_variant", "spelling_alternate", "synonym"]}
+{"id": "p0574", "relations": ["antonym", "morphological", "negation"]}
+{"id": "p0544", "relations": []}
+{"id": "p0604", "relations": ["derivative", "morphological", "synonym"]}
+{"id": "p0605", "relations": ["historical-figure", "hypernym", "instance"]}
+{"id": "p0676", "relations": []}
+{"id": "p0483", "relations": ["contextual", "host-guest", "synonym"]}
+{"id": "p0635", "relations": ["derivative", "morphological", "verb-form"]}
+{"id": "p0650", "relations": ["abbreviation", "geographic", "nickname"]}
+{"id": "p0553", "relations": ["derivation", "synonym"]}
+{"id": "p0580", "relations": ["antonym", "spatial_opposite"]}
+{"id": "p0567", "relations": []}
+{"id": "p0630", "relations": ["derivation", "morphological_base"]}
+{"id": "p0612", "relations": ["container_contained", "typical_association"]}
+{"id": "p0679", "relations": []}
+{"id": "p0494", "relations": []}
+{"id": "p0641", "relations": ["homonym", "homophone"]}
+{"id": "p0659", "relations": ["component", "part_of"]}
+{"id": "p0563", "relations": ["communication_channel", "connection", "synonym"]}
+{"id": "p0581", "relations": ["antonym", "gradable_antonym", "opposite"]}
+{"id": "p0573", "relations": []}
+{"id": "p0651", "relations": ["derivative", "morphological_pair", "noun_adjective_pair"]}
+{"id": "p0615", "relations": []}
+{"id": "p0682", "relations": []}
+{"id": "p0497", "relations": ["causes", "event_relation", "synonym_in_context"]}
+{"id": "p0643", "relations": ["inflection", "same_lemma"]}
+{"id": "p0663", "relations": ["abbreviation", "acronym", "geographic_code"]}
+{"id": "p0569", "relations": ["semantic_equivalent", "synonym"]}
+{"id": "p0599", "relations": ["antonym", "morphological_derivative", "negation"]}
+{"id": "p0596", "relations": ["coordinate_term", "military_rank", "same_category"]}
+{"id": "p0653", "relations": []}
+{"id": "p0627", "relations": ["capital_of", "geographic_relation", "location_in"]}
+{"id": "p0692", "relations": []}
+{"id": "p0498", "relations": []}
+{"id": "p0657", "relations": ["derivation", "inflectional_form"]}
+{"id": "p0671", "relations": ["geographical_hierarchy", "part_of"]}
+{"id": "p0577", "relations": ["semantic_equivalence", "synonym"]}
+{"id": "p0606", "relations": ["antonym", "opposite_direction"]}
+{"id": "p0600", "relations": []}
+{"id": "p0660", "relations": ["action_result", "derivation", "verb_noun_pair"]}
+{"id": "p0636", "relations": ["animal_housing", "containment", "typical_association"]}
+{"id": "p0696", "relations": ["industrial_relation", "machinery_component", "workspace_tool"]}
+{"id": "p0500", "relations": ["action_verbs", "construction_terms", "related_actions"]}
+{"id": "p0666", "relations": ["morphological_derivation", "tense_relation", "verb_forms"]}
+{"id": "p0710", "relations": ["administrative_division", "city_state", "geographic_location"]}
+{"id": "p0611", "relations": ["baking_ingredient", "cooking_ingredient", "food_component"]}
+{"id": "p0607", "relations": ["biological dependency", "host-parasite interaction", "parasitism", "symbiosis"]}
+{"id": "p0603", "relations": ["family name", "place name", "proper noun", "shared surname"]}
+{"id": "p0665", "relations": ["action-creator", "agent", "derivation", "profession"]}
+{"id": "p0637", "relations": ["dwelling", "habitat", "location-occupant", "shelter"]}
+{"id": "p0699", "relations": ["attribute", "competition-diversity relationship", "concept pair", "ecological trade-off"]}
+{"id": "p0505", "relations": ["ceremony", "consecration", "formal rite", "parallel process"]}
+{"id": "p0675", "relations": ["grammatical number", "inflection", "morphological variant", "plural-singular"]}
+{"id": "p0721", "relations": ["component", "digs_into_seabed", "functional_part", "has_part", "part_of"]}
+{"id": "p0613", "relations": ["hypernym", "synonym"]}
+{"id": "p0621", "relations": ["antonym", "opposite_face"]}
+{"id": "p0610", "relations": []}
+{"id": "p0670", "relations": ["adjective_form", "derivative"]}
+{"id": "p0639", "relations": []}
+{"id": "p0705", "relations": []}
+{"id": "p0511", "relations": ["derivative", "prefix_relation"]}
+{"id": "p0680", "relations": ["morphological_relation", "plural_form"]}
+{"id": "p0723", "relations": ["contains", "geographic_location"]}

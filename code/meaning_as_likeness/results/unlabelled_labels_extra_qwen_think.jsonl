@@ -1,0 +1,214 @@
+{"blind_sha256": "808142a7f3d9c59f7a8c2198eb869b84f6a7f8c6fcf44a72fdd85c468780283f", "model": "qwen3.6:35b-a3b (think)"}
+{"id": "q0021", "relations": ["cognitive_state", "consequence", "epistemic_association"]}
+{"id": "q0001", "relations": ["collocation", "conceptual_association", "social_term"]}
+{"id": "q0008", "relations": []}
+{"id": "q0023", "relations": ["color-example", "spectrum-member"]}
+{"id": "q0002", "relations": []}
+{"id": "q0010", "relations": []}
+{"id": "q0032", "relations": ["connotation_overlap", "distinct_meaning", "semantic_similarity"]}
+{"id": "q0005", "relations": []}
+{"id": "q0011", "relations": []}
+{"id": "q0036", "relations": ["denomination-deity", "worshipper-worshipped"]}
+{"id": "q0007", "relations": []}
+{"id": "q0012", "relations": []}
+{"id": "q0055", "relations": []}
+{"id": "q0014", "relations": ["art-movement", "cinematic-genre"]}
+{"id": "q0016", "relations": ["film-theme", "thematic-element"]}
+{"id": "q0056", "relations": ["legislative_step", "sequence", "synonym"]}
+{"id": "q0015", "relations": []}
+{"id": "q0018", "relations": ["action_category", "gerund_pair", "historical_punishment", "locomotion_method"]}
+{"id": "q0072", "relations": ["administrative_division", "coordinate_term", "geographical_region"]}
+{"id": "q0020", "relations": []}
+{"id": "q0024", "relations": []}
+{"id": "q0096", "relations": ["antonym", "semantic_contrast"]}
+{"id": "q0026", "relations": ["antonym", "polar_opposite"]}
+{"id": "q0025", "relations": ["crisis_domain", "thematic_association"]}
+{"id": "q0119", "relations": ["category-contrast", "habitat-subject"]}
+{"id": "q0029", "relations": []}
+{"id": "q0033", "relations": []}
+{"id": "q0140", "relations": ["author_work", "historical_figure", "literary_reference"]}
+{"id": "q0039", "relations": []}
+{"id": "q0034", "relations": []}
+{"id": "q0165", "relations": ["adjective-verb-pair", "business-context", "collocation"]}
+{"id": "q0042", "relations": ["lexical-mismatch", "typo-likely"]}
+{"id": "q0040", "relations": []}
+{"id": "q0173", "relations": ["antonym", "contrast", "property-contrast"]}
+{"id": "q0043", "relations": ["no-relation"]}
+{"id": "q0045", "relations": ["no-relation"]}
+{"id": "q0186", "relations": ["collocates_with"]}
+{"id": "q0049", "relations": []}
+{"id": "q0046", "relations": []}
+{"id": "q0211", "relations": ["character-role", "narrative-function"]}
+{"id": "q0051", "relations": ["contextual-association"]}
+{"id": "q0047", "relations": ["historical-association"]}
+{"id": "q0222", "relations": ["contemporary", "fellow_entertainer", "person_person"]}
+{"id": "q0052", "relations": []}
+{"id": "q0048", "relations": ["location_topic", "media_location", "related_to"]}
+{"id": "q0266", "relations": ["given_names", "proper_nouns", "saints"]}
+{"id": "q0054", "relations": []}
+{"id": "q0050", "relations": ["contrast"]}
+{"id": "q0308", "relations": []}
+{"id": "q0063", "relations": ["abstract_concrete", "conceptual_opposition"]}
+{"id": "q0053", "relations": ["adverb_modifier", "collocation", "degree_modifier"]}
+{"id": "q0311", "relations": ["both_nutrients", "fertilizer_components", "mineral_compounds"]}
+{"id": "q0065", "relations": []}
+{"id": "q0058", "relations": []}
+{"id": "q0411", "relations": ["epistemology-rhetoric", "knowledge-theory", "philosophical-contrast"]}
+{"id": "q0067", "relations": ["framework-for", "metaphor", "structural-analogy"]}
+{"id": "q0059", "relations": ["conceptual-blend", "metaphorical-extension", "social-influence"]}
+{"id": "q0453", "relations": []}
+{"id": "q0069", "relations": []}
+{"id": "q0060", "relations": []}
+{"id": "q0478", "relations": ["antonym", "government_level", "political_contrast"]}
+{"id": "q0070", "relations": ["conceptual_opposite", "philosophical_contrast"]}
+{"id": "q0061", "relations": ["adjective", "contextual_overlap", "semantic_association"]}
+{"id": "q0510", "relations": ["biochemical_association", "heme_component"]}
+{"id": "q0082", "relations": []}
+{"id": "q0064", "relations": []}
+{"id": "q0517", "relations": ["hypernymy", "hyponymy", "weather_type"]}
+{"id": "q0087", "relations": []}
+{"id": "q0068", "relations": []}
+{"id": "q0519", "relations": ["belief-concept", "related-to"]}
+{"id": "q0101", "relations": []}
+{"id": "q0071", "relations": []}
+{"id": "q0522", "relations": ["field_studies_condition", "medical_domain_relation"]}
+{"id": "q0103", "relations": []}
+{"id": "q0075", "relations": []}
+{"id": "q0576", "relations": ["related_concept", "synonym"]}
+{"id": "q0104", "relations": []}
+{"id": "q0076", "relations": []}
+{"id": "q0581", "relations": ["computing-context", "data-representation", "technical-domain"]}
+{"id": "q0105", "relations": ["adjective-form", "different-fields"]}
+{"id": "q0078", "relations": ["author-theme", "literary-concept", "writer-association"]}
+{"id": "q0587", "relations": ["climate_extreme", "desert_characteristic", "environmental_condition"]}
+{"id": "q0107", "relations": ["greek_etymology", "mythological_modern", "protective_artificial"]}
+{"id": "q0079", "relations": []}
+{"id": "q0595", "relations": ["geometric_shape", "polyhedron_relation", "shape_comparison"]}
+{"id": "q0109", "relations": []}
+{"id": "q0083", "relations": []}
+{"id": "q0666", "relations": ["homophone", "phonetic_similarity"]}
+{"id": "q0113", "relations": ["cultural_association", "symbolic_reference"]}
+{"id": "q0084", "relations": ["dictionary_entry", "lexical_reference"]}
+{"id": "q0696", "relations": []}
+{"id": "q0114", "relations": []}
+{"id": "q0085", "relations": []}
+{"id": "q0703", "relations": ["association", "ideal-state"]}
+{"id": "q0122", "relations": []}
+{"id": "q0086", "relations": ["irritation", "stimulation"]}
+{"id": "q0713", "relations": ["biological_development", "chronological_sequence", "developmental_stage", "life_cycle_phase"]}
+{"id": "q0137", "relations": []}
+{"id": "q0088", "relations": ["adjective_noun_association", "biochemical_relation", "collocation"]}
+{"id": "q0737", "relations": ["city association", "location", "professional baseball", "sports team", "team affiliation"]}
+{"id": "q0150", "relations": ["definite article", "geographic entity", "linguistic term"]}
+{"id": "q0089", "relations": ["no semantic link"]}
+{"id": "q0762", "relations": ["adverb_adjective_pair", "mathematical_concept", "measurement_property", "quantitative_attribute", "semantic_related"]}
+{"id": "q0153", "relations": ["semantic_unrelated", "weak_association"]}
+{"id": "q0091", "relations": ["cultural_origin", "folklore_collection", "geographic_reference", "literary_association"]}
+{"id": "q0767", "relations": []}
+{"id": "q0158", "relations": ["algebraic-process", "factor-related", "mathematical-operation"]}
+{"id": "q0092", "relations": []}
+{"id": "q0801", "relations": ["action-object", "culinary-preparation"]}
+{"id": "q0168", "relations": []}
+{"id": "q0093", "relations": ["comparative-attribute", "size-property"]}
+{"id": "q0815", "relations": ["attribute_of", "contextual_collocation", "domain_association"]}
+{"id": "q0175", "relations": ["contextual_cooccurrence", "grammatical_parallel", "semantic_contrast"]}
+{"id": "q0094", "relations": []}
+{"id": "q0851", "relations": ["common_confusion", "etymological_link", "geographical_association"]}
+{"id": "q0183", "relations": ["contemporary_scientist", "historical_rivalry", "scientific_figure"]}
+{"id": "q0097", "relations": []}
+{"id": "q0870", "relations": ["archaeological_context", "historical_association", "linguistic_heritage"]}
+{"id": "q0190", "relations": ["contextual_cooccurrence", "cultural_reference", "geographic_modifier"]}
+{"id": "q0102", "relations": ["contextual_cooccurrence", "creative_process_association"]}
+{"id": "q0875", "relations": ["mathematical-concept", "related-domain", "size-quantity"]}
+{"id": "q0193", "relations": []}
+{"id": "q0111", "relations": []}
+{"id": "q0886", "relations": ["court_procedure", "judicial_outcome", "legal_context"]}
+{"id": "q0196", "relations": ["assessment_metric", "evaluation_criteria", "quality_standard"]}
+{"id": "q0112", "relations": ["concurrent_state", "speed_vs_timing", "temporal_property"]}
+{"id": "q0898", "relations": ["contextual", "military_unit", "organizational", "type_of"]}
+{"id": "q0198", "relations": []}
+{"id": "q0121", "relations": []}
+{"id": "q0899", "relations": ["semantic similarity", "synonym"]}
+{"id": "q0199", "relations": []}
+{"id": "q0128", "relations": []}
+{"id": "q0902", "relations": ["computational_context", "conceptual_link", "domain_relation"]}
+{"id": "q0212", "relations": ["artistic_context", "conceptual_link", "thematic_association"]}
+{"id": "q0130", "relations": ["contextual_association", "geopolitical_relation", "historical_link"]}
+{"id": "q0920", "relations": ["mathematical_concept", "physics_term", "related_theory"]}
+{"id": "q0214", "relations": []}
+{"id": "q0136", "relations": ["association", "location"]}
+{"id": "q0984", "relations": ["associated_with", "care_context", "feeding_location"]}
+{"id": "q0227", "relations": ["associated_with", "developmental_stage", "gender_specific_milestone"]}
+{"id": "q0138", "relations": ["educational_context", "religious_order", "unconnected"]}
+{"id": "q1081", "relations": ["emotional_association", "symptom_location"]}
+{"id": "q0229", "relations": []}
+{"id": "q0141", "relations": []}
+{"id": "q1127", "relations": []}
+{"id": "q0237", "relations": ["suffixation", "word_formation"]}
+{"id": "q0143", "relations": ["phonetic_similarity"]}
+{"id": "q1157", "relations": ["historical_technology", "recording_medium"]}
+{"id": "q0245", "relations": []}
+{"id": "q0144", "relations": []}
+{"id": "q1159", "relations": ["adverb_adjective", "demographic_association", "word_formation"]}
+{"id": "q0247", "relations": ["phonetic_similarity", "proper_noun_vs_common_noun", "suffix_match"]}
+{"id": "q0152", "relations": []}
+{"id": "q1247", "relations": ["adverbial_suffix", "degree_modifier", "morphological_derivation"]}
+{"id": "q0249", "relations": ["computing_workflow", "contextual_association"]}
+{"id": "q0166", "relations": []}
+{"id": "q1256", "relations": ["different_target"]}
+{"id": "q0254", "relations": ["both_adjectives"]}
+{"id": "q0169", "relations": ["different_domains"]}
+{"id": "q1259", "relations": ["associated_with", "biological_process", "role_in"]}
+{"id": "q0257", "relations": []}
+{"id": "q0176", "relations": []}
+{"id": "q1288", "relations": ["action_object", "dependency", "software_domain"]}
+{"id": "q0258", "relations": []}
+{"id": "q0178", "relations": []}
+{"id": "q1301", "relations": ["legal_synonym", "legislative_action", "process_product"]}
+{"id": "q0260", "relations": []}
+{"id": "q0180", "relations": []}
+{"id": "q1407", "relations": ["biochemical_context", "gut_microbiome_association", "metabolism_related"]}
+{"id": "q0275", "relations": ["adverb_modifies_verb", "collocation_potential", "degree_modifier", "syntactic_dependency"]}
+{"id": "q0181", "relations": ["abbreviation_vs_derived", "both_adjective_forms", "both_professional_domains", "unrelated_semantically"]}
+{"id": "q1416", "relations": ["contextual_pair", "data_component", "technical_association"]}
+{"id": "q0282", "relations": ["contextual_association", "domain_action", "purpose_relationship"]}
+{"id": "q0188", "relations": ["contextual_association", "injury_reference", "sports_term"]}
+{"id": "q1420", "relations": ["hyponym", "mathematical_operation", "process_type"]}
+{"id": "q0292", "relations": ["contextual_link", "quantifier_association", "repetition"]}
+{"id": "q0191", "relations": ["mathematical_context"]}
+{"id": "q1429", "relations": ["domain", "field_term"]}
+{"id": "q0295", "relations": []}
+{"id": "q0194", "relations": []}
+{"id": "q1441", "relations": ["cause_effect", "emotional_expression", "indicates"]}
+{"id": "q0298", "relations": ["academic_context", "field_of_study", "modifier_noun"]}
+{"id": "q0197", "relations": ["attribute", "contextual", "coordinate"]}
+{"id": "q1491", "relations": ["german_culture", "literature_music_association"]}
+{"id": "q0306", "relations": ["creation_process", "military_civilian_contrast"]}
+{"id": "q0200", "relations": ["natural_cycle", "temporal_change"]}
+{"id": "q1558", "relations": ["held-title", "historical-figure", "person-to-title"]}
+{"id": "q0309", "relations": []}
+{"id": "q0201", "relations": []}
+{"id": "q1559", "relations": []}
+{"id": "q0313", "relations": []}
+{"id": "q0202", "relations": ["married", "romantic-partners"]}
+{"id": "q1587", "relations": ["feature_location", "semantic_related", "spatial_top"]}
+{"id": "q0321", "relations": []}
+{"id": "q0203", "relations": []}
+{"id": "q1630", "relations": ["competition", "contextual", "sport-title"]}
+{"id": "q0324", "relations": []}
+{"id": "q0205", "relations": ["conceptual_association"]}
+{"id": "q1648", "relations": ["contrasting_property", "geometric_vs_physical_descriptor"]}
+{"id": "q0329", "relations": []}
+{"id": "q0207", "relations": ["dietary_management", "food_context", "label_checking"]}
+{"id": "q1651", "relations": ["antonym", "contrast", "opposite_emotion"]}
+{"id": "q0340", "relations": []}
+{"id": "q0208", "relations": []}
+{"id": "q1662", "relations": ["landscape_feature", "related_concept"]}
+{"id": "q0342", "relations": []}
+{"id": "q0209", "relations": ["associated_object", "cultural_association"]}
+{"id": "q1673", "relations": ["action_agent", "derivation", "verb_noun_pair"]}
+{"id": "q0346", "relations": []}
+{"id": "q0216", "relations": []}
+{"id": "q1679", "relations": ["category-member", "hyponym-hypernym", "mineral classification", "type-of"]}
+{"id": "q0354", "relations": ["agent-object", "creator-product", "inventor-invention", "maker-made"]}
+{"id": "q0217", "relations": []}

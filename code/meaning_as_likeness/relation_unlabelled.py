@@ -47,14 +47,17 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 
 import acp_client
 import gallery
+import ollama_client
 import relation_collapse as rc
 import utils
 
@@ -65,6 +68,20 @@ OPEN = [FAR, NEAR, RANDOM_SUBSET, RANDOM_ANY]  # the subsets whose relations are
 FAR_N, FAR_TOTAL, RANDOM_N, RANDOM_ANY_N, NEAR_N, KNOWN_N = 200, 2000, 2000, 1000, 200, 200
 SEED, BLOCK, BATCH, MERGE_CHUNK, RESAMPLES = 0, 1000, 10, 300, 1000
 NONE = "none"
+# RATER=local: the local model through Ollama instead of claude-opus-5.5 through kiro-cli. The sample (blinded file and key) is shared; the
+# labels, the map, the report and the results of each rater have their own files, so that the two can be compared.
+LOCAL = os.environ.get("RATER") == "local"
+THINK = LOCAL and os.environ.get("THINK") == "1"  # thinking on: about 9 times slower, so a balanced part of the sample (step label-balanced)
+MODEL = (ollama_client.MODEL + (" (think)" if THINK else "")) if LOCAL else acp_client.MODEL
+TAG = ("_qwen_think" if THINK else "_qwen") if LOCAL else ""
+PARTIAL = LOCAL  # the report of the local rater accepts a labelling that covers only part of the pairs (the balanced part labelled so far)
+# names that the local model gives as a "relation" when it means that there is none (the prompt asks for an empty list)
+NO_RELATION = {"none", "no_relation", "no relation", "no_relationship", "no relationship", "no_direct_relation", "no_direct_relationship",
+               "unrelated", "no_relation_found", "n/a", "null"}
+
+
+def make_rater(think: bool | None = None):
+    return ollama_client.OllamaRater(think=THINK if think is None else think) if LOCAL else acp_client.AcpRater()
 
 
 def output(stem: str, extension: str) -> Path:
@@ -76,13 +93,13 @@ def run_files(run: str) -> dict[str, Path]:
     """The blinded file, the key and the labels of a run ("" for the main run, "extra" for the second)."""
     s = f"_{run}" if run else ""
     return {"blind": output(f"unlabelled_blinded{s}", "csv"), "key": output(f"unlabelled_key{s}", "json"),
-            "labels": output(f"unlabelled_labels{s}", "jsonl")}
+            "labels": output(f"unlabelled_labels{s}{TAG}", "jsonl")}
 
 
 RUNS = ["", "extra"]
 PREFIX = {"": "p", "extra": "q"}  # the identifiers of the pairs of a run, so that they are unique across runs
 BLIND, KEY, LABELS = (run_files("")[k] for k in ("blind", "key", "labels"))
-CANONICAL, REPORT = output("unlabelled_canonical", "json"), output("relation_unlabelled_report", "md")
+CANONICAL, REPORT = output(f"unlabelled_canonical{TAG}", "json"), output(f"relation_unlabelled_report{TAG}", "md")
 RATER_PROMPT = ("For each pair of English words below, list every relation between the two words that you can think of, each as a short "
                 "name. If you know of none, give an empty list.")
 RATER_FORMAT = ('Do not use any tool. Answer with one line per pair and nothing else, each line a JSON object: '
@@ -307,7 +324,8 @@ def parse_answer(text: str, ids: list[str]) -> dict[str, list[str]]:
             continue
         if not isinstance(item, dict) or item.get("id") not in ids or not isinstance(item.get("relations"), list):
             continue
-        found[item["id"]] = sorted({normalise(r) for r in item["relations"] if isinstance(r, str) and normalise(r)})
+        names = {normalise(r) for r in item["relations"] if isinstance(r, str) and normalise(r)}
+        found[item["id"]] = sorted(names - NO_RELATION if LOCAL else names)
     return found
 
 
@@ -319,11 +337,16 @@ def read_labels(path: Path = LABELS) -> tuple[dict, dict[str, list[str]]]:
     """The header (hash of the blinded file, model) and the labels of the file of labels."""
     if not path.exists():
         return {}, {}
-    lines = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    lines = []
+    for line in path.read_text().splitlines():
+        try:
+            lines.append(json.loads(line))
+        except json.JSONDecodeError:  # a last line cut by a stop of the computer: the pair is labelled again
+            break
     return lines[0], {item["id"]: item["relations"] for item in lines[1:]}
 
 
-def label(rater, blind_path: Path = BLIND, labels_path: Path = LABELS, model: str = acp_client.MODEL, limit: int | None = None) -> int:
+def label(rater, blind_path: Path = BLIND, labels_path: Path = LABELS, model: str = MODEL, limit: int | None = None) -> int:
     """Label every pair of the blinded file not yet labelled, in batches of BATCH (one session each), appending to the file of labels;
     an id missing from an answer is asked again once, in a batch of its own. Returns the number of batches sent."""
     header = {"blind_sha256": file_hash(blind_path), "model": model}
@@ -350,6 +373,59 @@ def label(rater, blind_path: Path = BLIND, labels_path: Path = LABELS, model: st
             sent += 1
             missing = [r["id"] for r in batch if r["id"] not in found]
             print(f"  batch {sent}: {len(batch) - len(missing)} of {len(batch)} labelled" + (f", missing {missing}" if missing else ""))
+    return sent
+
+
+def balanced_plan() -> list[tuple[str, str]]:
+    """(run, id) of every pair of every run, in an order in which every prefix is balanced: the pairs of each group (the 8 known relations
+    and the open subsets) in turn, a pair of each group per round. The pairs of a group are in the order of the blinded file, which is
+    random, so a prefix is a uniform sample of each group. Fixed by the samples alone: a stop and a restart go on with the same order."""
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for run in existing_runs():
+        for ident, v in json.loads(run_files(run)["key"].read_text()).items():
+            groups.setdefault(v["subset"], []).append((run, ident))
+    columns = [sorted(groups[g], key=lambda p: p[1]) for g in sorted(groups)]
+    return [column[k] for k in range(max(map(len, columns))) for column in columns if k < len(column)]
+
+
+def label_balanced(rater, hours: float | None = None, model: str = MODEL, now=time.monotonic) -> int:
+    """Label the pairs of balanced_plan() not yet labelled, BATCH at a time, each label appended to the file of its run as soon as its batch
+    is answered (so that a stop of the computer loses at most one batch; run the same command again to go on), until none is left or
+    `hours` have passed. Returns the number of batches sent."""
+    blinds = {run: {r["id"]: r for r in csv.DictReader(run_files(run)["blind"].open())} for run in existing_runs()}
+    done = {}
+    for run in blinds:
+        files = run_files(run)
+        header = {"blind_sha256": file_hash(files["blind"]), "model": model}
+        old, got = read_labels(files["labels"])
+        if old and old != header:
+            raise SystemExit(f"{files['labels'].name} is for another sample or model ({old}); move it away to label this one")
+        if files["labels"].exists() and not files["labels"].read_text().endswith("\n"):  # drop a line cut by a stop
+            text = files["labels"].read_text()
+            files["labels"].write_text(text[: text.rfind("\n") + 1])
+        if not old:
+            files["labels"].write_text(json.dumps(header) + "\n")
+        done[run] = set(got)
+    todo = [(run, i) for run, i in balanced_plan() if i not in done[run]]
+    deadline = None if hours is None else now() + 3600 * hours
+    sent = 0
+    for start in range(0, len(todo), BATCH):
+        if deadline is not None and now() >= deadline:
+            break
+        batch = todo[start: start + BATCH]
+        rows = [{**blinds[run][i]} for run, i in batch]
+        found = parse_answer(rater.ask(batch_prompt(rows)), [r["id"] for r in rows])
+        for row in rows:
+            if row["id"] not in found:
+                found.update(parse_answer(rater.ask(batch_prompt([row])), [row["id"]]))
+        for run, i in batch:
+            if i in found:
+                with run_files(run)["labels"].open("a") as out:
+                    out.write(json.dumps({"id": i, "relations": found[i]}) + "\n")
+        sent += 1
+        missing = [i for _, i in batch if i not in found]
+        print(f"  batch {sent}: {len(batch) - len(missing)} of {len(batch)} labelled, {min(start + BATCH, len(todo))} of {len(todo)} to do"
+              + (f", missing {missing}" if missing else ""), flush=True)
     return sent
 
 
@@ -404,9 +480,13 @@ def load_runs() -> tuple[dict, dict[str, list[str]], str, dict[str, str]]:
     for run in existing_runs():
         files = run_files(run)
         header, got = read_labels(files["labels"])
+        if PARTIAL and not got:
+            continue
         if header.get("blind_sha256") != file_hash(files["blind"]):
             raise SystemExit(f"the labels of run {run or 'main'!r} do not belong to its sample")
         run_key = json.loads(files["key"].read_text())
+        if PARTIAL:  # only the pairs labelled so far
+            run_key = {i: v for i, v in run_key.items() if i in got}
         if set(got) != set(run_key):
             raise SystemExit(f"run {run or 'main'!r}: {len(set(run_key) - set(got))} pairs have no label")
         key.update(run_key)
@@ -563,7 +643,7 @@ def step_report() -> None:
         raise SystemExit("the labels, the map and the samples do not belong together: run consolidate")
     result = analyse(key, labels, merged["map"])
     result["model"] = model
-    utils.save_results("relation_unlabelled", result)
+    utils.save_results(f"relation_unlabelled{TAG}", result)
     REPORT.write_text(markdown(result, model))
     c = result["control"]
     print("control (recall, 95% interval):")
@@ -590,17 +670,22 @@ def main(argv: list[str]) -> None:
     elif step == "label":
         limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else None
         files = run_files(run)
-        with acp_client.AcpRater() as rater:
+        with make_rater() as rater:
             label(rater, files["blind"], files["labels"], limit=limit)
         _, labels = read_labels(files["labels"])
         print(f"{len(labels)} of {len(json.loads(files['key'].read_text()))} pairs labelled")
+    elif step == "label-balanced":
+        hours = float(argv[argv.index("--hours") + 1]) if "--hours" in argv else None
+        with make_rater() as rater:
+            label_balanced(rater, hours)
+        print({r: len(read_labels(run_files(r)["labels"])[1]) for r in existing_runs()}, "pairs labelled")
     elif step == "consolidate":
-        with acp_client.AcpRater() as rater:
+        with make_rater(think=False) as rater:  # naming the groups of names does not need thinking
             step_consolidate(rater)
     elif step == "report":
         step_report()
     else:
-        raise SystemExit("usage: python relation_unlabelled.py [sample | label [--limit N] | consolidate | report] [extra]")
+        raise SystemExit("usage: python relation_unlabelled.py [sample | label [--limit N] | label-balanced [--hours H] | consolidate | report] [extra]")
 
 
 if __name__ == "__main__":
