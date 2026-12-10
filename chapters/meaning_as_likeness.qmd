@@ -226,7 +226,7 @@ The three sections above read one run of each model. A statement such as "synony
 *The first test asks whether the trace of each relation survives the seed.* @tbl-pair-or-run-relations gives, for the pairs of each relation, the mean position over the three seeds, the spread of a pair over them (the standard deviation of its three positions, averaged over the pairs), and how far a pair moves, on average, between two runs that differ by a seed of SGNS, by a half of the text and by the model.
 
 | Relation | Pairs | Mean position | Spread over seeds | Moved by a seed | Moved by half of the text | Moved by the model |
-|:---|---:|---:|---:|---:|---:|---:|
+|:---------------|------:|------:|------:|------:|------:|------:|
 | inflection | 2,719 | 2.68 | 0.24 | 0.31 | 0.58 | 0.49 |
 | derivation | 3,398 | 2.59 | 0.25 | 0.31 | 0.60 | 0.48 |
 | antonym | 1,254 | 2.38 | 0.25 | 0.31 | 0.58 | 0.54 |

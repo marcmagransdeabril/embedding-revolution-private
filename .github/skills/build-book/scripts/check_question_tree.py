@@ -43,6 +43,7 @@ class Chapter:
 class Tree:
     chapters: list[Chapter] = field(default_factory=list)
     first: str = ""
+    front: list[str] = field(default_factory=list)  # chapters outside the Parts that come before them, in order
     last: str = ""
     outside: dict[str, str] = field(default_factory=dict)  # stem -> question of the chapters outside the Parts
     parts: list[tuple[str, str]] = field(default_factory=list)  # (number, title), in order
@@ -95,10 +96,12 @@ def parse_tree(text: str) -> Tree:
             continue
         pos, stem, question = r
         tree.outside[stem] = question
-        if pos == "first":
-            tree.first = stem
-        elif pos == "last":
+        if pos == "last":
             tree.last = stem
+        else:  # "first", "second", ...: before the Parts, in the order of the rows
+            tree.front.append(stem)
+            if pos == "first":
+                tree.first = stem
     return tree
 
 
@@ -180,7 +183,7 @@ def check_quarto(tree: Tree, root: Path) -> list[str]:
             flat += stems
         else:
             flat.append(Path(entry).stem)
-    expected = [tree.first] + [c.stem for c in tree.chapters] + [tree.last]
+    expected = tree.front + [c.stem for c in tree.chapters] + [tree.last]
     found = []
     if [s for s in flat if s != "index"] != expected:
         found.append(f"quarto: chapters are {[s for s in flat if s != 'index']}, the tree says {expected}")
@@ -207,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.files or a.all:
         for c in tree.chapters:
             found += check_chapter(c, a.root)
-        for stem in (tree.first, tree.last):
+        for stem in (*tree.front, tree.last):
             if _chapter_text(stem, a.root) is None:
                 found.append(f"{stem}: chapters/{stem}.qmd does not exist")
     if a.zoo or a.all:

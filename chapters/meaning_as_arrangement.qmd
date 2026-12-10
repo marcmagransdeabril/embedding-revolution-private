@@ -104,7 +104,7 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 ## Sources of Variation: Seeds, Algorithm, Iterations, Text {#sec-arr-variation .provisional}
 *Handed over from the fifth test of @sec-gallery-neighbours, where PPMI-SVD and SGNS share 19% of the five nearest neighbours of the rarest words and 49% of the most frequent. The question: how much of that disagreement is the random seed, how much the model, and does it fade with more iterations or more text? One kind of variation at a time, against the same measure: the top-5 overlap of the neighbours of every word, by frequency band, with the bootstrap 95% interval over words (another vocabulary) and the range over seed pairs (another draw).*
 
-*Seeds (run; scripts `code/meaning_as_arrangement/train_seeds.py` and `seed_overlap.py`, numbers in `results/seed_overlap.json`).* Three seeds of each model on text8 (30,000 words, $d=100$); the chapter cache holds seed 0 and the first seed of PPMI-SVD, the rest were trained for this section. Overlap in %, [95% interval over words]:
+*Seeds (run; the scripts `train_seeds.py` and `seed_overlap.py` of this chapter, numbers in `seed_overlap.json`).* Three seeds of each model on text8 (30,000 words, $d=100$); the chapter cache holds seed 0 and the first seed of PPMI-SVD, the rest were trained for this section. Overlap in %, [95% interval over words]:
 
 | Comparison | Band 0 (rarest) | Band 9 (most frequent) | All words | Spearman of 200,000 cosines |
 |:--|:--|:--|:--|:--|

@@ -2,7 +2,7 @@
 
 Source of truth for the structure of the book (plan: `tmp/plan_tests_refactor.md`, 2026-11-26). Checked by `.github/skills/build-book/scripts/check_question_tree.py` (`make check-tree`). One question per chapter, one or two models per chapter. A model is written `Name:anchor`, where the anchor is its section in `chapters/zoo_of_models.qmd`; a model that is a testbed and not a method has the anchor `testbed`.
 
-Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Part). Row order below is the order of `_quarto.yml`.
+Order of the book: symbols and one space or many (no Part), Part I, Part II, Part III, Epilogue (no Part). Row order below is the order of `_quarto.yml`; the chapters outside the Parts other than `last` come before Part I, in the order of their rows.
 
 ## Parts
 
@@ -35,4 +35,5 @@ Order of the book: symbols (no Part), Part I, Part II, Part III, Epilogue (no Pa
 | Position | Chapter | Question |
 |---|---|---|
 | first | symbols_without_interior | what would we like to have from a technology of meaning, given that exact meaning is out of reach? |
+| second | one_space_or_many | do the families of static word embeddings build one space or many? |
 | last | epilogue | what do current spaces represent, and what is missing? |

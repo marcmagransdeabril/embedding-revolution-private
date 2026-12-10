@@ -44,7 +44,7 @@ def part_page(number: str) -> str:
 
 def book_order(tree) -> list[str]:
     """The stems of the tree in the order of the book."""
-    return [tree.first] + [c.stem for c in tree.chapters] + [tree.last]
+    return tree.front + [c.stem for c in tree.chapters] + [tree.last]
 
 
 def extract_title_from_qmd(qmd_path: Path) -> str:
@@ -77,8 +77,7 @@ def discover_and_build_chapters_list() -> tuple[list[Any], list[str]]:
     tree = load_tree()
     chapter = lambda s: f"chapters/{stems[s].name}"  # noqa: E731
     chapters: list[Any] = ["index.qmd"]
-    if tree.first in stems:
-        chapters.append(chapter(tree.first))
+    chapters += [chapter(s) for s in tree.front if s in stems]
     for number, _title in tree.parts:
         members = [chapter(c.stem) for c in tree.chapters if c.part == number and c.stem in stems]
         chapters.append({"part": part_page(number), "chapters": members})
