@@ -114,7 +114,7 @@ They fall in two families. Counting and decomposing (LSA, LSI and PPMI-SVD) has 
 
 ## Models That Are Different in Kind {#sec-zoo-different-kinds}
 
-All six models above map a word to one point of a Euclidean space and are trained on co-occurrence in text. The following families change at least one of those three things. They are listed here with what changes; none is used in the chapters yet, and the descriptions have not been checked against the papers.
+All six models above map a word to one point of a Euclidean space and are trained on co-occurrence in text. The following families change at least one of those three things. They are listed here with what changes; the static ones are compared in @sec-ch-one-space-or-many, and the descriptions have not been checked against the papers.
 
 - **Contextual encoders** (BERT [@devlin2019bert]). The vector is not a row of a table but the output of a network that reads the whole sentence, so one word has a different vector in each context. The loss is the prediction of masked words. The static-vector assumption of the likeness chapter does not apply to them (@sec-ch-meaning-in-context).
 - **Contrastive sentence encoders** (SBERT, @sec-zoo-sbert, and SimCSE, @sec-zoo-simcse). A network maps a whole sentence to a vector, trained from pairs that are alike. They are described in their own sections.
@@ -124,7 +124,87 @@ All six models above map a word to one point of a Euclidean space and are traine
 - **Non-Euclidean and probabilistic embeddings** (Poincaré embeddings [@nickel2017poincare], Gaussian embeddings [@vilnis2015word]). The geometry is hyperbolic, which fits trees, or each word is a distribution and not a point, so that a word has an extent (@sec-ch-meaning-as-region).
 - **Random and hyperdimensional vectors** (random indexing, hyperdimensional computing [@kanerva2009hyperdimensional]). Nothing is learned. Each item gets a random high-dimensional vector, and structure comes from algebraic operations such as binding and superposition.
 
-Of these, the contextual family is the one that breaks the assumption of one vector per word, and is the subject of its own chapter. The sentence encoders differ from SGNS in what supervises them and in how the push apart is done, as the next two sections describe.
+Of these, the contextual family is the one that breaks the assumption of one vector per word, and is the subject of its own chapter. The sentence encoders differ from SGNS in what supervises them and in how the push apart is done, as their sections describe (@sec-zoo-sbert, @sec-zoo-simcse).
+
+The families that keep one representation per word type and are trained on text are compared with the six models above in @sec-ch-one-space-or-many, and are described in the next six sections: random indexing, the neural language models of Collobert and Weston and of Bengio and colleagues, Poincaré GloVe, Word2Gauss and distilled static vectors.
+
+{{< pagebreak >}}
+
+## Random Indexing: Adding Up Random Vectors {#sec-zoo-ri}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* [@kanerva2000random; @sahlgren2005introduction].
+- *What it takes:* a text and a window, in one pass.
+- *What it optimizes:* nothing. Each word gets a fixed sparse random index vector, and the vector of a word is the sum of the index vectors of the words in its contexts, a random projection of the count matrix.
+- *What it outputs, and how it is set up in this book:* one high-dimensional vector per word; the set-up is fixed in @sec-ch-one-space-or-many.
+
+*Diagram: planned.*
+
+{{< pagebreak >}}
+
+## C&W: The Ranking Language Model of Collobert and Weston {#sec-zoo-cw}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* [@collobert2008unified].
+- *What it takes:* windows of text in order, and the same windows with the centre word replaced by a random word.
+- *What it optimizes:* a ranking loss that scores the real window above the corrupted one, through the concatenated word vectors and a non-linear hidden layer.
+- *What it outputs, and how it is set up in this book:* the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+
+*Diagram: planned.*
+
+{{< pagebreak >}}
+
+## NNLM: The Neural Probabilistic Language Model {#sec-zoo-nnlm}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* [@bengio2003neural].
+- *What it takes:* the $n-1$ words before a word, in order.
+- *What it optimizes:* the cross-entropy of the next word under a softmax, from the concatenated vectors of the previous words through a $\tanh$ hidden layer.
+- *What it outputs, and how it is set up in this book:* the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+
+*Diagram: planned.*
+
+{{< pagebreak >}}
+
+## Poincaré GloVe: Fitting the Counts in Hyperbolic Space {#sec-zoo-poincare-glove}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* [@tifrea2019poincare]. It differs from the Poincaré embeddings of @sec-zoo-poincare, which are trained on a hierarchy and not on text.
+- *What it takes:* the co-occurrence counts of GloVe (@sec-zoo-glove).
+- *What it optimizes:* the weighted least squares of GloVe, with the dot product replaced by a function of the hyperbolic distance, by Riemannian gradient descent.
+- *What it outputs, and how it is set up in this book:* one point in the Poincaré ball per word; the set-up is fixed in @sec-ch-one-space-or-many.
+
+*Diagram: planned.*
+
+{{< pagebreak >}}
+
+## Word2Gauss: Words as Gaussian Distributions {#sec-zoo-word2gauss}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* [@vilnis2015word].
+- *What it takes:* word and context pairs, as SGNS (@sec-zoo-sgns).
+- *What it optimizes:* a margin loss that scores a real pair above a noise pair, by the expected likelihood kernel (symmetric) or the KL divergence (asymmetric) between the Gaussians of the two words.
+- *What it outputs, and how it is set up in this book:* a mean and a diagonal or spherical covariance per word; the set-up is fixed in @sec-ch-one-space-or-many.
+
+*Diagram: planned.*
+
+{{< pagebreak >}}
+
+## Model2Vec: Static Vectors Distilled From a Sentence Encoder {#sec-zoo-model2vec}
+
+*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+
+- *Where it comes from:* source to be added.
+- *What it takes:* a trained sentence encoder (the teacher) and a vocabulary.
+- *What it optimizes:* nothing on the text of this book. Each word is passed through the teacher alone, and the outputs are reduced in dimension and weighted.
+- *What it outputs, and how it is set up in this book:* one vector per word. The teacher was trained on other text, so it is reported apart from the families trained on the text of this book.
+
+*Diagram: planned.*
 
 {{< pagebreak >}}
 

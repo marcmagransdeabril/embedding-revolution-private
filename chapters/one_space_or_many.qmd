@@ -4,84 +4,105 @@ status: idea
 
 # One Space or Many? {#sec-ch-one-space-or-many}
 
-The last chapter left meaning out of reach of a symbol taken by itself, and suggested reading it from the company a word keeps. There are many ways to turn company into vectors, and they do not look alike. Some count and decompose, some predict, some project at random, some read word order through a non-linear layer, some place words on a curved manifold, and some make each word a distribution rather than a point. The chapters of Part I read properties of meaning from one or two of these spaces. If all of them are versions of the same space, differing by rotation, seed, settings and amount of text, those chapters speak for the whole family. If some are different in kind, a property found in one space may belong to the model and not to the text.
+The last chapter left meaning out of reach of a symbol taken by itself, and suggested reading it from the company a word keeps. There are many ways to turn company into vectors, and they do not look alike. Some count and decompose, some predict, some add up random vectors, some read word order through a non-linear layer, some place words on a curved manifold, and some make each word a distribution rather than a point. The chapters of Part I read properties of meaning from one or two of these spaces. If all of them are versions of one space, differing by rotation, seed, settings and amount of text, those chapters speak for the whole family. If some are different in kind, a property found in one space may belong to the model and not to the text.
 
-This chapter asks which of the two holds, for static word embeddings only: one fixed representation per word type, trained on the same text. Contextual encoders, subword models and graph embeddings are left out. The families are described in @sec-ch-zoo-of-models.
+In this chapter we compare the families of static word embeddings: one fixed representation per word type, a point or a distribution, all trained on the same text with the same vocabulary, so that a difference between spaces cannot be blamed on the data. Contextual encoders, subword models and graph embeddings are left out. One representative of each family is used (@tbl-one-space-families), each described in @sec-ch-zoo-of-models.
 
-| Family | Representative | Zoo |
-|:--|:--|:--|
-| Co-occurrence factorization | PPMI-SVD, SGNS, GloVe | @sec-zoo-ppmi-svd, @sec-zoo-sgns, @sec-zoo-glove |
-| Random indexing | RI [@kanerva2000random; @sahlgren2005introduction] | to add |
-| Non-linear neural language models | C&W [@collobert2008unified], NNLM [@bengio2003neural] | to add |
-| Hyperbolic | Poincaré GloVe [@tifrea2019poincare] | @sec-zoo-poincare |
-| Probabilistic | Word2Gauss [@vilnis2015word] | to add |
-| Distilled or contrastive static | static vectors from a sentence encoder | to add |
+| Family | Representative | What changes | Zoo |
+|:--|:--|:--|:--|
+| Co-occurrence factorization | PPMI-SVD, SGNS, GloVe | (the reference) | @sec-zoo-ppmi-svd, @sec-zoo-sgns, @sec-zoo-glove |
+| Random indexing | RI | nothing is learned; a random projection of the counts | @sec-zoo-ri |
+| Non-linear neural language models | C&W, NNLM | ordered context and a non-linear layer | @sec-zoo-cw, @sec-zoo-nnlm |
+| Hyperbolic | Poincaré GloVe | the geometry is curved | @sec-zoo-poincare-glove |
+| Probabilistic | Word2Gauss | a word is a Gaussian, and the score is asymmetric | @sec-zoo-word2gauss |
+| Distilled static | Model2Vec | the signal is a teacher trained on other text | @sec-zoo-model2vec |
 
 : The families of static word embeddings compared in this chapter. {#tbl-one-space-families}
 
-The chapter proceeds in five steps. First, we ask how much two runs of the same model agree, since no two models can be expected to agree more than that:
+Each family meets the first one in a limit, which is a matter of theory and not of experiment: SGNS factorizes a shifted PMI matrix at its optimum, random indexing is a random projection of the count matrix, the neural language model with a linear layer and tied positions is a bag-of-words predictor, Poincaré GloVe at zero curvature is GloVe, and Word2Gauss with the same spherical covariance for every word scores by a dot product. These limits are stated once, before the experiments (@sec-one-space-theory). What theory does not say is how far each family is from its limit at the settings it is normally trained with, and that is what the chapter measures, in four steps. First, before any statistic, we look at the neighbours that each family gives to the same words:
 
 ::: {.test #q-one-space-1}
-**QUESTION 0.1. How much do two seeds of the same model agree?**
+**QUESTION 0.1. Do the neighbours of random words look alike across families?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and do the families give the same neighbours?
+
+*See* @sec-one-space-gallery.
+:::
+
+Two spaces of different models can only be expected to agree as much as two runs of the same model agree with each other, so the second step measures that ceiling:
+
+::: {.test #q-one-space-2}
+**QUESTION 0.2. How much do two seeds of one model agree?** Agreement is the overlap of the five nearest neighbours of every word, by frequency band, and the Spearman correlation of the cosines of random pairs, two measures that do not depend on the coordinates. How high is it for each family, and how does it change with frequency?
 
 *See* @sec-one-space-floor.
 :::
 
-Then we ask whether the models of the first family, which are known to be close in theory, are close in practice once their settings are matched:
+A gap between two families may come from settings that have nothing to do with what makes the family different. The third step matches the settings that all families share and moves the setting that is proper to each family toward its limit:
 
-::: {.test #q-one-space-2}
-**QUESTION 0.2. Under matched settings, do PPMI-SVD, SGNS and GloVe agree as much as two seeds of one model?**
+::: {.test #q-one-space-3}
+**QUESTION 0.3. Are the differences between families a matter of settings?** With the shared settings matched (vocabulary, window, dimension, subsampling, smoothing of the context distribution, epochs), does each family agree with co-occurrence factorization as much as two seeds agree? And as the setting proper to each family moves toward its limit (PMI weighting of the counts, linear layer and tied positions, curvature, spread of the covariance), does the agreement reach the seed ceiling, and at which point of the path?
 
 *See* @sec-one-space-matched.
 :::
 
-Next we ask whether the remaining disagreement is a matter of the amount of text:
+A gap that remains may be the text and not the model, so the last step changes only the amount of text:
 
-::: {.test #q-one-space-3}
-**QUESTION 0.3. Does the gap between models shrink with more text?**
+::: {.test #q-one-space-4}
+**QUESTION 0.4. Does the gap between families shrink with more text?** On nested prefixes of the text, with the vocabulary and the pairs fixed, does the agreement between families rise toward the agreement between seeds, or stop below it?
 
 *See* @sec-one-space-text.
 :::
 
-Each of the other families becomes the first one in some limit, so we ask how far each is from that limit at its usual setting:
-
-::: {.test #q-one-space-4}
-**QUESTION 0.4. Does each family move toward co-occurrence factorization as it approaches its limit, and how far is it at its usual setting?**
-
-*See* @sec-one-space-limits.
-:::
-
-Finally, we look where a family should differ in kind, not in degree:
-
-::: {.test #q-one-space-5}
-**QUESTION 0.5. Where, if anywhere, does a family build a space that the others cannot?**
-
-*See* @sec-one-space-kind.
-:::
-
 Put simply, we ask: *do the families of static word embeddings build one space or many?*
 
-## How to Compare Two Spaces {#sec-one-space-measures}
-*To be written. Measures that do not depend on coordinates.*
+## Where the Families Meet in Theory {#sec-one-space-theory .idea}
 
-## Two Seeds of One Model {#sec-one-space-floor}
-*To be written. Answers [Question 0.1](#q-one-space-1). A first run exists (@sec-arr-variation).*
+*To be written. The limit in which each family becomes co-occurrence factorization, with its source, and which setting moves a family along the path to it.*
 
-## One Family, Matched Settings {#sec-one-space-matched}
-*To be written. Answers [Question 0.2](#q-one-space-2).*
+## A Gallery Across Families {#sec-one-space-gallery .idea}
 
-## More Text {#sec-one-space-text}
-*To be written. Answers [Question 0.3](#q-one-space-3).*
+In this section we aim to answer [Question 0.1](#q-one-space-1).
 
-## Families That Reduce to the First {#sec-one-space-limits}
-*To be written. Answers [Question 0.4](#q-one-space-4).*
+*To be written.*
 
-## Where a Family Differs in Kind {#sec-one-space-kind}
-*To be written. Answers [Question 0.5](#q-one-space-5).*
+::: {.test-answer #a-one-space-1}
+**ANSWER QUESTION 0.1. Do the neighbours of random words look alike across families?** *To be answered.*
+:::
 
-## One Space or Many {#sec-one-space-answer}
-*To be written. What follows for the chapters of Part I.*
+## Two Seeds of One Model {#sec-one-space-floor .idea}
 
-## Exercises {#sec-one-space-exercises}
+In this section we aim to answer [Question 0.2](#q-one-space-2). A first run for PPMI-SVD, SGNS and GloVe is in @sec-arr-variation.
+
+*To be written.*
+
+::: {.test-answer #a-one-space-2}
+**ANSWER QUESTION 0.2. How much do two seeds of one model agree?** *To be answered.*
+:::
+
+## Matched Settings and the Path to the Limit {#sec-one-space-matched .idea}
+
+In this section we aim to answer [Question 0.3](#q-one-space-3).
+
+*To be written.*
+
+::: {.test-answer #a-one-space-3}
+**ANSWER QUESTION 0.3. Are the differences between families a matter of settings?** *To be answered.*
+:::
+
+## More Text {#sec-one-space-text .idea}
+
+In this section we aim to answer [Question 0.4](#q-one-space-4).
+
+*To be written.*
+
+::: {.test-answer #a-one-space-4}
+**ANSWER QUESTION 0.4. Does the gap between families shrink with more text?** *To be answered.*
+:::
+
+## One Space or Many? {#sec-one-space-answer .idea}
+
+::: {.test-answer #a-one-space}
+**ANSWER QUESTION 0. Do the families of static word embeddings build one space or many?** *To be answered.*
+:::
+
+*To be written. What follows for the chapters of Part I: whether a property read from one family speaks for the others, and which family each later chapter should bring in where it could give a different answer, such as hierarchy and asymmetry in @sec-ch-meaning-as-region.*
 
 ## Further Reading {.unnumbered}
