@@ -415,13 +415,15 @@ def label_balanced(rater, hours: float | None = None, model: str = MODEL, now=ti
         batch = todo[start: start + BATCH]
         rows = [{**blinds[run][i]} for run, i in batch]
         found = parse_answer(rater.ask(batch_prompt(rows)), [r["id"] for r in rows])
+        fallback = {r["id"]: getattr(rater, "last_fallback", False) for r in rows}  # asked again without thinking after a cut thinking
         for row in rows:
             if row["id"] not in found:
                 found.update(parse_answer(rater.ask(batch_prompt([row])), [row["id"]]))
+                fallback[row["id"]] = fallback[row["id"]] or getattr(rater, "last_fallback", False)
         for run, i in batch:
             if i in found:
                 with run_files(run)["labels"].open("a") as out:
-                    out.write(json.dumps({"id": i, "relations": found[i]}) + "\n")
+                    out.write(json.dumps({"id": i, "relations": found[i], **({"no_thinking": True} if fallback[i] else {})}) + "\n")
         sent += 1
         missing = [i for _, i in batch if i not in found]
         print(f"  batch {sent}: {len(batch) - len(missing)} of {len(batch)} labelled, {min(start + BATCH, len(todo))} of {len(todo)} to do"
@@ -643,6 +645,8 @@ def step_report() -> None:
         raise SystemExit("the labels, the map and the samples do not belong together: run consolidate")
     result = analyse(key, labels, merged["map"])
     result["model"] = model
+    result["asked without thinking (thinking cut)"] = sum('"no_thinking"' in line for run in existing_runs()
+                                                          for line in run_files(run)["labels"].read_text().splitlines())
     utils.save_results(f"relation_unlabelled{TAG}", result)
     REPORT.write_text(markdown(result, model))
     c = result["control"]
@@ -654,6 +658,8 @@ def step_report() -> None:
               + ", ".join(f"{g['relation']} {g['count']}" for g in s["groups"][:8]))
     for k, v in result["differences"].items():
         print(f"  {k}: {100 * v[0]:+.1f} points [{100 * v[1]:+.1f}, {100 * v[2]:+.1f}]")
+    if THINK:
+        print(f"{result['asked without thinking (thinking cut)']} of {len(labels)} pairs were asked again without thinking (thinking cut)")
     print(f"report in {REPORT.name}")
 
 
