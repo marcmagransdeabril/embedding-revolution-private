@@ -1,0 +1,87 @@
+---
+status: idea
+---
+
+# One Space or Many? {#sec-ch-one-space-or-many}
+
+The last chapter left meaning out of reach of a symbol taken by itself, and suggested reading it from the company a word keeps. There are many ways to turn company into vectors, and they do not look alike. Some count and decompose, some predict, some project at random, some read word order through a non-linear layer, some place words on a curved manifold, and some make each word a distribution rather than a point. The chapters of Part I read properties of meaning from one or two of these spaces. If all of them are versions of the same space, differing by rotation, seed, settings and amount of text, those chapters speak for the whole family. If some are different in kind, a property found in one space may belong to the model and not to the text.
+
+This chapter asks which of the two holds, for static word embeddings only: one fixed representation per word type, trained on the same text. Contextual encoders, subword models and graph embeddings are left out. The families are described in @sec-ch-zoo-of-models.
+
+| Family | Representative | Zoo |
+|:--|:--|:--|
+| Co-occurrence factorization | PPMI-SVD, SGNS, GloVe | @sec-zoo-ppmi-svd, @sec-zoo-sgns, @sec-zoo-glove |
+| Random indexing | RI [@kanerva2000random; @sahlgren2005introduction] | to add |
+| Non-linear neural language models | C&W [@collobert2008unified], NNLM [@bengio2003neural] | to add |
+| Hyperbolic | Poincaré GloVe [@tifrea2019poincare] | @sec-zoo-poincare |
+| Probabilistic | Word2Gauss [@vilnis2015word] | to add |
+| Distilled or contrastive static | static vectors from a sentence encoder | to add |
+
+: The families of static word embeddings compared in this chapter. {#tbl-one-space-families}
+
+The chapter proceeds in five steps. First, we ask how much two runs of the same model agree, since no two models can be expected to agree more than that:
+
+::: {.test #q-one-space-1}
+**QUESTION 0.1. How much do two seeds of the same model agree?**
+
+*See* @sec-one-space-floor.
+:::
+
+Then we ask whether the models of the first family, which are known to be close in theory, are close in practice once their settings are matched:
+
+::: {.test #q-one-space-2}
+**QUESTION 0.2. Under matched settings, do PPMI-SVD, SGNS and GloVe agree as much as two seeds of one model?**
+
+*See* @sec-one-space-matched.
+:::
+
+Next we ask whether the remaining disagreement is a matter of the amount of text:
+
+::: {.test #q-one-space-3}
+**QUESTION 0.3. Does the gap between models shrink with more text?**
+
+*See* @sec-one-space-text.
+:::
+
+Each of the other families becomes the first one in some limit, so we ask how far each is from that limit at its usual setting:
+
+::: {.test #q-one-space-4}
+**QUESTION 0.4. Does each family move toward co-occurrence factorization as it approaches its limit, and how far is it at its usual setting?**
+
+*See* @sec-one-space-limits.
+:::
+
+Finally, we look where a family should differ in kind, not in degree:
+
+::: {.test #q-one-space-5}
+**QUESTION 0.5. Where, if anywhere, does a family build a space that the others cannot?**
+
+*See* @sec-one-space-kind.
+:::
+
+Put simply, we ask: *do the families of static word embeddings build one space or many?*
+
+## How to Compare Two Spaces {#sec-one-space-measures}
+*To be written. Measures that do not depend on coordinates.*
+
+## Two Seeds of One Model {#sec-one-space-floor}
+*To be written. Answers [Question 0.1](#q-one-space-1). A first run exists (@sec-arr-variation).*
+
+## One Family, Matched Settings {#sec-one-space-matched}
+*To be written. Answers [Question 0.2](#q-one-space-2).*
+
+## More Text {#sec-one-space-text}
+*To be written. Answers [Question 0.3](#q-one-space-3).*
+
+## Families That Reduce to the First {#sec-one-space-limits}
+*To be written. Answers [Question 0.4](#q-one-space-4).*
+
+## Where a Family Differs in Kind {#sec-one-space-kind}
+*To be written. Answers [Question 0.5](#q-one-space-5).*
+
+## One Space or Many {#sec-one-space-answer}
+*To be written. What follows for the chapters of Part I.*
+
+## Exercises {#sec-one-space-exercises}
+
+## Further Reading {.unnumbered}

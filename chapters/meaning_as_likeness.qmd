@@ -4,7 +4,7 @@ status: provisional
 
 # Meaning as Likeness {#sec-ch-meaning-as-likeness}
 
-The last chapter showed a table of one-hot symbols in which every pair of words is equally far apart, so that no pair is nearer than another, and Rice's theorem put exact meaning out of reach. What is left is a graded nearness, which is what learned embedding spaces provide. This chapter opens Part I, the Ultimate Librarian, whose question is whether a computer can store and search knowledge by meaning, and asks its first question: what can a distance between static vectors say about likeness of meaning between words?
+The first chapter showed a table of one-hot symbols in which every pair of words is equally far apart, so that no pair is nearer than another, and Rice's theorem put exact meaning out of reach. What is left is a graded nearness, which is what learned embedding spaces provide. This chapter opens Part I, the Ultimate Librarian, whose question is whether a computer can store and search knowledge by meaning, and asks its first question: what can a distance between static vectors say about likeness of meaning between words?
 
 Since a symbol has no interior to read such likeness from, we must look instead at its relations with other symbols. `dawn` and `dusk` are likely to keep different company, while `sunrise`, `morning` and `early` should appear close to each other. A word can be known by the company it keeps. Words that keep similar company tend to have similar meanings, an idea that linguists call the *distributional hypothesis* [@harris1954distributional; @firth1957synopsis], and the company of a word is something we can count in a large body of text.
 
