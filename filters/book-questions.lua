@@ -62,6 +62,8 @@ local function is_html()  return FORMAT:match("html") ~= nil end
 local chapter_num = {}     -- stem -> chapter number
 local chapter_title = {}   -- stem -> chapter title
 local title_to_stem = {}    -- normalized chapter title -> stem
+local test_prefix = {}      -- prefix of the test ids (q-<prefix>-<i>) -> stem
+local prefixes_of = {}      -- stem -> set of the test prefixes it uses
 
 local fixed_chapter = false  -- true when the file name identifies the chapter
 local current_chapter = nil  -- stem of the chapter being walked
@@ -141,6 +143,15 @@ local function load_registry()
         chapter_num[stem] = n
         chapter_title[stem] = title or stem
         title_to_stem[normalize(title or stem)] = stem
+        -- Prefixes of the chapter's tests (::: {.test #q-<prefix>-<i>}).
+        local text = read_file(root .. "/" .. path) or ""
+        for prefix in text:gmatch("{%.test%s+#q%-([%w%-]-)%-%d+[%s}]") do
+          -- The first chapter in book order owns a prefix for links from
+          -- elsewhere; a chapter that uses the prefix itself numbers its own.
+          test_prefix[prefix] = test_prefix[prefix] or stem
+          prefixes_of[stem] = prefixes_of[stem] or {}
+          prefixes_of[stem][prefix] = true
+        end
       end
     end
   end
@@ -341,7 +352,96 @@ local function handle_solution(el)
   return out
 end
 
+-- Chapter tests ----------------------------------------------------------------
+--
+-- Markup
+--   ::: {.test #q-<prefix>-<i>}
+--   **QUESTION. Title?** Text.
+--   :::
+--
+--   ::: {.test-answer #a-<prefix>-<i>}
+--   **ANSWER QUESTION. Title?** Text.
+--   :::
+--
+--   ::: {.test-answer #a-<prefix>}           (the question of the whole chapter)
+--   **ANSWER QUESTION. Title?** Text.
+--   :::
+--
+-- The filter writes the number: QUESTION N.i and ANSWER QUESTION N.i, with N the
+-- number of the chapter and i the number at the end of the id, and N alone for
+-- an answer without a number. A number already written after QUESTION (such as
+-- "QUESTION 1.1.") is replaced. A link `[](#q-<prefix>-<i>)` or
+-- `[](#a-<prefix>-<i>)` gets the text "Question N.i", and so does a link whose
+-- text is already "Question <number>"; other link texts are kept.
+
+local function test_number(id, kind)
+  local prefix, num = id:match("^" .. kind .. "%-([%w%-]-)%-(%d+)$")
+  if not prefix then
+    prefix = id:match("^" .. kind .. "%-([%w%-]+)$")
+  end
+  if not prefix then return nil end
+  local stem = test_prefix[prefix] or current_chapter
+  if current_chapter and prefixes_of[current_chapter]
+      and prefixes_of[current_chapter][prefix] then
+    stem = current_chapter
+  end
+  local chap_n = stem and chapter_num[stem]
+  if not chap_n then return nil end
+  return num and (chap_n .. "." .. num) or tostring(chap_n), stem
+end
+
+-- Rewrites the label at the start of the first Strong of the block.
+local function relabel(el, label)
+  local first = el.content[1]
+  if not first or (first.t ~= "Para" and first.t ~= "Plain") then return end
+  local strong = first.content[1]
+  if not strong or strong.t ~= "Strong" then return end
+  local inl = strong.content
+  -- Find the Str "QUESTION" (or "QUESTION.") within the first three inlines.
+  local k = nil
+  for i = 1, math.min(#inl, 3) do
+    if inl[i].t == "Str" and inl[i].text:match("^QUESTION%.?$") then k = i; break end
+  end
+  if not k then return end
+  local out = pandoc.List()
+  for i = 1, k - 1 do out:insert(inl[i]) end
+  out:insert(pandoc.Str("QUESTION"))
+  out:insert(pandoc.Space())
+  out:insert(pandoc.Str(label .. "."))
+  local j = k + 1
+  -- Drop a number written by hand ("1.1.") after "QUESTION".
+  if not inl[k].text:match("%.$") and inl[j] and inl[j].t == "Space"
+      and inl[j + 1] and inl[j + 1].t == "Str" and inl[j + 1].text:match("^[%d%.]+$") then
+    j = j + 2
+  end
+  for i = j, #inl do out:insert(inl[i]) end
+  strong.content = out
+end
+
+local function handle_test(el, kind)
+  local label = test_number(el.identifier, kind)
+  if label then relabel(el, label) end
+  return el
+end
+
+local function test_link(el)
+  local id, tag = el.target:match("^#(([qa])%-[%w%-]+)$")
+  if not id then return nil end
+  local label, stem = test_number(id, tag)
+  if not label then return nil end
+  local text = pandoc.utils.stringify(el.content)
+  if #el.content == 0 or text:match("^Question%s+[%d%.]+$") then
+    el.content = { pandoc.Str("Question\u{00A0}" .. label) }
+  end
+  if is_html() and stem ~= current_chapter then
+    el.target = href_to(stem, id)
+  end
+  return el
+end
+
 local function Div(el)
+  if el.classes:includes("test") then return handle_test(el, "q") end
+  if el.classes:includes("test-answer") then return handle_test(el, "a") end
   if el.classes:includes("questions") then return handle_questions(el) end
   if el.classes:includes("answers") then
     -- Authored blocks carry this class (generated items use `answer`).
@@ -361,7 +461,7 @@ local function Link(el)
   if not kind then
     kind, stem, num = el.target:match("^#(sol)%-([%w_]+)%-(%d+)$")
   end
-  if not kind then return nil end
+  if not kind or not chapter_num[stem] then return test_link(el) end
   -- Other ids (such as the #q-likeness-1 of the tests) are not exercises.
   if not chapter_num[stem] then return nil end
   if kind == "q" then

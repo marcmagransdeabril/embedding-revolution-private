@@ -22,7 +22,7 @@ In this chapter we compare the families of static word embeddings: one fixed rep
 Each family meets the first one in a limit, which is a matter of theory and not of experiment: SGNS factorizes a shifted PMI matrix at its optimum, random indexing is a random projection of the count matrix, the neural language model with a linear layer and tied positions is a bag-of-words predictor, Poincaré GloVe at zero curvature is GloVe, and Word2Gauss with the same spherical covariance for every word scores by a dot product. These limits are stated once, before the experiments (@sec-one-space-theory). What theory does not say is how far each family is from its limit at the settings it is normally trained with, and that is what the chapter measures, in four steps. First, before any statistic, we look at the neighbours that each family gives to the same words:
 
 ::: {.test #q-one-space-1}
-**QUESTION 0.1. Do the neighbours of random words look alike across families?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and do the families give the same neighbours?
+**QUESTION. Do the neighbours of random words look alike across families?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and do the families give the same neighbours?
 
 *See* @sec-one-space-gallery.
 :::
@@ -30,7 +30,7 @@ Each family meets the first one in a limit, which is a matter of theory and not 
 Two spaces of different models can only be expected to agree as much as two runs of the same model agree with each other, so the second step measures that ceiling:
 
 ::: {.test #q-one-space-2}
-**QUESTION 0.2. How much do two seeds of one model agree?** Agreement is the overlap of the five nearest neighbours of every word, by frequency band, and the Spearman correlation of the cosines of random pairs, two measures that do not depend on the coordinates. How high is it for each family, and how does it change with frequency?
+**QUESTION. How much do two seeds of one model agree?** Agreement is the overlap of the five nearest neighbours of every word, by frequency band, and the Spearman correlation of the cosines of random pairs, two measures that do not depend on the coordinates. How high is it for each family, and how does it change with frequency?
 
 *See* @sec-one-space-floor.
 :::
@@ -38,7 +38,7 @@ Two spaces of different models can only be expected to agree as much as two runs
 A gap between two families may come from settings that have nothing to do with what makes the family different. The third step matches the settings that all families share and moves the setting that is proper to each family toward its limit:
 
 ::: {.test #q-one-space-3}
-**QUESTION 0.3. Are the differences between families a matter of settings?** With the shared settings matched (vocabulary, window, dimension, subsampling, smoothing of the context distribution, epochs), does each family agree with co-occurrence factorization as much as two seeds agree? And as the setting proper to each family moves toward its limit (PMI weighting of the counts, linear layer and tied positions, curvature, spread of the covariance), does the agreement reach the seed ceiling, and at which point of the path?
+**QUESTION. Are the differences between families a matter of settings?** With the shared settings matched (vocabulary, window, dimension, subsampling, smoothing of the context distribution, epochs), does each family agree with co-occurrence factorization as much as two seeds agree? And as the setting proper to each family moves toward its limit (PMI weighting of the counts, linear layer and tied positions, curvature, spread of the covariance), does the agreement reach the seed ceiling, and at which point of the path?
 
 *See* @sec-one-space-matched.
 :::
@@ -46,7 +46,7 @@ A gap between two families may come from settings that have nothing to do with w
 A gap that remains may be the text and not the model, so the last step changes only the amount of text:
 
 ::: {.test #q-one-space-4}
-**QUESTION 0.4. Does the gap between families shrink with more text?** On nested prefixes of the text, with the vocabulary and the pairs fixed, does the agreement between families rise toward the agreement between seeds, or stop below it?
+**QUESTION. Does the gap between families shrink with more text?** On nested prefixes of the text, with the vocabulary and the pairs fixed, does the agreement between families rise toward the agreement between seeds, or stop below it?
 
 *See* @sec-one-space-text.
 :::
@@ -59,48 +59,48 @@ Put simply, we ask: *do the families of static word embeddings build one space o
 
 ## A Gallery Across Families {#sec-one-space-gallery .idea}
 
-In this section we aim to answer [Question 0.1](#q-one-space-1).
+In this section we aim to answer [](#q-one-space-1).
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-1}
-**ANSWER QUESTION 0.1. Do the neighbours of random words look alike across families?** *To be answered.*
+**ANSWER QUESTION. Do the neighbours of random words look alike across families?** *To be answered.*
 :::
 
 ## Two Seeds of One Model {#sec-one-space-floor .idea}
 
-In this section we aim to answer [Question 0.2](#q-one-space-2). A first run for PPMI-SVD, SGNS and GloVe is in @sec-arr-variation.
+In this section we aim to answer [](#q-one-space-2). A first run for PPMI-SVD, SGNS and GloVe is in @sec-arr-variation.
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-2}
-**ANSWER QUESTION 0.2. How much do two seeds of one model agree?** *To be answered.*
+**ANSWER QUESTION. How much do two seeds of one model agree?** *To be answered.*
 :::
 
 ## Matched Settings and the Path to the Limit {#sec-one-space-matched .idea}
 
-In this section we aim to answer [Question 0.3](#q-one-space-3).
+In this section we aim to answer [](#q-one-space-3).
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-3}
-**ANSWER QUESTION 0.3. Are the differences between families a matter of settings?** *To be answered.*
+**ANSWER QUESTION. Are the differences between families a matter of settings?** *To be answered.*
 :::
 
 ## More Text {#sec-one-space-text .idea}
 
-In this section we aim to answer [Question 0.4](#q-one-space-4).
+In this section we aim to answer [](#q-one-space-4).
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-4}
-**ANSWER QUESTION 0.4. Does the gap between families shrink with more text?** *To be answered.*
+**ANSWER QUESTION. Does the gap between families shrink with more text?** *To be answered.*
 :::
 
 ## One Space or Many? {#sec-one-space-answer .idea}
 
 ::: {.test-answer #a-one-space}
-**ANSWER QUESTION 0. Do the families of static word embeddings build one space or many?** *To be answered.*
+**ANSWER QUESTION. Do the families of static word embeddings build one space or many?** *To be answered.*
 :::
 
 *To be written. What follows for the chapters of Part I: whether a property read from one family speaks for the others, and which family each later chapter should bring in where it could give a different answer, such as hierarchy and asymmetry in @sec-ch-meaning-as-region.*
