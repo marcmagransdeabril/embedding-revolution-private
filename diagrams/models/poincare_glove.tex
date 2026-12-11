@@ -1,0 +1,18 @@
+\documentclass[border=4pt]{standalone}
+\input{../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \draw[basis1!60, fill=lightfill] (0,0) circle (2.2);
+  \node[annotation] at (0,-2.55) {Poincar\'e ball};
+  \fill (-0.2,0.3) circle (2pt) coordinate (a) node[above left] {$\mathbf{w}_i$};
+  \fill (0.6,-0.4) circle (2pt) coordinate (b) node[below right] {$\tilde{\mathbf{w}}_j$};
+  \fill (1.75,1.0) circle (2pt) coordinate (c);
+  \fill (1.55,1.35) circle (2pt) coordinate (d);
+  \draw[highlight, thick] (a) to[bend left=10] (b);
+  \draw[aux, dashed] (c) -- (d);
+  \node[annotation, align=center] at (-4.6,0) {same Euclidean gap,\\longer hyperbolic\\distance near the rim};
+  \node[draw=highlight, fill=highlight!20, rounded corners=3pt, align=center] (J) at (8.6,0) {$f(X_{ij})\,\big(-h(d_{\mathbb{H}}(\mathbf{w}_i,\tilde{\mathbf{w}}_j))+b_i+\tilde b_j-\log X_{ij}\big)^2$};
+  \draw[flow, highlight] (2.4,0) -- (J.west);
+  \node[annotation, below=3pt of J] {GloVe loss, dot product replaced by $h(d_{\mathbb{H}})$};
+\end{tikzpicture}
+\end{document}

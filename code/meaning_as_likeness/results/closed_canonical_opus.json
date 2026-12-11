@@ -1,0 +1,15 @@
+{
+ "map": {
+  "action-object": "encyclopedic",
+  "association": "encyclopedic",
+  "cognate": "cognate",
+  "collocation": "collocation",
+  "compound": "compound",
+  "gender counterpart": "gender counterpart",
+  "material": "meronym",
+  "orthographic similarity": "orthographic similarity",
+  "related chemistry terms": "encyclopedic",
+  "similar spelling": "orthographic similarity",
+  "spelling variant": "spelling variant"
+ }
+}

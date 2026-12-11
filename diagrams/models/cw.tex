@@ -1,0 +1,18 @@
+\documentclass[border=4pt]{standalone}
+\input{../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \node[draw=aux, rounded corners=3pt] (a) at (0,1.1) {the cat \textbf{sat} on mat};
+  \node[draw=aux, rounded corners=3pt] (b) at (0,-1.1) {the cat \textbf{green} on mat};
+  \node[annotation, left=4pt of a] {real};
+  \node[annotation, left=4pt of b] {corrupted};
+  \node[encoder, minimum width=2.6cm, align=center] (n1) at (4.6,1.1) {concatenate, hidden\\layer, score};
+  \node[encoder, minimum width=2.6cm, align=center] (n2) at (4.6,-1.1) {concatenate, hidden\\layer, score};
+  \draw[flow] (a) -- (n1);
+  \draw[flow] (b) -- (n2);
+  \node[annotation] at (4.6,0) {same network, same weights};
+  \node[draw=highlight, fill=highlight!20, rounded corners=3pt] (l) at (9.6,0) {$\max(0,\,1-s(x)+s(\tilde{x}))$};
+  \draw[flow, msg] (n1.east) -- (l.north west);
+  \draw[flow, highlight] (n2.east) -- (l.south west);
+\end{tikzpicture}
+\end{document}

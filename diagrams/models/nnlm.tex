@@ -1,0 +1,19 @@
+\documentclass[border=4pt]{standalone}
+\input{../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \foreach \i/\t in {0/the,1/cat,2/sat} {
+    \node[draw=aux, rounded corners=3pt, minimum width=1.2cm] (w\i) at (0,{1.6-1.6*\i}) {\t};
+    \node[encoder, minimum width=1.4cm] (e\i) at (2.2,{1.6-1.6*\i}) {$\mathbf{e}$};
+    \draw[flow] (w\i) -- (e\i);
+  }
+  \node[annotation, above=2pt of e0] {shared table};
+  \node[encoder, minimum height=3.6cm, minimum width=1.2cm, align=center] (h) at (5.2,0) {$\tanh$\\hidden};
+  \foreach \i in {0,1,2} {\draw[flow] (e\i) -- (h);}
+  \node[annotation, below=3pt of h] {concatenated vectors};
+  \node[draw=highlight, fill=highlight!20, rounded corners=3pt, align=center] (o) at (8.2,0) {softmax\\over $\mathcal{V}$};
+  \draw[flow] (h) -- (o);
+  \node[draw=aux, rounded corners=3pt] (y) at (11.0,0) {next word: \emph{on}};
+  \draw[flow] (o) -- (y);
+\end{tikzpicture}
+\end{document}

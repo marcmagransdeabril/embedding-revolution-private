@@ -27,7 +27,7 @@ class OllamaRater:
 
     def _generate(self, text: str, think: bool) -> dict:
         body = {"model": self.model, "prompt": text, "think": think, "stream": False,
-                "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": THINK_LIMIT + 4096, "num_predict": THINK_LIMIT}}
+                "options": {"temperature": self.temperature, "seed": self.seed, "num_ctx": THINK_LIMIT + 4096 if think else 4096, "num_predict": THINK_LIMIT}}  # a smaller context is less memory
         request = urllib.request.Request(self.url, json.dumps(body).encode(), {"Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:

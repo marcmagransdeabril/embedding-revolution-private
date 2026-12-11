@@ -126,85 +126,102 @@ All six models above map a word to one point of a Euclidean space and are traine
 
 Of these, the contextual family is the one that breaks the assumption of one vector per word, and is the subject of its own chapter. The sentence encoders differ from SGNS in what supervises them and in how the push apart is done, as their sections describe (@sec-zoo-sbert, @sec-zoo-simcse).
 
-The families that keep one representation per word type and are trained on text are compared with the six models above in @sec-ch-one-space-or-many, and are described in the next six sections: random indexing, the neural language models of Collobert and Weston and of Bengio and colleagues, Poincaré GloVe, Word2Gauss and distilled static vectors.
+The families that keep one representation per word type and are trained on text are compared in @sec-ch-one-space-or-many and described next: random indexing, C&W, NNLM, Poincaré GloVe, Word2Gauss and Model2Vec.
 
 {{< pagebreak >}}
 
 ## Random Indexing: Adding Up Random Vectors {#sec-zoo-ri}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+Random indexing keeps the count matrix of PPMI-SVD (@sec-zoo-ppmi-svd) but replaces the decomposition by a random projection [@kanerva2000random; @sahlgren2005introduction]. Nothing is optimized and the text is read once.
 
-- *Where it comes from:* [@kanerva2000random; @sahlgren2005introduction].
-- *What it takes:* a text and a window, in one pass.
-- *What it optimizes:* nothing. Each word gets a fixed sparse random index vector, and the vector of a word is the sum of the index vectors of the words in its contexts, a random projection of the count matrix.
-- *What it outputs, and how it is set up in this book:* one high-dimensional vector per word; the set-up is fixed in @sec-ch-one-space-or-many.
+Each word $j$ receives a fixed index vector $\mathbf{r}_j \in \mathbb{R}^d$, sparse and random, with a few entries $+1$ or $-1$ and the rest zero. For each occurrence of a word $i$, the index vectors of the words in its window are added to its vector:
+$$
+\mathbf{e}_i = \sum_j C_{ij}\, \mathbf{r}_j, \qquad \text{that is,} \quad \mathbf{E} = \mathbf{C}\mathbf{R},
+$$
+where $C_{ij}$ counts how often $j$ occurs near $i$ and the rows of $\mathbf{R}$ are the $\mathbf{r}_j$. By the Johnson-Lindenstrauss lemma, inner products are kept up to an error of order $1/\sqrt{d}$ (@sec-one-space-theory).
 
-*Diagram: planned.*
+The output is one vector per word. The only choices are $d$, the sparsity and the window; the set-up is fixed in @sec-ch-one-space-or-many.
+
+![Random indexing. The vector of a word is the sum of the fixed random vectors of the words around it.](../diagrams/models/ri.pdf){#fig-zoo-ri width=80%}
 
 {{< pagebreak >}}
 
 ## C&W: The Ranking Language Model of Collobert and Weston {#sec-zoo-cw}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+Collobert and Weston train a network to tell a real window of text from a corrupted one [@collobert2008unified]. The window keeps its word order, and the score goes through a non-linear layer.
 
-- *Where it comes from:* [@collobert2008unified].
-- *What it takes:* windows of text in order, and the same windows with the centre word replaced by a random word.
-- *What it optimizes:* a ranking loss that scores the real window above the corrupted one, through the concatenated word vectors and a non-linear hidden layer.
-- *What it outputs, and how it is set up in this book:* the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+For a window $x$ of $n$ words, the vectors of its words are concatenated and a network gives a score $s(x)$. The corrupted window $\tilde{x}$ replaces the centre word by a random one, and a ranking loss asks for a margin of 1 between the two:
+$$
+\max\big(0,\; 1 - s(x) + s(\tilde{x})\big).
+$$
+The same network and the same table of vectors score both windows. Unlike SGNS (@sec-zoo-sgns), the vector of a word is used for the position it has in the window, and the negative is a whole corrupted window, not a context word.
 
-*Diagram: planned.*
+The output is the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+
+![C&W. The network scores a real window above the same window with a random centre word.](../diagrams/models/cw.pdf){#fig-zoo-cw width=90%}
 
 {{< pagebreak >}}
 
 ## NNLM: The Neural Probabilistic Language Model {#sec-zoo-nnlm}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+The neural probabilistic language model of Bengio and colleagues predicts a word from the $n-1$ words before it [@bengio2003neural]. It is the first model of the zoo to learn word vectors as a by-product of language modelling.
 
-- *Where it comes from:* [@bengio2003neural].
-- *What it takes:* the $n-1$ words before a word, in order.
-- *What it optimizes:* the cross-entropy of the next word under a softmax, from the concatenated vectors of the previous words through a $\tanh$ hidden layer.
-- *What it outputs, and how it is set up in this book:* the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+The vectors of the $n-1$ previous words are looked up in a shared table and concatenated into $\mathbf{x}$. A hidden layer with a $\tanh$ non-linearity and a softmax over the vocabulary give the probability of the next word:
+$$
+P(w_t \mid w_{t-n+1}, \dots, w_{t-1}) = \mathrm{softmax}\big(\mathbf{b} + \mathbf{W}\mathbf{x} + \mathbf{U}\tanh(\mathbf{d} + \mathbf{H}\mathbf{x})\big)_{w_t}.
+$$
+The loss is the cross-entropy of the word that follows. The softmax over the whole vocabulary makes it the costly model of the zoo, which is what negative sampling later removed. The context is one-sided and ordered, unlike the window of SGNS.
 
-*Diagram: planned.*
+The output is the table of word vectors; the set-up is fixed in @sec-ch-one-space-or-many.
+
+![NNLM. The vectors of the previous words are concatenated, pass through a hidden layer, and a softmax predicts the next word.](../diagrams/models/nnlm.pdf){#fig-zoo-nnlm width=90%}
 
 {{< pagebreak >}}
 
 ## Poincaré GloVe: Fitting the Counts in Hyperbolic Space {#sec-zoo-poincare-glove}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+Poincaré GloVe is GloVe (@sec-zoo-glove) with the points placed in a hyperbolic space [@tifrea2019poincare]. It differs from the Poincaré embeddings of @sec-zoo-poincare, which are trained on a hierarchy and not on text.
 
-- *Where it comes from:* [@tifrea2019poincare]. It differs from the Poincaré embeddings of @sec-zoo-poincare, which are trained on a hierarchy and not on text.
-- *What it takes:* the co-occurrence counts of GloVe (@sec-zoo-glove).
-- *What it optimizes:* the weighted least squares of GloVe, with the dot product replaced by a function of the hyperbolic distance, by Riemannian gradient descent.
-- *What it outputs, and how it is set up in this book:* one point in the Poincaré ball per word; the set-up is fixed in @sec-ch-one-space-or-many.
+The points live in the Poincaré ball, where the distance is
+$$
+d_{\mathbb{H}}(\mathbf{x}, \mathbf{y}) = \operatorname{arcosh}\!\Big(1 + \frac{2\lVert \mathbf{x} - \mathbf{y} \rVert^2}{(1 - \lVert \mathbf{x} \rVert^2)(1 - \lVert \mathbf{y} \rVert^2)}\Big).
+$$
+Near the boundary, a small Euclidean step is a long hyperbolic one, so there is room for many distant leaves, as in a tree. The loss is that of GloVe with the dot product replaced by a function $h$ of the distance:
+$$
+\sum_{i,j} f(X_{ij}) \left( -h\big(d_{\mathbb{H}}(\mathbf{w}_i, \tilde{\mathbf{w}}_j)\big) + b_i + \tilde{b}_j - \log X_{ij} \right)^2,
+$$
+minimized by Riemannian gradient descent. For $h(x) = x^2/2$ and a curvature going to zero it recovers the Euclidean model (@sec-one-space-theory).
 
-*Diagram: planned.*
+The output is one point of the ball per word; the set-up is fixed in @sec-ch-one-space-or-many.
+
+![Poincaré GloVe. The GloVe fit is made on a hyperbolic distance, which grows near the boundary of the ball.](../diagrams/models/poincare_glove.pdf){#fig-zoo-poincare-glove width=90%}
 
 {{< pagebreak >}}
 
 ## Word2Gauss: Words as Gaussian Distributions {#sec-zoo-word2gauss}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+Word2Gauss gives each word a Gaussian distribution instead of a point, so that a word has an extent [@vilnis2015word]. It is trained on the word and context pairs of SGNS (@sec-zoo-sgns).
 
-- *Where it comes from:* [@vilnis2015word].
-- *What it takes:* word and context pairs, as SGNS (@sec-zoo-sgns).
-- *What it optimizes:* a margin loss that scores a real pair above a noise pair, by the expected likelihood kernel (symmetric) or the KL divergence (asymmetric) between the Gaussians of the two words.
-- *What it outputs, and how it is set up in this book:* a mean and a diagonal or spherical covariance per word; the set-up is fixed in @sec-ch-one-space-or-many.
+A word $i$ is $\mathcal{N}(\boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i)$, with a diagonal or spherical covariance. Two energies compare words. The symmetric one is the log of the expected likelihood kernel, $E(i, j) = \log \mathcal{N}(\boldsymbol{\mu}_i - \boldsymbol{\mu}_j;\, 0,\, \boldsymbol{\Sigma}_i + \boldsymbol{\Sigma}_j)$. The asymmetric one is $-\mathrm{KL}(\mathcal{N}_j \,\|\, \mathcal{N}_i)$, high when the distribution of $j$ lies inside that of $i$, so a wide word such as *animal* can contain a narrow one such as *cat* and not the reverse. The loss is a margin against a noise context $c'$:
+$$
+\max\big(0,\; m - E(w, c) + E(w, c')\big).
+$$
 
-*Diagram: planned.*
+The output is a mean and a covariance per word; the set-up is fixed in @sec-ch-one-space-or-many.
+
+![Word2Gauss. A general word is a wide distribution that covers the narrow ones of its specific words.](../diagrams/models/word2gauss.pdf){#fig-zoo-word2gauss width=90%}
 
 {{< pagebreak >}}
 
 ## Model2Vec: Static Vectors Distilled From a Sentence Encoder {#sec-zoo-model2vec}
 
-*Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
+Model2Vec turns a trained sentence encoder into a table of static vectors. Source to be added.
 
-- *Where it comes from:* source to be added.
-- *What it takes:* a trained sentence encoder (the teacher) and a vocabulary.
-- *What it optimizes:* nothing on the text of this book. Each word is passed through the teacher alone, and the outputs are reduced in dimension and weighted.
-- *What it outputs, and how it is set up in this book:* one vector per word. The teacher was trained on other text, so it is reported apart from the families trained on the text of this book.
+Each word of the vocabulary is passed through the encoder alone, the outputs are reduced in dimension, and the words are weighted, for instance by their frequency. At use time a text is represented from the table, without running the encoder.
 
-*Diagram: planned.*
+Nothing is optimized on the text of this book. The signal is the teacher, trained on other text, so these vectors are reported apart from the families trained on the text of this book. The output is one vector per word.
+
+![Model2Vec. Each word goes through a frozen teacher alone, and the result is reduced and weighted into a lookup table.](../diagrams/models/model2vec.pdf){#fig-zoo-model2vec width=90%}
 
 {{< pagebreak >}}
 

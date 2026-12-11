@@ -1,0 +1,14 @@
+\documentclass[border=4pt]{standalone}
+\input{../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  \node[draw=aux, rounded corners=3pt] (t) at (0,0) {\texttt{... the cat sat on ...}};
+  \node[annotation, above=1pt of t] {window around \emph{sat}};
+  \node[draw=basis1!60, fill=lightfill, rounded corners=3pt, align=center] (r) at (5.2,0) {fixed sparse random\\index vectors $\mathbf{r}_{\text{the}},\mathbf{r}_{\text{cat}},\mathbf{r}_{\text{on}}$};
+  \node[draw=highlight, fill=highlight!20, rounded corners=3pt] (s) at (5.2,-2) {$\mathbf{e}_{\text{sat}} \mathrel{+}= \mathbf{r}_{\text{the}}+\mathbf{r}_{\text{cat}}+\mathbf{r}_{\text{on}}$};
+  \draw[flow] (t) -- (r);
+  \draw[flow] (r) -- (s);
+  
+  \node[annotation, align=center] at (5.2,-3.1) {one pass, nothing learned; $\mathbf{E}=\mathbf{C}\mathbf{R}$, the counts times a random matrix};
+\end{tikzpicture}
+\end{document}
