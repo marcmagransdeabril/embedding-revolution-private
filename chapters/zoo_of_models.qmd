@@ -12,7 +12,7 @@ The chapters name the technologies that build a space of meaning (PPMI-SVD, SGNS
 
 Latent semantic analysis took the singular value decomposition of a term-by-document count matrix to find a few dimensions that keep most of its structure [@deerwester1990indexing]. Replacing the counts by the pointwise mutual information (PMI) of two words, the logarithm of how much more often they occur together than independence predicts [@church1990word], and keeping only its positive part (PPMI), gives the matrix that is reduced here. Reducing it with an exponent on the singular values is the variant studied by Levy and colleagues [@levy2015improving].
 
-Let $\mathbf{M}$ be the $|\mathcal{V}| \times |\mathcal{V}|$ matrix with $M_{ij} = \max(0, \mathrm{PMI}(i, j))$. Where PMI is the pointwise mutual information of words $i$ and $j$, $\mathrm{PMI}(i, j) = \log \frac{P(i, j)}{P(i) P(j)}$.
+Let $\mathbf{M}$ be the $|\mathcal{V}| \times |\mathcal{V}|$ matrix with $M_{ij} = \max(0, \mathrm{PMI}(i, j))$. Here $\mathrm{PMI}(i, j) = \log \frac{P(i, j)}{P(i) P(j)}$.
 
 The truncated singular value decomposition $\mathbf{M} \approx \mathbf{U}_d \mathbf{\Sigma}_d \mathbf{V}_d^\top$ is the rank-$d$ matrix closest to $\mathbf{M}$ in the Frobenius norm, the square root of the sum of the squares of all the entries, $\lVert \mathbf{A} \rVert_F = \sqrt{\sum_{ij} A_{ij}^2}$, so that the distance between two matrices is the length of their difference when each is read as one long vector [@eckart1936approximation]. Nothing is trained by gradient descent; the criterion is the best low-rank approximation, and it has a closed form.
 
@@ -67,7 +67,7 @@ The output is one vector of dimension $d$ per word, the row of $\mathbf{U}_d \ma
 
 ## CBOW: Continuous Bag of Words {#sec-zoo-cbow}
 
-The continuous bag of words (CBOW) is the second model of the paper that proposed skip-gram [@mikolov2013efficient]. It reverses the direction of the prediction: the centre word is predicted from its context, and not the context from the centre word. The loss is the one of SGNS, with negative sampling, or the softmax over the vocabulary in the first formulation.
+The continuous bag of words (CBOW) is the second model of the paper that proposed skip-gram [@mikolov2013efficient]. It reverses the direction of the prediction. The centre word is predicted from its context, and not the context from the centre word. The loss is the one of SGNS, with negative sampling, or the softmax over the vocabulary in the first formulation.
 
 For a centre word $c$ and the context words $w_1, \dots, w_m$ inside the window, the context is summarized by the mean of their vectors,
 $$
@@ -93,7 +93,7 @@ The output is the table of the vectors of the n-grams. A vector for any string c
 
 {{< pagebreak >}}
 
-## Are They Fundamentally Different?
+## Are They Fundamentally Different? {#sec-zoo-different}
 
 Not in what is optimized, but in two choices: what counts as context and what a word vector is.
 
@@ -108,7 +108,7 @@ Not in what is optimized, but in two choices: what counts as context and what a 
 
 : The models of this appendix. {#tbl-zoo-summary}
 
-They fall in two families. Counting and decomposing (LSA, LSI and PPMI-SVD) has a closed form, and prediction (SGNS, CBOW and fastText) is trained by gradient descent. For SGNS it is known that the second family reaches the first at the optimum, a factorization of shifted PMI [@levy2014neural]. LSA and PPMI-SVD differ only in the matrix, and CBOW and fastText change the direction of prediction and the parametrization of the vector without changing the loss. SGNS and CBOW are contrastive in the loose sense: the noise words of negative sampling are pushed away from the word, as a simplification of noise-contrastive estimation. What they push apart is a random draw from the unigram distribution, on unnormalized dot products, so the pairs that end up far are those that the text never put together, and not pairs chosen as unlike. The clipping at zero of PPMI throws away the pairs that occur less than chance, and GloVe has no negatives at all, only the weighted fit of the counts.
+They fall in two families. Counting and decomposing (LSA, LSI and PPMI-SVD) has a closed form, and prediction (SGNS, CBOW and fastText) is trained by gradient descent. For SGNS it is known that the second family reaches the first at the optimum, a factorization of shifted PMI [@levy2014neural]. LSA and PPMI-SVD differ only in the matrix, and CBOW and fastText change the direction of prediction and the parametrization of the vector without changing the loss. SGNS and CBOW are contrastive in the loose sense. The noise words of negative sampling are pushed away from the word, as a simplification of noise-contrastive estimation. What they push apart is a random draw from the unigram distribution, on unnormalized dot products, so the pairs that end up far are those that the text never put together, and not pairs chosen as unlike. The clipping at zero of PPMI throws away the pairs that occur less than chance, and GloVe has no negatives at all, only the weighted fit of the counts.
 
 {{< pagebreak >}}
 
@@ -264,13 +264,13 @@ The output is one vector per sentence, taken from the encoder. Two things differ
 
 {{< pagebreak >}}
 
-## Poincare Embeddings: Hierarchies in Hyperbolic Space {#sec-zoo-poincare}
+## Poincaré Embeddings: Hierarchies in Hyperbolic Space {#sec-zoo-poincare}
 
 *Stub. Plan in four lines; the text, the formulas and the sources are to be written with the chapter that uses this model.*
 
 - *Where it comes from:* [@nickel2017poincare].
 - *What it takes:* a hierarchy such as the WordNet noun tree.
-- *What it optimizes:* a distance in the Poincare ball that puts a parent near the centre and its children towards the boundary, against sampled non-children.
+- *What it optimizes:* a distance in the Poincaré ball that puts a parent near the centre and its children towards the boundary, against sampled non-children.
 - *What it outputs, and how it is set up in this book:* one point in the ball per node; the set-up is fixed when the chapter that uses it is written.
 
 *Diagram: planned.*
@@ -420,4 +420,4 @@ $$
 \ell_{w,c} = -\ln \sigma(\lambda_c) - \sum_{i=1}^{k} \ln\bigl(1 - \sigma(\lambda_{c'_i})\bigr), \qquad \lambda_c = s_c - \ln\bigl(k P_n(c)\bigr),
 $$
 
-which touches $k+1$ vectors whatever the size of the vocabulary [@gutmann2010noise]. Skip-gram with negative sampling therefore factorizes the PMI matrix shifted by $\log k$ [@levy2014neural, p. 4], and the three losses meet again at a shift of the same matrix. For pairs of anything with no vocabulary, such as an image and its caption, InfoNCE takes $k+1$ matched pairs in a batch and classifies, for each anchor $x_i$, which of the $k+1$ candidates is its positive, with the loss $\ell_k = \frac{1}{k+1}\sum_i \bigl(-s_{ii} + \ln \sum_j e^{s_{ij}}\bigr)$ and scores $s_{ij}$ the dot products of unit vectors divided by a temperature. Its minimizer is $s_{ij} = \ln \frac{P(y_j \mid x_i)}{P(y_j)} + a(x_i)$, the log-ratio of the pair against independence [@oord2018representation], and the information it can certify is at most $\log_2(k+1)$ bits. What follows from the three is an expectation about words. All of them reward co-occurrence, which is neither similarity nor relatedness, so their cosines should agree with each other more than any of them agrees with a judge. They differ in cost (the memory and time of a step) and in what they do where the text is silent, and not in the object they approximate.
+which touches $k+1$ vectors whatever the size of the vocabulary [@gutmann2010noise]. Skip-gram with negative sampling therefore factorizes the PMI matrix shifted by $\log k$ [@levy2014neural], and the three losses meet again at a shift of the same matrix. For pairs of anything with no vocabulary, such as an image and its caption, InfoNCE takes $k+1$ matched pairs in a batch and classifies, for each anchor $x_i$, which of the $k+1$ candidates is its positive, with the loss $\ell_k = \frac{1}{k+1}\sum_i \bigl(-s_{ii} + \ln \sum_j e^{s_{ij}}\bigr)$ and scores $s_{ij}$ the dot products of unit vectors divided by a temperature. Its minimizer is $s_{ij} = \ln \frac{P(y_j \mid x_i)}{P(y_j)} + a(x_i)$, the log-ratio of the pair against independence [@oord2018representation], and the information it can certify is at most $\log_2(k+1)$ bits. What follows from the three is an expectation about words. All of them reward co-occurrence, which is neither similarity nor relatedness, so their cosines should agree with each other more than any of them agrees with a judge. They differ in cost (the memory and time of a step) and in what they do where the text is silent, and not in the object they approximate.

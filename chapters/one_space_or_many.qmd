@@ -34,7 +34,7 @@ The second step puts the families side by side, with the same words and the same
 ::: {.test #q-one-space-2}
 **QUESTION. Do the families build the same space, and what closes the gap when they do not?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and does the agreement between two families fall below the agreement of each with itself? With the shared settings matched (vocabulary, window, dimension, subsampling, smoothing of the context distribution, epochs) and the setting proper to each family moved toward its limit (PMI weighting of the counts, linear layer and tied positions, curvature, spread of the covariance), how much of the gap closes? On nested prefixes of the text, with the vocabulary and the pairs fixed, does the agreement rise toward the seed ceiling at the same amount of text, or stop below it, and which of the two moves closes more?
 
-*See* @sec-one-space-gallery, @sec-one-space-matched and @sec-one-space-text.
+*See* @sec-one-space-compare.
 :::
 
 Put simply, we ask: *do the families of static word embeddings build one space or many?* The next chapter starts from the answer and asks what a distance in these spaces can say about likeness of meaning.
@@ -57,7 +57,7 @@ $$
 
 a negative squared distance between the means up to a constant, and therefore a dot product once the squared norms are absorbed in biases, as for GloVe. This is a derivation from the formulas of the paper and not a result that the paper states.
 
-*The neural language models.* For the neural language model with a linear layer and tied positions as a bag-of-words predictor we have no source, and it is one of the claims that the chapter tests (@sec-one-space-matched).
+*The neural language models.* For the neural language model with a linear layer and tied positions as a bag-of-words predictor we have no source, and it is one of the claims that the chapter tests (@sec-one-space-compare).
 
 *Distilled vectors.* Distilled static vectors (Model2Vec) have no such limit, since their signal is a teacher trained on other text, and they are reported apart.
 
@@ -91,14 +91,14 @@ In this section we answer [](#q-one-space-1) for the two families that we can al
 
 *Seeds.* @fig-one-space-floor shows that the two families do not disagree with themselves by the same amount. PPMI-SVD, whose only random part is the randomized SVD, keeps 0.94 agreement over all words; SGNS keeps 0.77. Equivalently, two seeds of PPMI-SVD share 72% of the five nearest neighbours and two seeds of SGNS 41%. A model can be far from 1 with itself although the training text is the same, so a comparison between two families cannot be expected to exceed this ceiling. The ceiling rises with frequency (SGNS from 0.72 in band 0 to 0.86 in band 9), and PPMI-SVD hardly moves until the most frequent bands. The range over the three seed pairs is under 0.01 in every band, so the ceiling is reproducible, and the seed changes the neighbours without making the measure noisy.
 
-*Text.* The two halves of the text agree much less than two seeds: 0.49 for PPMI-SVD and 0.47 for SGNS, with a top-5 overlap of 18% and 16%. Whatever the family, a different piece of the text moves the ranking of the vocabulary much more than a different seed, and the two families, so different with themselves across seeds, become almost equally unstable. In both families the text moves the ranking more than the seed does (0.94 against 0.49 for PPMI-SVD, 0.77 against 0.47 for SGNS). It also depends strongly on frequency, from about 0.40 in band 0 to 0.65 in band 9 for PPMI-SVD, since a rare word has few occurrences in half of text8. A half of text8 is also half the size of the text of the seed runs, so this number mixes the content of the text and its amount. Separating them is the job of @sec-one-space-text.
+*Text.* The two halves of the text agree much less than two seeds: 0.49 for PPMI-SVD and 0.47 for SGNS, with a top-5 overlap of 18% and 16%. Whatever the family, a different piece of the text moves the ranking of the vocabulary much more than a different seed, and the two families, so different with themselves across seeds, become almost equally unstable. In both families the text moves the ranking more than the seed does (0.94 against 0.49 for PPMI-SVD, 0.77 against 0.47 for SGNS). It also depends strongly on frequency, from about 0.40 in band 0 to 0.65 in band 9 for PPMI-SVD, since a rare word has few occurrences in half of text8. A half of text8 is also half the size of the text of the seed runs, so this number mixes the content of the text and its amount. Separating them is the job of @sec-one-space-compare.
 
 *Where the runs stop agreeing.* The right panel shows that the nearest neighbour is the most stable: its log-rank moves by about 0.2 between two seeds in both families. Past the first few ranks the runs disagree more, in SGNS by about 1 in log-rank, a factor of $e$, so a neighbour at rank 40 in one seed is at rank 15 or 110 in another. Far down the ranking the difference falls again, because there is little room left to move. So a seed mostly reorders the first hundreds of neighbours, and the halves of the text reorder them more (about 1.5 to 1.9 in log-rank).
 
-*What the floor is not.* A floor close to full agreement is not evidence that the space is right, since a model that gives the same answer every time can be consistently wrong. And the seeds share the text and the loss. The floor is the part of the disagreement that two runs of the same recipe already show, and the question of the next sections is only whether the differences between families are larger than it.
+*What the floor is not.* A floor close to full agreement is not evidence that the space is right, since a model that gives the same answer every time can be consistently wrong. And the seeds share the text and the loss. The floor is the part of the disagreement that two runs of the same recipe already show, and the question of the next section is only whether the differences between families are larger than it.
 
 ::: {.test-answer #a-one-space-1}
-**ANSWER QUESTION. How much does a model disagree with itself?** In PPMI-SVD and SGNS on text8, a lot, and mostly because of the text. Two seeds agree on the ranking of the vocabulary with a correlation of log-ranks of 0.94 for PPMI-SVD and 0.77 for SGNS, and share 72% and 41% of the five nearest neighbours. Two halves of the text agree about 0.48 in both, and the agreement rises with the frequency of the word for both sources. How the part due to the text changes with the amount of text is left for @sec-one-space-text. Three seeds, two families and halves of different size from the seed runs are the limits; GloVe is left out because its runs failed (a SimLex-999 correlation of 0.09 against 0.27 for the other two), and the four other families are not yet run.
+**ANSWER QUESTION. How much does a model disagree with itself?** In PPMI-SVD and SGNS on text8, a lot, and mostly because of the text. Two seeds agree on the ranking of the vocabulary with a correlation of log-ranks of 0.94 for PPMI-SVD and 0.77 for SGNS, and share 72% and 41% of the five nearest neighbours. Two halves of the text agree about 0.48 in both, and the agreement rises with the frequency of the word for both sources. How the part due to the text changes with the amount of text is left for @sec-one-space-compare. Three seeds, two families and halves of different size from the seed runs are the limits; GloVe is left out because its runs failed (a SimLex-999 correlation of 0.09 against 0.27 for the other two), and the four other families are not yet run.
 :::
 
 ::: {.questions}
@@ -116,39 +116,25 @@ In this section we answer [](#q-one-space-1) for the two families that we can al
 
 2. Yes. The correlation is carried by the 29,000 words of the tail, which both seeds place far from the query and in a similar order. The overlap counts only the first five, and a change of order among the first dozens already removes a neighbour from them. The right panel shows it: the neighbours of the first ranks move by a factor of 1.2 to 2.8 in rank between seeds in PPMI-SVD (0.2 to 0.5 in log-rank), and a move of that size is invisible to the correlation but removes a neighbour from the top 5. The two numbers measure different parts of the ranking, which is why we report both.
 
-3. Each half has half the data of the full text, so a half-text model differs from a full-text one in size as well as in content, and a rare word loses half of its occurrences. The agreement of two halves is a floor for the text at half the size, not at full size. Disjoint pieces of the same size as the seed runs would separate them, and the larger corpus of @sec-one-space-text gives such pieces.
+3. Each half has half the data of the full text, so a half-text model differs from a full-text one in size as well as in content, and a rare word loses half of its occurrences. The agreement of two halves is a floor for the text at half the size, not at full size. Disjoint pieces of the same size as the seed runs would separate them, and the larger corpus of @sec-one-space-compare gives such pieces.
 
 4. Rank with `utils.unit` and a matrix product, as `floor.py` does in chunks, and correlate the log-ranks of the 29,999 other words. It should rise from about 0.94 in band 0 to about 0.95 in band 9 for these seeds (0.939 and 0.952 in the script), a smaller rise than for SGNS, whose seeds go from 0.72 to 0.86.
 :::
 
-## A Gallery Across Families {#sec-one-space-gallery .idea}
+## Across Families: Gallery, Settings and Text {#sec-one-space-compare .idea}
 
-In this section we aim to answer [](#q-one-space-2), with the words and the measure of @sec-one-space-floor, and the agreement of two families is read against the ceiling of the less stable of the two. Each row of neighbours shown to the reader has a control row from a second seed of the same family, so that the reader sees how much two runs of one model already differ.
+In this section we aim to answer [](#q-one-space-2), with the words and the measure of @sec-one-space-floor. The agreement of two families is read against the ceiling of the less stable of the two, at the same amount of text, so the floor is measured again at each configuration along the way: the dimension, the number of epochs and the size of the text change the seed noise, and the floor rises as the text shrinks.
+
+*The gallery.* Each row of neighbours shown to the reader has a control row from a second seed of the same family, so that the reader sees how much two runs of one model already differ.
+
+*Matched settings.* The shared settings are matched first, then the setting proper to each family moves toward its limit, and the agreement is read at each point of the path.
+
+*More text.* The runs on the nested prefixes can be the same as the runs of the sizes of the floor, so that the floor at each size is known where the gap between families is measured.
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-2}
-**ANSWER QUESTION. Do the neighbours of random words look alike across families, beyond what the seeds explain?** *To be answered.*
-:::
-
-## Matched Settings and the Path to the Limit {#sec-one-space-matched .idea}
-
-In this section we aim to answer [](#q-one-space-3). The floor is measured again at each configuration along the path, because the dimension and the number of epochs change the seed noise.
-
-*To be written.*
-
-::: {.test-answer #a-one-space-3}
-**ANSWER QUESTION. Are the differences between families a matter of settings?** *To be answered.*
-:::
-
-## More Text {#sec-one-space-text .idea}
-
-In this section we aim to answer [](#q-one-space-4). The runs on the nested prefixes can be the same as the runs of the sizes of @sec-one-space-floor, so that the floor at each size is known where the gap between families is measured: the floor is not constant, and it rises as the text shrinks, so a gap is read against the floor of its own size.
-
-*To be written.*
-
-::: {.test-answer #a-one-space-4}
-**ANSWER QUESTION. Does the gap between families shrink with more text?** *To be answered.*
+**ANSWER QUESTION. Do the families build the same space, and what closes the gap when they do not?** *To be answered.*
 :::
 
 ## One Space or Many? {#sec-one-space-answer .idea}

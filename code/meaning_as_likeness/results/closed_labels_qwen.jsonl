@@ -2539,3 +2539,13 @@
 {"id": "p0093", "ask": 2, "relations": []}
 {"id": "p0095", "ask": 2, "relations": ["inflection"]}
 {"id": "p0121", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "q0173", "ask": 2, "relations": ["antonym"]}
+{"id": "q0043", "ask": 2, "relations": []}
+{"id": "q0045", "ask": 2, "relations": []}
+{"id": "p0107", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "p0076", "ask": 2, "relations": ["antonym"]}
+{"id": "p0099", "ask": 2, "relations": ["antonym"]}
+{"id": "p0137", "ask": 2, "relations": ["derivation"]}
+{"id": "p0144", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "p0133", "ask": 2, "relations": []}
+{"id": "p0117", "ask": 2, "relations": ["encyclopedic"]}

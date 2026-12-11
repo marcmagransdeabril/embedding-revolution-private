@@ -7,3 +7,7 @@ sgns_1000k_p0_s2: 86s
 ppmi_svd_1000k_p1_s0: 8s
 sgns_1000k_p1_s0: 92s
 ppmi_svd_1000k_p1_s1: 8s
+sgns_1000k_p1_s1: 99s
+ppmi_svd_1000k_p1_s2: 6s
+sgns_1000k_p1_s2: 93s
+ppmi_svd_1000k_p2_s0: 7s
