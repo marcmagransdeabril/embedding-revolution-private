@@ -1,10 +1,11 @@
-# SKELETON: a training step of hours (about 3 h on 12 CPU cores) that keeps its spaces in `.cache/`; `make test-code` skips it, floor.py reads what it made.
+# SKELETON: a training step of hours that keeps its spaces in `.cache/`; `make test-code` skips it, floor.py reads what it made.
 """Train the spaces of the section "How Much a Model Disagrees With Itself": PPMI-SVD and SGNS ($d=100$, window 5, the settings of the
-chapter "Meaning as Likeness") on disjoint pieces of enwik9 (corpus.py), at two sizes, with several seeds on each piece.
+chapter "Meaning as Likeness") on disjoint pieces of enwik9 (corpus.py), at the sizes 1/128, 1/64, ... 1/8 of the text (1/4, 1/2 and the
+whole text need a streaming version of the training, since their pairs of words do not fit in memory), with several seeds on each piece.
 
-For each size (1,000,000 and 4,250,000 words; the text of the previous chapter, text8, has 17,000,000) there are PIECES disjoint pieces of the text, and on each
-piece SEEDS runs of each family. Two runs on the same piece differ only by the seed, and two runs on different pieces differ by the text
-(and by the seed). A space already in the cache is not trained again. Run: `python train_pieces.py [size_in_words ...]`.
+For each fraction there are min(4, divisor) disjoint pieces of the text, and on each piece 3 seeds (2 from 1/16 on, where a run takes
+longer). Two runs on the same piece differ only by the seed, and two runs on different pieces differ by the text (and by the seed). A
+space already in the cache is not trained again. Run: `python train_pieces.py [divisor ...]`, the smaller pieces first.
 """
 from __future__ import annotations
 
@@ -17,22 +18,31 @@ import corpus
 import utils
 
 DIM, WINDOW = 100, 5
-SIZES = (1_000_000, 4_250_000)
-PIECES, SEEDS = 4, 3
+DIVISORS = (128, 64, 32, 16, 8)
 OUT = corpus.CACHE / "spaces"
 
 
-def name(family: str, size: int, piece: int, seed: int) -> str:
-    return f"{family}_{size // 1000}k_p{piece}_s{seed}"
+def pieces(divisor: int) -> int:
+    return min(4, divisor)
+
+
+def seeds(divisor: int) -> int:
+    return 3 if divisor >= 32 else 2
+
+
+def name(family: str, divisor: int, piece: int, seed: int) -> str:
+    return f"{family}_1of{divisor}_p{piece}_s{seed}"
 
 
 def main() -> None:
-    sizes = [int(a) for a in sys.argv[1:]] or SIZES
+    chosen = [int(a) for a in sys.argv[1:]] or DIVISORS
     OUT.mkdir(parents=True, exist_ok=True)
     models = utils.spaces()
-    for size in sizes:
-        for piece in range(PIECES):
-            todo = [(f, s) for s in range(SEEDS) for f in ("ppmi_svd", "sgns") if not (OUT / f"{name(f, size, piece, s)}.npy").exists()]
+    for divisor in chosen:
+        size = corpus.size_of(divisor)
+        for piece in range(pieces(divisor)):
+            todo = [(f, s) for s in range(seeds(divisor)) for f in ("ppmi_svd", "sgns")
+                    if not (OUT / f"{name(f, divisor, piece, s)}.npy").exists()]
             if not todo:
                 continue
             ids = corpus.piece(size, piece)
@@ -45,8 +55,8 @@ def main() -> None:
                     emb = models.ppmi_svd(ppmi, DIM, seed)
                 else:
                     emb, _ = models.sgns(ids, counts, DIM, seed)
-                np.save(OUT / f"{name(family, size, piece, seed)}.npy", emb.astype(np.float32))
-                print(f"{name(family, size, piece, seed)}: {time.time() - t:.0f}s", flush=True)
+                np.save(OUT / f"{name(family, divisor, piece, seed)}.npy", emb.astype(np.float32))
+                print(f"{name(family, divisor, piece, seed)} ({size:,} words): {time.time() - t:.0f}s", flush=True)
 
 
 if __name__ == "__main__":

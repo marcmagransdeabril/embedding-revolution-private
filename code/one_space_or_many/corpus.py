@@ -121,6 +121,12 @@ def load_vocab() -> tuple[list[str], np.ndarray]:
     return vocab, np.bincount(np.asarray(ids[ids >= 0]), minlength=VOCAB)
 
 
+def size_of(divisor: int) -> int:
+    """Words in 1/`divisor` of the text (a multiple of 1,000)."""
+    ids = np.load(CACHE / "ids.npy", mmap_mode="r")
+    return (len(ids) // CHUNK_WORDS // divisor) * CHUNK_WORDS
+
+
 def piece(size: int, index: int) -> np.ndarray:
     """Indices of the words of the piece number `index` of `size` words (a multiple of 1,000) of the text; -1 is a word out of the vocabulary."""
     ids = np.load(CACHE / "ids.npy", mmap_mode="r")

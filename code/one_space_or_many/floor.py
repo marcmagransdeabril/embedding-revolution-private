@@ -2,12 +2,13 @@
 much does the ranking of the whole vocabulary change between two runs that differ only by the random seed, and between two runs
 trained on different pieces of the text? How does each change with the frequency of the word and with the size of the text?
 
-The text is enwik9 cleaned (corpus.py), 124 million words, with a fixed vocabulary of its 30,000 most frequent words. At each size
-(1,000,000 and 4,250,000 words) there are 4 disjoint pieces of the text (random chunks of 1,000 consecutive words), and on each piece
-3 seeds of each family (train_pieces.py), so 12 runs per family and size. Two kinds of pair of runs are compared:
-  * seed: the same piece, two different seeds (4 pieces x 3 pairs of seeds = 12 pairs);
-  * piece: two different pieces, seeds that differ (6 pairs of pieces x 3 = 18 pairs). It contains the seed too, so the part due to the
-    text is read as the difference between the two kinds.
+The text is enwik9 cleaned (corpus.py), 124 million words, with a fixed vocabulary of its 30,000 most frequent words. The sizes are
+1/128, 1/64, ... of the text (train_pieces.py trains up to 1/8; the larger ones do not fit in memory). At each size there are
+min(4, divisor) disjoint pieces of the text (random chunks of 1,000 consecutive words), and on each piece 3 seeds of each family (2 from
+1/16 on). Two kinds of pair of runs are compared:
+  * seed: the same piece, two different seeds;
+  * piece: two different pieces, seeds that differ. It contains the seed too, so the part due to the text is read as the difference
+    between the two kinds.
 
 The measure (fixed here, before any number is read). For a query word w and a run, rank the 30,000-word vocabulary (w excluded) by the
 cosine to w. The agreement of two runs on w is the Pearson correlation of their log-ranks, ln r_a(v) against ln r_b(v), over the 29,999
@@ -46,7 +47,6 @@ HERE = Path(__file__).parent
 STEM = "floor"
 SIZE, BANDS, PER_BAND, K, CHUNK = corpus.VOCAB, 10, 300, 5, 100
 FAMILIES = {"PPMI-SVD": "ppmi_svd", "SGNS": "sgns"}
-SIZES, PIECES, SEEDS = train_pieces.SIZES, range(train_pieces.PIECES), range(train_pieces.SEEDS)
 RANK_BINS = np.linspace(0, np.log(SIZE), 25)  # edges of the bins of the mean ln rank of a neighbour
 KINDS = ("seed", "piece")
 
@@ -56,22 +56,23 @@ def band_of(size: int) -> np.ndarray:
     return BANDS - 1 - np.arange(size) * BANDS // size
 
 
-def load_runs(family: str, size: int) -> dict[tuple[int, int], np.ndarray]:
+def complete(divisor: int) -> bool:
+    """Whether every run of both families at this size has been trained."""
+    return all((train_pieces.OUT / f"{train_pieces.name(f, divisor, p, s)}.npy").exists() for f in FAMILIES.values()
+               for p in range(train_pieces.pieces(divisor)) for s in range(train_pieces.seeds(divisor)))
+
+
+def load_runs(family: str, divisor: int) -> dict[tuple[int, int], np.ndarray]:
     """Unit vectors of every run of a family at a size, indexed by (piece, seed)."""
-    out = {}
-    for piece in PIECES:
-        for seed in SEEDS:
-            path = train_pieces.OUT / f"{train_pieces.name(family, size, piece, seed)}.npy"
-            if not path.exists():
-                raise FileNotFoundError(f"{path} is missing: run train_pieces.py first")
-            out[(piece, seed)] = utils.unit(np.load(path)).astype(np.float32)
-    return out
+    return {(p, s): utils.unit(np.load(train_pieces.OUT / f"{train_pieces.name(family, divisor, p, s)}.npy")).astype(np.float32)
+            for p in range(train_pieces.pieces(divisor)) for s in range(train_pieces.seeds(divisor))}
 
 
-def pairs_of_runs() -> dict[str, list[tuple[tuple[int, int], tuple[int, int]]]]:
+def pairs_of_runs(divisor: int) -> dict[str, list[tuple[tuple[int, int], tuple[int, int]]]]:
     """The pairs of runs of each kind: the same piece with two seeds, or two pieces with seeds that differ."""
-    seed = [((p, a), (p, b)) for p in PIECES for a, b in combinations(SEEDS, 2)]
-    piece = [((p, a), (q, (a + 1) % len(SEEDS))) for p, q in combinations(PIECES, 2) for a in SEEDS]
+    pieces, seeds = range(train_pieces.pieces(divisor)), range(train_pieces.seeds(divisor))
+    seed = [((p, a), (p, b)) for p in pieces for a, b in combinations(seeds, 2)]
+    piece = [((p, a), (q, (a + 1) % len(seeds))) for p, q in combinations(pieces, 2) for a in seeds]
     return {"seed": seed, "piece": piece}
 
 
@@ -115,10 +116,10 @@ def rank_movement(lr: dict, pairs: list, queries: np.ndarray, mean_lr: np.ndarra
     return sums, counts
 
 
-def measure(family: str, size: int, queries: np.ndarray) -> dict:
+def measure(family: str, divisor: int, queries: np.ndarray) -> dict:
     """For one family and size: per pair of runs, the agreement and the top-K overlap on each query, and the movement of the ranks."""
-    runs = load_runs(family, size)
-    pairs = pairs_of_runs()
+    runs = load_runs(family, divisor)
+    pairs = pairs_of_runs(divisor)
     agree = {k: [[] for _ in pairs[k]] for k in KINDS}
     overlap = {k: [[] for _ in pairs[k]] for k in KINDS}
     move = {k: [] for k in KINDS}
@@ -133,7 +134,7 @@ def measure(family: str, size: int, queries: np.ndarray) -> dict:
                 agree[k][i].append(row_correlation(lr[a], lr[b], q))
                 overlap[k][i].append(utils.neighbour_overlap(top[a], top[b]))
             move[k].append(rank_movement(lr, pairs[k], q, mean_lr))
-        print(f"    {family} {size:,}: {min(start + CHUNK, len(queries))}/{len(queries)} queries", flush=True)
+        print(f"    {family} 1/{divisor}: {min(start + CHUNK, len(queries))}/{len(queries)} queries", flush=True)
     cat = lambda d: {k: np.array([np.concatenate(p) for p in v]) for k, v in d.items()}  # noqa: E731
     return {"agree": cat(agree), "overlap": cat(overlap),
             "move": {k: (np.concatenate([m[0] for m in v]), np.concatenate([m[1] for m in v])) for k, v in move.items()}}
@@ -181,29 +182,32 @@ def main() -> None:
     queries = draw_queries()
     band = np.repeat(np.arange(BANDS), PER_BAND)
     vocab, counts = corpus.load_vocab()
-    print(f"{len(queries)} query words ({PER_BAND} per band) of a vocabulary of {SIZE:,}; the rarest word has {counts[-1]:,} occurrences in "
-          f"{counts.sum():,} (the whole text), so about {counts[-1] * SIZES[0] / counts.sum():.0f} in a piece of {SIZES[0]:,}")
-    results = {"queries_per_band": PER_BAND, "sizes": list(SIZES), "pieces": len(PIECES), "seeds": len(SEEDS), "agreement": {},
-               "overlap5": {}, "movement": {}}
+    divisors = [d for d in sorted(train_pieces.DIVISORS, reverse=True) if complete(d)]
+    print(f"{len(queries)} query words ({PER_BAND} per band) of a vocabulary of {SIZE:,}; the rarest word has {counts[-1]:,} occurrences in the "
+          f"whole text of {counts.sum():,} words. Sizes with all runs trained: " + ", ".join(f"1/{d}" for d in divisors))
+    results = {"queries_per_band": PER_BAND, "divisors": divisors, "words": {str(d): corpus.size_of(d) for d in divisors},
+               "pieces": {str(d): train_pieces.pieces(d) for d in divisors}, "seeds": {str(d): train_pieces.seeds(d) for d in divisors},
+               "agreement": {}, "overlap5": {}, "movement": {}}
     for family, stem in FAMILIES.items():
-        for size in SIZES:
-            m = measure(stem, size, queries)
-            key = f"{family}|{size}"
+        for d in divisors:
+            m = measure(stem, d, queries)
+            key = f"{family}|{d}"
             results["agreement"][key] = {k: per_band(m["agree"][k], band) for k in KINDS}
             results["overlap5"][key] = {k: per_band(m["overlap"][k], band) for k in KINDS}
             results["movement"][key] = {k: movement_curve(*m["move"][k]) for k in KINDS}
-            report(family, size, results, m)
-    verdict(results)
+            report(family, d, results, m)
+    verdict(results, divisors)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     (out / f"{STEM}.json").write_text(json.dumps(results, indent=1, sort_keys=True))
-    figures.agreement(results, FAMILIES, SIZES)
-    figures.ranks(results, FAMILIES, SIZES)
+    figures.agreement(results, FAMILIES, divisors)
+    figures.by_size(results, FAMILIES, divisors)
+    figures.ranks(results, FAMILIES, divisors)
 
 
-def report(family: str, size: int, results: dict, m: dict) -> None:
-    key = f"{family}|{size}"
-    print(f"\n{family}, pieces of {size:,} words: agreement (Pearson of log-ranks) by band [95% interval over words] and range over pairs")
+def report(family: str, divisor: int, results: dict, m: dict) -> None:
+    key = f"{family}|{divisor}"
+    print(f"\n{family}, pieces of 1/{divisor} of the text ({corpus.size_of(divisor):,} words): agreement (Pearson of log-ranks) by band [95% interval over words] and range over pairs")
     print("  band   seed: agreement            range over pairs    piece: agreement           range over pairs    top-5 overlap seed / piece")
     for s, p, so, po in zip(results["agreement"][key]["seed"], results["agreement"][key]["piece"], results["overlap5"][key]["seed"],
                             results["overlap5"][key]["piece"]):
@@ -224,15 +228,15 @@ def overall(results: dict, metric: str, key: str, kind: str) -> float:
     return float(np.mean([r["mean"] for r in results[metric][key][kind]]))
 
 
-def verdict(results: dict) -> None:
+def verdict(results: dict, divisors: list[int]) -> None:
     """The claims of the section, asserted against the numbers."""
-    small, large = SIZES
-    for size in SIZES:
-        assert overall(results, "agreement", f"PPMI-SVD|{size}", "seed") > overall(results, "agreement", f"SGNS|{size}", "seed"), \
+    small, large = divisors[0], divisors[-1]  # divisors[0] is the largest divisor, the smallest piece of text
+    for d in divisors:
+        assert overall(results, "agreement", f"PPMI-SVD|{d}", "seed") > overall(results, "agreement", f"SGNS|{d}", "seed"), \
             "PPMI-SVD should be the more stable family across seeds"
     for family in FAMILIES:
-        for size in SIZES:
-            key = f"{family}|{size}"
+        for d in divisors:
+            key = f"{family}|{d}"
             assert overall(results, "agreement", key, "piece") < overall(results, "agreement", key, "seed"), \
                 f"{key}: two pieces should agree less than two seeds"
             for kind in KINDS:
