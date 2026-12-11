@@ -10,7 +10,7 @@ The chapters name the technologies that build a space of meaning (PPMI-SVD, SGNS
 
 ## LSA and LSI: Singular Value Decomposition of Term-by-Document Counts {#sec-zoo-lsa}
 
-Latent semantic indexing (LSI) and latent semantic analysis (LSA) are one method with two names, according to the use that was made of it: LSI to retrieve documents [@deerwester1990indexing], LSA to model how people judge the likeness of words [@landauer1997solution]. It is the ancestor of PPMI-SVD (@sec-zoo-ppmi-svd), and the two differ in the matrix that is reduced and not in the idea.
+Latent semantic indexing (LSI) and latent semantic analysis (LSA) are one method with two names, according to its use: LSI to retrieve documents [@deerwester1990indexing], LSA to model how people judge the likeness of words [@landauer1997solution]. It is the ancestor of PPMI-SVD (@sec-zoo-ppmi-svd), and the two differ in the matrix that is reduced and not in the idea.
 
 Let $\mathbf{X}$ be the $|\mathcal{V}| \times |\mathcal{D}|$ matrix whose entry $X_{id}$ is the number of times that word $i$ occurs in document $d$, where a document is a paragraph or a passage. Each count is usually transformed before the decomposition, by the logarithm of the count divided by the entropy of the word over the documents, so that a word that occurs everywhere counts for less. The truncated singular value decomposition $\mathbf{X} \approx \mathbf{U}_d \mathbf{\Sigma}_d \mathbf{V}_d^\top$ is the rank-$d$ matrix closest to $\mathbf{X}$ in the Frobenius norm, with a closed form and no training by gradient descent.
 
@@ -20,7 +20,7 @@ The output is one vector of dimension $d$ per word, the row of $\mathbf{U}_d \ma
 
 ## Random Indexing: Adding Up Random Vectors {#sec-zoo-ri}
 
-Random indexing is a cheap approximation of the singular value decomposition of a count matrix (@sec-zoo-lsa, @sec-zoo-ppmi-svd): it keeps the matrix but replaces the decomposition by a random projection [@kanerva2000random; @sahlgren2005introduction]. Nothing is optimized and the text is read once.
+Random indexing replaces the singular value decomposition of a count matrix (@sec-zoo-lsa, @sec-zoo-ppmi-svd) by a random projection [@kanerva2000random; @sahlgren2005introduction]. Nothing is optimized and the text is read once.
 
 Each word $j$ receives a fixed index vector $\mathbf{r}_j \in \mathbb{R}^d$, sparse and random, with a few entries $+1$ or $-1$ and the rest zero. For each occurrence of a word $i$, the index vectors of the words in its window are added to its vector:
 $$
@@ -36,7 +36,7 @@ The output is one vector per word. The only choices are $d$, the sparsity and th
 
 ## PPMI-SVD: Pointwise Mutual Information and Singular Value Decomposition {#sec-zoo-ppmi-svd}
 
-Latent semantic analysis took the singular value decomposition of a term-by-document count matrix to find a few dimensions that keep most of its structure [@deerwester1990indexing]. Replacing the counts by the pointwise mutual information (PMI) of two words, the logarithm of how much more often they occur together than independence predicts [@church1990word], and keeping only its positive part (PPMI), gives the matrix that is reduced here. Reducing it with an exponent on the singular values is the variant studied by Levy and colleagues [@levy2015improving].
+Latent semantic analysis (@sec-zoo-lsa) reduced a term-by-document count matrix by singular value decomposition. Replacing the counts by the pointwise mutual information (PMI) of two words, the logarithm of how much more often they occur together than independence predicts [@church1990word], and keeping only its positive part (PPMI), gives the matrix that is reduced here. Reducing it with an exponent on the singular values is the variant studied by Levy and colleagues [@levy2015improving].
 
 Let $\mathbf{M}$ be the $|\mathcal{V}| \times |\mathcal{V}|$ matrix with $M_{ij} = \max(0, \mathrm{PMI}(i, j))$. Here $\mathrm{PMI}(i, j) = \log \frac{P(i, j)}{P(i) P(j)}$.
 
@@ -125,7 +125,7 @@ Not in what is optimized, but in two choices: what counts as context and what a 
 
 : The models of this appendix. {#tbl-zoo-summary}
 
-They fall in two families. Counting and reducing (LSA, LSI, random indexing and PPMI-SVD) has a closed form or needs no optimization, and prediction (SGNS, CBOW and fastText) is trained by gradient descent. For SGNS it is known that the second family reaches the first at the optimum, a factorization of shifted PMI [@levy2014neural]. LSA and PPMI-SVD differ only in the matrix, and CBOW and fastText change the direction of prediction and the parametrization of the vector without changing the loss. SGNS and CBOW are contrastive in the loose sense. The noise words of negative sampling are pushed away from the word, as a simplification of noise-contrastive estimation. What they push apart is a random draw from the unigram distribution, on unnormalized dot products, so the pairs that end up far are those that the text never put together, and not pairs chosen as unlike. The clipping at zero of PPMI throws away the pairs that occur less than chance, and GloVe has no negatives at all, only the weighted fit of the counts.
+They fall in two families. Counting and reducing (LSA, LSI, random indexing and PPMI-SVD) involves no gradient descent, and prediction (SGNS, CBOW and fastText) is trained by it. For SGNS it is known that the second family reaches the first at the optimum, a factorization of shifted PMI [@levy2014neural]. LSA and PPMI-SVD differ only in the matrix, and CBOW and fastText change the direction of prediction and the parametrization of the vector without changing the loss. SGNS and CBOW are contrastive in the loose sense. The noise words of negative sampling are pushed away from the word, as a simplification of noise-contrastive estimation. What they push apart is a random draw from the unigram distribution, on unnormalized dot products, so the pairs that end up far are those that the text never put together, and not pairs chosen as unlike. The clipping at zero of PPMI throws away the pairs that occur less than chance, and GloVe has no negatives at all, only the weighted fit of the counts.
 
 {{< pagebreak >}}
 
@@ -141,7 +141,7 @@ All seven models above map a word to one point of a Euclidean space and are trai
 - **Non-Euclidean and probabilistic embeddings** (Poincaré embeddings [@nickel2017poincare], Gaussian embeddings [@vilnis2015word]). The geometry is hyperbolic, which fits trees, or each word is a distribution and not a point, so that a word has an extent (@sec-ch-meaning-as-region).
 - **Random and hyperdimensional vectors** (random indexing, hyperdimensional computing [@kanerva2009hyperdimensional]). Nothing is learned. Each item gets a random high-dimensional vector, and structure comes from algebraic operations such as binding and superposition.
 
-Of these, the contextual family is the one that breaks the assumption of one vector per word, and is the subject of its own chapter. The sentence encoders differ from SGNS in what supervises them and in how the push apart is done, as their sections describe (@sec-zoo-sbert, @sec-zoo-simcse).
+Of these, the contextual family is the one that breaks the assumption of one vector per word, and is the subject of its own chapter. The sentence encoders differ from SGNS in what supervises them and in how negatives are pushed apart, as their sections describe (@sec-zoo-sbert, @sec-zoo-simcse).
 
 The families that keep one representation per word type and are trained on text are compared in @sec-ch-one-space-or-many and described next: C&W, NNLM, Poincaré GloVe, Word2Gauss and Model2Vec.
 

@@ -1,6 +1,6 @@
 # SKELETON: a training step of hours that keeps its spaces in `.cache/`; `make test-code` skips it, floor.py reads what it made.
 """Train the spaces of the section "How Much a Model Disagrees With Itself": PPMI-SVD and SGNS ($d=100$, window 5, the settings of the
-chapter "Meaning as Likeness") on disjoint pieces of enwik9 (corpus.py), at the sizes 1/128, 1/64, ... 1/8 of the text (1/4, 1/2 and the
+chapter "Meaning as Likeness") on disjoint pieces of enwik9 (corpus.py), at the sizes 1/128, 1/64, ... 1 of the text (1/4, 1/2 and the
 whole text need a streaming version of the training, since their pairs of words do not fit in memory), with several seeds on each piece.
 
 For each fraction there are min(4, divisor) disjoint pieces of the text, and on each piece 3 seeds (2 from 1/16 on, where a run takes
@@ -18,7 +18,7 @@ import corpus
 import utils
 
 DIM, WINDOW = 100, 5
-DIVISORS = (128, 64, 32, 16, 8)
+DIVISORS = (128, 64, 32, 16, 8, 4, 2, 1)
 OUT = corpus.CACHE / "spaces"
 
 

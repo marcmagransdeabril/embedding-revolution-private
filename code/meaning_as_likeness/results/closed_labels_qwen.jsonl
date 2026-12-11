@@ -2969,3 +2969,13 @@
 {"id": "p0472", "ask": 2, "relations": ["encyclopedic"]}
 {"id": "p0473", "ask": 2, "relations": []}
 {"id": "p0368", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "p0514", "ask": 2, "relations": ["inflection"]}
+{"id": "p0424", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "q1081", "ask": 2, "relations": ["encyclopedic"]}
+{"id": "q0229", "ask": 2, "relations": []}
+{"id": "q0141", "ask": 2, "relations": []}
+{"id": "p0418", "ask": 2, "relations": ["synonym"]}
+{"id": "p0432", "ask": 2, "relations": ["antonym"]}
+{"id": "p0400", "ask": 2, "relations": []}
+{"id": "p0476", "ask": 2, "relations": ["derivation"]}
+{"id": "p0492", "ask": 2, "relations": ["encyclopedic"]}
