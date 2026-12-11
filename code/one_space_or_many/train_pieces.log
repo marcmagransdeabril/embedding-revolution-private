@@ -39,3 +39,5 @@ sgns_1of64_p2_s0 (1,942,000 words): 191s
 ppmi_svd_1of64_p2_s1 (1,942,000 words): 8s
 sgns_1of64_p2_s1 (1,942,000 words): 152s
 ppmi_svd_1of64_p2_s2 (1,942,000 words): 7s
+sgns_1of64_p2_s2 (1,942,000 words): 280s
+ppmi_svd_1of64_p3_s0 (1,942,000 words): 12s

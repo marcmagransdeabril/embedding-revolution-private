@@ -2,7 +2,8 @@
 much does the ranking of the whole vocabulary change between two runs that differ only by the random seed, and between two runs
 trained on different pieces of the text? How does each change with the frequency of the word and with the size of the text?
 
-The text is enwik9 cleaned (corpus.py), 124 million words, with a fixed vocabulary of its 30,000 most frequent words. The sizes are
+The text is enwik9 cleaned (corpus.py), 124 million words, with a fixed vocabulary of its 30,000 most frequent words, of which the words that every piece of the smallest size holds at least
+MIN_COUNT times are ranked (evaluation_words). The sizes are
 1/128, 1/64, ... of the text (train_pieces.py trains up to 1/8; the larger ones do not fit in memory). At each size there are
 min(4, divisor) disjoint pieces of the text (random chunks of 1,000 consecutive words), and on each piece 3 seeds of each family (2 from
 1/16 on). Two kinds of pair of runs are compared:
@@ -10,15 +11,15 @@ min(4, divisor) disjoint pieces of the text (random chunks of 1,000 consecutive 
   * piece: two different pieces, seeds that differ. It contains the seed too, so the part due to the text is read as the difference
     between the two kinds.
 
-The measure (fixed here, before any number is read). For a query word w and a run, rank the 30,000-word vocabulary (w excluded) by the
-cosine to w. The agreement of two runs on w is the Pearson correlation of their log-ranks, ln r_a(v) against ln r_b(v), over the 29,999
+The measure (fixed here, before any number is read). For a query word w and a run, rank the evaluation words (w excluded) by the
+cosine to w. The agreement of two runs on w is the Pearson correlation of their log-ranks, ln r_a(v) against ln r_b(v), over the
 other words v. It is 1 for identical rankings and about 0 for unrelated ones. The log makes the top of the ranking weigh more: ranks 1
 and 3 differ by ln 3 = 1.10 and ranks 5,001 and 5,003 by 0.0004. (It is not the Spearman correlation of the log-ranks: Spearman is
 invariant to a monotone transform and would weigh every rank alike.) The second quantity is how far two runs put one neighbour v of w:
 the mean absolute difference of its ln rank between two runs, shown as the factor exp(.) between its two ranks, against its mean rank.
 The overlap of the five nearest neighbours is printed too, to connect with the first run of the chapter on arrangement.
 
-Queries: 300 words drawn once at random in each of the ten frequency bands (equal slices of 3,000 words of the vocabulary sorted by its
+Queries: 300 words drawn once at random in each of the ten frequency bands (equal slices of the ranked words sorted by their
 frequency in the whole text; band 0 the rarest), seed 0. Uncertainty: the bootstrap 95% interval over the query words (another sample
 of words) and, for the pairs of runs, the range of the mean of a band over the pairs (another piece, another seed). GloVe is left out:
 its runs reach a SimLex-999 correlation of 0.09 against 0.27 for PPMI-SVD and SGNS on text8, a failed run (checked below).
@@ -45,10 +46,27 @@ import utils
 
 HERE = Path(__file__).parent
 STEM = "floor"
-SIZE, BANDS, PER_BAND, K, CHUNK = corpus.VOCAB, 10, 300, 5, 100
+BANDS, PER_BAND, K, CHUNK = 10, 300, 5, 100
+MIN_COUNT = 10  # a word is ranked only if it occurs at least this often in each of the pieces of the smallest size
 FAMILIES = {"PPMI-SVD": "ppmi_svd", "SGNS": "sgns"}
-RANK_BINS = np.linspace(0, np.log(SIZE), 25)  # edges of the bins of the mean ln rank of a neighbour
 KINDS = ("seed", "piece")
+
+
+def evaluation_words() -> np.ndarray:
+    """Indices (in the vocabulary of 30,000, sorted by frequency in the whole text) of the words that every piece of the smallest size
+    holds at least MIN_COUNT times. A word that a piece does not hold has no vector there (a zero vector, whose cosine is 0 with every
+    word and whose place in a ranking is a tie), so that agreeing on it would measure nothing. The ranking of the chapter is over these words."""
+    small = max(train_pieces.DIVISORS)
+    counts = []
+    for p in range(train_pieces.pieces(small)):
+        ids = corpus.piece(corpus.size_of(small), p)
+        counts.append(np.bincount(ids[ids >= 0], minlength=corpus.VOCAB))
+    return np.flatnonzero(np.min(counts, axis=0) >= MIN_COUNT)
+
+
+EVAL = evaluation_words()
+SIZE = len(EVAL)  # number of words ranked around each query
+RANK_BINS = np.linspace(0, np.log(SIZE), 25)  # edges of the bins of the mean ln rank of a neighbour
 
 
 def band_of(size: int) -> np.ndarray:
@@ -64,7 +82,7 @@ def complete(divisor: int) -> bool:
 
 def load_runs(family: str, divisor: int) -> dict[tuple[int, int], np.ndarray]:
     """Unit vectors of every run of a family at a size, indexed by (piece, seed)."""
-    return {(p, s): utils.unit(np.load(train_pieces.OUT / f"{train_pieces.name(family, divisor, p, s)}.npy")).astype(np.float32)
+    return {(p, s): utils.unit(np.load(train_pieces.OUT / f"{train_pieces.name(family, divisor, p, s)}.npy")[EVAL]).astype(np.float32)
             for p in range(train_pieces.pieces(divisor)) for s in range(train_pieces.seeds(divisor))}
 
 
@@ -182,9 +200,10 @@ def main() -> None:
     queries = draw_queries()
     band = np.repeat(np.arange(BANDS), PER_BAND)
     vocab, counts = corpus.load_vocab()
+    counts = counts[EVAL]
     divisors = [d for d in sorted(train_pieces.DIVISORS, reverse=True) if complete(d)]
-    print(f"{len(queries)} query words ({PER_BAND} per band) of a vocabulary of {SIZE:,}; the rarest word has {counts[-1]:,} occurrences in the "
-          f"whole text of {counts.sum():,} words. Sizes with all runs trained: " + ", ".join(f"1/{d}" for d in divisors))
+    print(f"{len(queries)} query words ({PER_BAND} per band) of the {SIZE:,} words that every piece of 1/{max(train_pieces.DIVISORS)} of the text holds at least {MIN_COUNT} times; the rarest has {counts[-1]:,} occurrences in the "
+          f"whole text. Sizes with all runs trained: " + ", ".join(f"1/{d}" for d in divisors))
     results = {"queries_per_band": PER_BAND, "divisors": divisors, "words": {str(d): corpus.size_of(d) for d in divisors},
                "pieces": {str(d): train_pieces.pieces(d) for d in divisors}, "seeds": {str(d): train_pieces.seeds(d) for d in divisors},
                "agreement": {}, "overlap5": {}, "movement": {}}

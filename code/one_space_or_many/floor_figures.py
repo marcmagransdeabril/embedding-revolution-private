@@ -32,8 +32,8 @@ def colors_of(divisors: list[int]) -> dict:
 
 
 def agreement(results: dict, families: dict, divisors: list[int]) -> None:
-    """Agreement of two runs on the ranking of the vocabulary, by frequency band of the query word (each band is 3,000 words of the
-    vocabulary, from the rarest, band 0, to the most frequent, band 9; the ranks under the bands are in thousands). One panel per
+    """Agreement of two runs on the ranking of the vocabulary, by frequency band of the query word (each band holds the same number of the
+    ranked words, from the rarest, band 0, to the most frequent, band 9). One panel per
     family; colour is the size of the pieces of text (number of words in the legend), solid lines are two seeds on one piece and
     dashed lines two pieces. The shaded band is the range over the pairs of runs."""
     fig, axes = plt.subplots(1, len(families), figsize=(6.5, 3.2), sharey=True)
@@ -47,8 +47,8 @@ def agreement(results: dict, families: dict, divisors: list[int]) -> None:
                         label=f"{words_label(results['words'][str(d)])} words, {label}" if family == "PPMI-SVD" else None)
                 ax.fill_between(x, [r["min"] for r in rows], [r["max"] for r in rows], color=colors[d], alpha=0.25, lw=0)
         ax.set_title(family, fontsize=8)
-        ax.set_xticks(x, [f"{b}\n{(9 - b) * 3}-{(10 - b) * 3}k" for b in x], fontsize=6)
-        ax.set_xlabel("frequency band of the query word\n(rank of the words in thousands)", fontsize=7)
+        ax.set_xticks(x)
+        ax.set_xlabel("frequency band of the query word\n(equal numbers of words; 0 the rarest)", fontsize=7)
         ax.grid(alpha=0.25)
     axes[0].set_ylabel("agreement of two runs\n(correlation of the log-ranks)")
     axes[0].legend(fontsize=4.5, loc="lower right", ncol=1)
@@ -79,7 +79,7 @@ def by_size(results: dict, families: dict, divisors: list[int]) -> None:
 
 def ranks(results: dict, families: dict, divisors: list[int]) -> None:
     """How far two runs put one neighbour of a word: the factor between its two ranks (exp of the mean absolute difference of ln rank),
-    against the mean rank of the neighbour in the vocabulary of 30,000 words, with the bootstrap 95% interval over the query words.
+    against the mean rank of the neighbour among the ranked words, with the bootstrap 95% interval over the query words.
     One panel per family, for the smallest, a middle and the largest size of text; solid lines two seeds on one piece, dashed lines
     two pieces."""
     shown = sorted({divisors[0], divisors[len(divisors) // 2], divisors[-1]}, reverse=True)
