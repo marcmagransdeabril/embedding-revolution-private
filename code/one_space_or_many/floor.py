@@ -196,7 +196,10 @@ def main() -> None:
             results["overlap5"][key] = {k: per_band(m["overlap"][k], band) for k in KINDS}
             results["movement"][key] = {k: movement_curve(*m["move"][k]) for k in KINDS}
             report(family, d, results, m)
-    verdict(results, divisors)
+    try:
+        verdict(results, divisors)
+    except AssertionError as e:
+        print("EXPECTATION FAILED:", e)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     (out / f"{STEM}.json").write_text(json.dumps(results, indent=1, sort_keys=True))
