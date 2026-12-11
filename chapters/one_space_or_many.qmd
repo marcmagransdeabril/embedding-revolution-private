@@ -21,20 +21,20 @@ In this chapter we compare the families of static word embeddings: one fixed rep
 
 : The families of static word embeddings compared in this chapter. {#tbl-one-space-families}
 
-Each family meets the first one in a limit, which is a matter of theory and not of experiment, although the sources state it with different directness. SGNS factorizes a shifted PMI matrix at its optimum, when the dimension is large enough for a perfect reconstruction [@levy2014neural]. Random indexing is a random projection of the count matrix, an application of the Johnson-Lindenstrauss lemma [@johnson1984extensions, p. 2; @sahlgren2005introduction, pp. 5-6]. GloVe can be written with a squared Euclidean distance and two biases in place of the dot product, and Poincaré GloVe replaces that distance by a hyperbolic one through a function $h$ of it; for $h(x) = x^2/2$ the correspondence is direct, and as the curvature goes to zero the hyperbolic operations recover the Euclidean ones, though the paper's best results use another $h$ [@tifrea2019poincare]. For Word2Gauss, the logarithm of the expected likelihood kernel of two Gaussians with the same spherical covariance is, up to a constant, a negative squared distance between their means [@vilnis2015word], which is a dot product once the squared norms are absorbed in biases, as for GloVe; this is a derivation from the formulas of the two papers and not a result that either states. For the neural language model with a linear layer and tied positions as a bag-of-words predictor we have no source, and it is one of the claims that the chapter tests. These limits are stated once, before the experiments (@sec-one-space-theory). What theory does not say is how far each family is from its limit at the settings it is normally trained with, and that is what the chapter measures, in four steps. First, before any statistic, we look at the neighbours that each family gives to the same words:
+Each family meets the first one in a limit. SGNS factorizes a shifted PMI matrix at its optimum, when the dimension is large enough for a perfect reconstruction [@levy2014neural]. Random indexing is a random projection of the count matrix, an application of the Johnson-Lindenstrauss lemma [@johnson1984extensions, p. 2; @sahlgren2005introduction, pp. 5-6]. GloVe can be written with a squared Euclidean distance and two biases in place of the dot product, and Poincaré GloVe replaces that distance by a hyperbolic one through a function $h$ of it; for $h(x) = x^2/2$ the correspondence is direct, and as the curvature goes to zero the hyperbolic operations recover the Euclidean ones, though the paper's best results use another $h$ [@tifrea2019poincare]. For Word2Gauss, the logarithm of the expected likelihood kernel of two Gaussians with the same spherical covariance is, up to a constant, a negative squared distance between their means [@vilnis2015word], which is a dot product once the squared norms are absorbed in biases, as for GloVe; this is a derivation from the formulas of the two papers and not a result that either states. For the neural language model with a linear layer and tied positions as a bag-of-words predictor we have no source, and it is one of the claims that the chapter tests. Distilled static vectors have no such limit, since their signal is a teacher trained on other text, and they are reported apart. These limits are stated once, before the experiments (@sec-one-space-theory). What theory does not say is how far each family is from its limit at the settings it is normally trained with, and that is what the chapter measures, in four steps. First, a difference between two spaces means nothing until we know how much a model differs from itself. Training starts from a random state, and two runs of the same model on the same text do not give the same neighbours, so the first step measures that uncertainty for each family, with two measures that do not depend on the coordinates and that every later step reuses: the overlap of the five nearest neighbours of every word, by frequency band, and the Spearman correlation of the cosines of random pairs.
 
 ::: {.test #q-one-space-1}
-**QUESTION. Do the neighbours of random words look alike across families?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and do the families give the same neighbours?
-
-*See* @sec-one-space-gallery.
-:::
-
-Two spaces of different models can only be expected to agree as much as two runs of the same model agree with each other, so the second step measures that ceiling:
-
-::: {.test #q-one-space-2}
-**QUESTION. How much do two seeds of one model agree?** Agreement is the overlap of the five nearest neighbours of every word, by frequency band, and the Spearman correlation of the cosines of random pairs, two measures that do not depend on the coordinates. How high is it for each family, and how does it change with frequency?
+**QUESTION. How much does a model disagree with itself?** For each family, how much do two runs that differ only by the random seed agree on the five nearest neighbours of the same words, by frequency band, and on the cosines of the same random pairs? How much of the disagreement is the seed and how does it change with frequency?
 
 *See* @sec-one-space-floor.
+:::
+
+The second step puts the families side by side, with the same words, the same pairs and the same two measures, so that every number between two families can be read against the number of each family with itself. A value inside the range of the seeds says that the two families cannot be told apart from re-running one of them, and a value below it says that they differ:
+
+::: {.test #q-one-space-2}
+**QUESTION. Do the neighbours of random words look alike across families, beyond what the seeds explain?** For words drawn at random in each frequency band, do the five nearest neighbours in each family look alike to a reader, and does the agreement between two families fall below the agreement of each with itself?
+
+*See* @sec-one-space-gallery.
 :::
 
 A gap between two families may come from settings that have nothing to do with what makes the family different. The third step matches the settings that all families share and moves the setting that is proper to each family toward its limit:
@@ -59,24 +59,24 @@ Put simply, we ask: *do the families of static word embeddings build one space o
 
 *To be written. The limit in which each family becomes co-occurrence factorization, with its source, and which setting moves a family along the path to it.*
 
-## A Gallery Across Families {#sec-one-space-gallery .idea}
+## How Much a Model Disagrees With Itself {#sec-one-space-floor .idea}
 
-In this section we aim to answer [](#q-one-space-1).
+In this section we aim to answer [](#q-one-space-1). The measures are defined here once, and the next section reuses them unchanged: the overlap of the five nearest neighbours of every word by frequency band, with the bootstrap interval over words (another vocabulary) and the range over seed pairs (another draw), and the Spearman correlation of the cosines of a fixed set of random pairs. A first run for PPMI-SVD, SGNS and GloVe is in @sec-arr-variation.
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-1}
-**ANSWER QUESTION. Do the neighbours of random words look alike across families?** *To be answered.*
+**ANSWER QUESTION. How much does a model disagree with itself?** *To be answered.*
 :::
 
-## Two Seeds of One Model {#sec-one-space-floor .idea}
+## A Gallery Across Families {#sec-one-space-gallery .idea}
 
-In this section we aim to answer [](#q-one-space-2). A first run for PPMI-SVD, SGNS and GloVe is in @sec-arr-variation.
+In this section we aim to answer [](#q-one-space-2), with the words, pairs and measures of @sec-one-space-floor. Each row of neighbours shown to the reader has a control row from a second seed of the same family, so that the reader sees how much two runs of one model already differ.
 
 *To be written.*
 
 ::: {.test-answer #a-one-space-2}
-**ANSWER QUESTION. How much do two seeds of one model agree?** *To be answered.*
+**ANSWER QUESTION. Do the neighbours of random words look alike across families, beyond what the seeds explain?** *To be answered.*
 :::
 
 ## Matched Settings and the Path to the Limit {#sec-one-space-matched .idea}
