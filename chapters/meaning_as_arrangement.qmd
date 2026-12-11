@@ -2,12 +2,12 @@
 status: idea
 ---
 
-# The Universal Translator {#sec-ch-meaning-as-arrangement}
+# Meaning as Arrangement {#sec-ch-meaning-as-arrangement}
 
 <!-- Task 6 template -->
-*Part III, a speculative test: there is no judge, and a failure is not informative.* This chapter follows @sec-ch-meaning-as-generation. **Question: can two spaces be aligned from relations alone?**
+*Part I, a measured test: static spaces, with a judge, a dictionary where one is needed and a floor measured in @sec-one-space-floor.* This chapter follows @sec-ch-meaning-as-region. **Question: what survives a change of coordinates, and can two static spaces be aligned through it?**
 
-*Data, models and loss.* Data: Two static spaces (SGNS and PPMI-SVD) trained on different texts or languages, with no dictionary, and a random rotation as the null; human languages first, whales and birds, Goedel's shorthand notebooks and SETI only as speculative cases. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
+*Data, models and loss.* Data: static spaces (SGNS and PPMI-SVD) trained on the same English text with different seeds, on different pieces of it, and later on the text of another language, with a random rotation as the null. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once. The alignment of systems that are not static word spaces, the state of the art without parallel data, and the speculative cases (animal communication, a message from outside) are the next chapter (@sec-ch-universal-translator).
 
 | Model | Zoo | Role in this chapter |
 |:--|:--|:--|
@@ -24,9 +24,11 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 
 *Goal 2, two seeds are two views of one arrangement.* The expectation is that two spaces trained on the same text with different seeds are related by an orthogonal map up to noise, so that an orthogonal Procrustes alignment brings their neighbours into agreement far above a random map, and that the residual after alignment is the seed gap of the chapter on likeness. The run uses the trained spaces of that chapter (@sec-aligning-two-spaces).
 
-*Goal 3, alignment without pairs (Quine's indeterminacy, the universal translator).* The expectation is that two spaces of languages that describe a similar world can be aligned with no dictionary and that the matching is well determined where the structures are similar, which is evidence against the radical case of indeterminacy for that part of the structure and not a refutation of it. Quine's radical case would be two alignments of equal fit that disagree on the neighbours of held-out words [@quine1960word]; the run counts distinct equal-loss alignments and their disagreement (@sec-same-map-different-north). *This goal receives Q14 (@sec-likeness-handed-to-meaning-as-arrangement).*
+*Goal 3, alignment without pairs (Quine's indeterminacy).* The expectation is that two static spaces can be aligned with no dictionary, first two seeds and two models of the same text, where a judge exists, and that the matching is well determined where the structures are similar, which is evidence against the radical case of indeterminacy for that part of the structure and not a refutation of it. Quine's radical case would be two alignments of equal fit that disagree on the neighbours of held-out words [@quine1960word]; the run counts distinct equal-loss alignments and their disagreement (@sec-same-map-different-north). *This goal receives Q14 (@sec-likeness-handed-to-meaning-as-arrangement).*
 
-*Goal 3b, a ladder of alignments (proposed by the author).* The expectation is that alignment gets harder at each rung: same model with two seeds, two different models, two human languages, and last an animal communication system against a human-language model. The first rungs calibrate the last, which is speculative and without a judge (@sec-test-translator).
+*Goal 3b, the calibrated rungs of the ladder (proposed by the author).* The expectation is that alignment gets harder at each rung: the same model with two seeds, two different models, two human languages with a seed dictionary. These rungs are run here because they have a judge and a floor, and they calibrate the rungs without one, which are the next chapter (rungs 0 to 2 of @sec-test-translator).
+
+*Goal 3c, stability across languages (proposed).* The expectation is that the arrangement of the same family trained on two human languages agrees across the languages by less than the arrangement of one language agrees with itself, and the question is by how much once that floor is subtracted. The floor is the seed and text uncertainty of each language, measured as in @sec-one-space-floor and at the same amount of text, so that a smaller Wikipedia is not mistaken for a different language. The run is English first, and the other languages only after the English baseline is fixed (@sec-arr-languages).
 
 *Goal 4, relative representations (Moschella and colleagues).* If each item is described by its cosines to a set of anchors, two spaces become comparable without alignment. The expectation is that relative representations of two seeds are closer than their raw coordinates by a stated margin; the run is a small experiment on the spaces of the chapter on likeness [@moschella2023relative] (@sec-arr-relative).
 
@@ -40,6 +42,9 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 
 ## Relative Representations {#sec-arr-relative}
 *Plan (about 2 pages). Goal 4. Anchors, the cosines to anchors as coordinates, and the comparison of two seeds with and without them.*
+
+## Stability Across Languages {#sec-arr-languages .idea}
+*Plan (about 3 pages). Goal 3c. The question: does the same family of embeddings, trained on different languages, build spaces with the same arrangement of meaning? Spaces of two languages share no coordinates and no vocabulary, so the comparison needs a bridge, and each bridge makes a different claim: an orthogonal Procrustes map fitted on a seed dictionary (@sec-aligning-two-spaces), the cosines to a set of anchor words that are translations of each other (@sec-arr-relative), or a score of the arrangement that needs no map, such as centred kernel alignment [@kornblith2019similarity]. The measure is the full-ranking agreement of @sec-one-space-floor, on the words that a bilingual dictionary pairs, read against the floor of each language alone (seed and text) at the same amount of text; without that floor a difference between languages cannot be told from a difference of corpus size or of seed. Problems to state with the result: the paired words are many-to-many and are biased toward frequent and concrete ones, so what is learned about rare words is limited; morphologically rich languages split their counts over many word forms, so a decision on lemmas is needed before a word-level space is comparable to the English one; and the Wikipedias of two languages differ in topic as well as in size. English only until the baseline of @sec-one-space-floor is fixed.*
 
 <!-- salvaged from embedding-technologies-stubs/tangent_spaces_geodesics.qmd, section sec-erlangen-programme-deep-learning -->
 ## The Erlangen Programme for Deep Learning {#sec-erlangen-programme-deep-learning}
@@ -73,18 +78,6 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 ## Domain Adaptation & Distribution Alignment {#sec-domain-adaptation-distribution-alignment}
 *Maximum Mean Discrepancy (MMD) and adversarial manifold alignment.*
 
-<!-- salvaged from embedding-technologies-stubs/cross_domain_transfer.qmd, section sec-zero-shot-cross-domain -->
-## Zero-Shot Cross-Domain Transfer {#sec-zero-shot-cross-domain}
-*Transfer through aligned spaces, and the evidence for and against representational convergence across models.*
-
-<!-- salvaged from embedding-technologies-stubs/cross_domain_transfer.qmd, section sec-principles-parameters -->
-## Principles and Parameters {#sec-principles-parameters}
-*Chomsky's picture (1981) of languages as one shared core with a few switches, read geometrically: multilingual models encode grammatical relations in a subspace shared across languages, with directions specific to each (2020), the same shared-plus-specific structure as the concept subspaces of @sec-ch-meaning-as-region.*
-
-<!-- salvaged from embedding-technologies-stubs/contextual_vectors.qmd, section sec-do-different-models-share -->
-## Do Different Models Share a Geometry? {#sec-do-different-models-share}
-*Claims of representational convergence across models, as a bridge to Chapters [-@sec-ch-meaning-as-arrangement] and [-@sec-ch-meaning-across-senses], which take up alignment between spaces and across modalities.*
-
 <!-- salvaged from embedding-technologies-stubs/topological_deep_learning.qmd, section sec-what-pairwise-structure-cannot -->
 ## What Pairwise Structure Cannot Express {#sec-what-pairwise-structure-cannot}
 *Moving beyond pairwise edges to simplicial complexes, cell complexes, and Combinatorial Complexes (CCs).*
@@ -102,6 +95,8 @@ The scope is the invariance of a space and the comparison of spaces. The stabili
 *Persistent homology in latent spaces, with barcodes and persistence diagrams as tools to test the manifold hypothesis of @sec-manifold-hypothesis.*
 
 ## Sources of Variation: Seeds, Algorithm, Iterations, Text {#sec-arr-variation .provisional}
+*The measure and the design of the baseline now live in @sec-one-space-floor, which ranks the whole vocabulary around each word instead of counting the overlap of five neighbours and adds the text as a second source beside the seed; this section keeps the first run, and the "Text (to do)" paragraph below is taken up there, with English Wikipedia as the larger text.*
+
 *Handed over from the fifth test of @sec-gallery-neighbours, where PPMI-SVD and SGNS share 19% of the five nearest neighbours of the rarest words and 49% of the most frequent. The question: how much of that disagreement is the random seed, how much the model, and does it fade with more iterations or more text? One kind of variation at a time, against the same measure: the top-5 overlap of the neighbours of every word, by frequency band, with the bootstrap 95% interval over words (another vocabulary) and the range over seed pairs (another draw).*
 
 *Seeds (run; the scripts `train_seeds.py` and `seed_overlap.py` of this chapter, numbers in `seed_overlap.json`).* Three seeds of each model on text8 (30,000 words, $d=100$); the chapter cache holds seed 0 and the first seed of PPMI-SVD, the rest were trained for this section. Overlap in %, [95% interval over words]:
@@ -126,7 +121,7 @@ Two readings, not to be mixed. The *spread* of the overlap over seed pairs is un
 *Plan (about 1 page). Procrustes and canonical correlation alignment, optimal transport and its entropic approximation, domain adaptation and zero-shot transfer, equivariant networks and gauge-equivariant convolutions, model compression that uses the symmetry of the residual stream, and topological message passing. For each: cost (optimal transport is cubic in the number of points without approximation), and whether the gain is shown against a plain baseline at matched tuning.*
 
 ## Same Map, Different North {#sec-same-map-different-north}
-*Plan (1 page). Findings: a trained space is fixed only up to an isometry, so comparing two is a geometric problem, and the classical alignments, optimal transport, domain adaptation and zero-shot transfer each answer a version of it. Achieved for the representation of meaning: what is real is the arrangement (@sec-prop-arrangement), and spaces trained apart can be compared through it. Computation: does scale make independently trained spaces more alike, and if so, what is left for alignment to do? Read from the evidence for and against representational convergence, dated. That hypothesis is contested, so the chapter attributes it with its test and what the test found, and names which evidence is independent of its proponents. Smoke test: train two seeds of the predictor of @sec-ch-meaning-as-likeness, align them by orthogonal Procrustes and check that the cosines survive (the answer to exercise 3 of Learning by Prediction found the first within 3% of the second after the best rotation). Still out of reach: aligning two spaces from paired examples is one problem, and aligning two systems of communication with no parallel data and no way to check the result is another, the universal translator of the Epilogue. Joining the senses in one space is the next step (@sec-ch-meaning-across-senses).*
+*Plan (1 page). Findings: a trained space is fixed only up to an isometry, so comparing two is a geometric problem, and the classical alignments, optimal transport, domain adaptation and zero-shot transfer each answer a version of it. Achieved for the representation of meaning: what is real is the arrangement (@sec-prop-arrangement), and spaces trained apart can be compared through it. Computation: does scale make independently trained spaces more alike, and if so, what is left for alignment to do? Read from the evidence for and against representational convergence, dated. That hypothesis is contested, so the chapter attributes it with its test and what the test found, and names which evidence is independent of its proponents. Smoke test: train two seeds of the predictor of @sec-ch-meaning-as-likeness, align them by orthogonal Procrustes and check that the cosines survive (the answer to exercise 3 of Learning by Prediction found the first within 3% of the second after the best rotation). Still out of reach here: aligning two spaces from paired examples is one problem, and aligning two systems of communication with no parallel data and no way to check the result is another, which is the next chapter (@sec-ch-universal-translator). Joining the senses in one space is the step after that (@sec-ch-meaning-across-senses).*
 
 *Notes for the subquestions on the disagreement between spaces (handed over from the fifth test of @sec-gallery-neighbours, where the two spaces share 19% of the five nearest neighbours of the rarest words and 49% of the most frequent; to be developed when the chapter is written, with the author's confirmation of the goals).*
 
@@ -138,7 +133,7 @@ Two readings, not to be mixed. The *spread* of the overlap over seed pairs is un
 
 *Sources and gaps (first pass).* Sourced in `references/`: Saussure and the structuralist readings, the Erlangen programme and geometric deep learning, relative representations, gauge and coordinate-independent networks, the pull-back metric, orthogonal symmetries of transformers. Not yet sourced: Mikolov's 2013 map between languages (no entry in the collection); optimal-transport references as named in the earlier chapter; a persistent-homology tool; Saussure at the page.
 
-*Open question for the author: this chapter holds two subjects, what survives a change of coordinates (the symmetries, which is the longest section of the earlier summary chapter) and the comparison of two spaces (alignment, optimal transport, the universal translator). It may be one chapter or two.*
+*Decided (author, 2026-12-11): the chapter is two chapters. This one keeps what survives a change of coordinates and the comparison of static spaces, which have a judge and a floor; the universal translator, the state of the art without parallel data and the speculative cases are @sec-ch-universal-translator.*
 
 <!-- salvaged from chapters/properties_of_meaning.qmd (snapshot: embedding-technologies-stubs-v2/properties_of_meaning.qmd), section sec-prop-arrangement -->
 
@@ -185,37 +180,6 @@ Local non-uniformity also limits the global story: anisotropy and intrinsic dime
 Earned in @sec-ch-symbols-without-interior (invariance to relabelling), @sec-tangent-spaces-geodesics (curved space, geodesics, and parallel transport) and in this chapter (the shape of a representation, which symmetries a training objective leaves intact, and aligning two spaces up to a rotation and comparing them independently of one).
 
 Sources (first pass). Geometry as what survives a group of transformations [@klein1893comparative; @bronstein2021geometric, section 4.5 on gauges and bundles]; comparing representations independently of rotation or invertible linear maps [@kornblith2019similarity]; communicating across latent spaces through relative positions, invariant to isometries and rescalings [@moschella2023relative]; the same models related by an isometry of the underlying manifold, through the pullback metric [@yu2025relative; @arvanitidis2018latent]; an exact rotation symmetry of the residual stream of a transformer, used to compress and quantize [@ashkboos2024slicegpt; @ashkboos2024quarot]; features as nearly orthogonal directions in superposition [@elhage2022toy]; the claim that separate models converge on a shared representation, up to such a map [@huh2024platonic], and its sceptical readings [@groger2026aristotelian; @koepke2026plato]. Local forms: gauge equivariance on manifolds [@cohen2019gauge; @weiler2021coordinate]; parallel transport and holonomy [@needham2021visual]; analogy by parallel transport in hyperbolic space [@tifrea2019poincare; @nickel2017poincare]; invariance to augmentations and its cost [@bardes2022vicreg; @ericsson2021invariance]; variation of anisotropy and intrinsic dimension [@razzhigaev2023shape]. Origin and breaking of the symmetry: factorisation non-uniqueness [@levy2014neural]; implicit bias of gradient descent in matrix factorisation [@gunasekar2017implicit; @arora2019implicit]; privileged bases [@elhage2022toy]; nested embeddings [@kusupati2022matryoshka]; outlier and rogue dimensions [@kovaleva2021bert; @timkey2021rogue; @dettmers2022llmint8]. To add: a classical reference for a configuration being fixed up to rotation by its inner products.
-
-<!-- salvaged from chapters/tests_of_meaning.qmd (snapshot: embedding-technologies-stubs-v2/tests_of_meaning.qmd), section sec-test-translator -->
-
-## The Universal Translator {#sec-test-translator .idea}
-*Two spaces, no dictionary: can the structure of one be mapped onto the structure of the other from the relations alone?*
-
-Varies the language, or the species (lateral). There may be no judge and no ground truth. The test is asymmetric: a pass is informative, a failure is not, because the spaces may differ for reasons that say nothing about meaning. It needs calibration on two human languages before any other case is claimed. Introduced in @sec-symbols-no-inside (idea 15 of `notes/ideas.qmd`); the property it rests on is @sec-prop-arrangement and the symmetries of @sec-prop-invariance.
-
-Rungs (first draft, in order of difficulty; each rung is the control of the next, and the null is a random rotation):
-
-0. Same model, same text, different seeds: can the two spaces be mapped (orthogonal Procrustes with the words as pairs, then with no pairs)? This is the floor: if it fails, nothing above it can be claimed.
-1. Two different models on the same text (SGNS against PPMI-SVD, then models of different architecture and dimension): can their spaces be mapped, and is the map worse than between seeds by more than the seed gap?
-2. Two human languages with no dictionary, and with a small seed dictionary, against the null.
-3. Recovery of structure beyond the words (relations, not points), and a test of order (a shuffled text as the control).
-4. Speculative: an embedding of an animal communication system (whale codas, bird song units) mapped onto a human-language model. There is no ground truth and no judge, and a failure is not informative: the units may not be words, the corpus is small, and the space may differ for reasons that say nothing about meaning. A pass would be informative only if rung 2 passes and a shuffled or synthetic non-language sequence of the same size fails.
-
-Expected reach: this chapter reaches 1 or 2; rung 4 is stated so that it is not claimed. These tests are easier to state than to run, and the author's ideas are kept even if they prove out of reach (dropped ones go to `notes/ideas.qmd`).
-
-## A Geometry of Truth, or a Platonic Space? {#sec-arr-platonic .idea}
-<!-- OPEN (author, 2026-11-29): speculative, kept as an idea. The author's intuition is that if the universal translator (@sec-test-translator) and the Borg Cube (@sec-ch-alien-technology) worked, the embedding spaces would capture a fundamental geometry of truth and not only an improved retrieval system. The note below records why that does not follow by itself, and what would make it testable. -->
-*If two spaces can be aligned from relations alone, and a function recovered from behaviour alone, is there one structure that both are about?*
-
-Levin proposes that the forms and functions of bodies, including bodies that evolution never selected, are drawn from a structured latent space of patterns, from static truths of mathematics to behavioural policies (kinds of minds), which he treats as causal and real in the engineer's sense: what one has to worry about or can exploit [@levin2026ingressing]. He lists the Platonic representation hypothesis [@huh2024platonic] among the ideas to unify with his model, and nothing more; the paper brings no embedding result. The author's reading is that a successful translator and a successful Borg Cube would be evidence for such a space, a geometry of truth, of "the things that work".
-
-What a pass would and would not show. A pass at rung 2 or 4 of @sec-test-translator says that the two systems share relational structure. Three readings fit it, and the book's own tests separate only the first two: (1) the data and the objective explain it (two texts about the same world, trained with the same kind of loss); (2) the world has statistics that any learner on it must recover, so the structure is shared because the world is; (3) a space of forms exists beyond the world, and both systems point into it. A pass at a rung with a null that shuffles the order or uses a non-language sequence (see rung 4) excludes some versions of (1). Nothing in the book's methods distinguishes (3) from (2), and Levin concedes that physicalism and emergence are flexible enough to absorb a single anomaly, so he asks for a research program, not a single result. Convergence is itself contested (@sec-likeness-many-spaces; [@groger2026aristotelian; @koepke2026plato]): after calibration the agreement is mostly local.
-
-A testable version, which does not need his ontology: a direction of truth fitted in one model, tested in another model, in another language and in another modality, and against the contrast of true with commonly asserted (@sec-ch-meaning-and-truth). If it transfers where the text of the corpora differs, it is a candidate for a property of the world and not of a corpus; if it does not, the "geometry of truth" is a geometry of what is said.
-
-Related literature on spaces of the possible, from the bibliography of that paper and read here in the abstracts and first pages only. A space of possible minds as a thing to be mapped, with the dimensions of difference still to be found [@sloman1984space]; a space of possible forms, the morphospace, in which the forms that exist are a small part of those that could [@mcghee2007geometry]; a space of innovations, with the claim that biological and technological innovation search the same kind of space [@wagner2014spaces]. They give the "structured space" of the proposal a meaning that needs no second realm. The deflationary reading has a formal side as well: a macroscale description can carry causal power or a type of information that the microscale lacks, which would make a space of coarse-grained patterns real in the sense of useful, with no ontology added [@hoel2016macro; @varley2022emergence]. If so, an embedding is itself a macroscale of the text, and whether it gains information or only loses it is a question the book can ask of its own spaces. The Varley and Hoel PDF held is the arXiv version of 2021, and the results are those of Boolean networks and small neuronal-like systems, not of embeddings.
-
-Expected reach: none. This section states a reading, and its status is `idea`; the reference stays in the book so that the reading is not lost.
 
 <!-- salvaged from chapters/meaning_as_likeness.qmd (snapshot: embedding-technologies-stubs-v2/meaning_as_likeness.qmd), section sec-likeness-which: the questions that the likeness chapter hands on -->
 
@@ -331,12 +295,6 @@ Here we check how much of what the previous sections found belongs to the meanin
 3. The script `stability.py` takes 2,000 query words and, for each pair of spaces, the share of the $k$ nearest neighbours that they have in common (for $k$ from 1 to 50), averaged over the words: seeds (three seeds of each loss), losses (counting against SGNS against GloVe), texts (the two halves of text8, the text with 10 per cent of it removed, and text8 against an equal amount of fil9 that does not overlap it, the same source with disjoint text). It also gives the agreement of the global geometry, the Spearman correlation of the cosines of 200,000 random pairs. The seed gap is the floor: a difference between losses or texts counts only if it lies clearly below it. The scripts were written and not yet run together, so the figure of the chapter is still the stub.
 :::
 
-## A Latent Space of Papers That Could Exist {#sec-arr-fieldshift .idea}
-<!-- OPEN (author, 2026-12-02): idea, not run; the PDF held is the 2023 preprint, not the published version in Digital Discovery, and only its abstract was read. -->
-*Two fields with a deep symmetry: can the structure of one suggest what is missing in the other?*
-
-O'Brien and colleagues build a tool (FieldSHIFT) that rewrites published studies of neuroscience as studies of developmental bioelectricity, and present the result as a way to explore a latent space of papers that could exist, then test one prediction of it with bioinformatics [@obrien2024latent]. It is a translation between two fields with no dictionary, which makes it a case for rung 3 of @sec-test-translator (relations beyond the words), with a judge that the animal-communication case lacks: the translated hypotheses can be checked against data. What to keep: the control (a random mapping of terms between the fields) and the claim to test (the conservation of mechanisms that the mapping predicts), not the language model that does the rewriting.
-
 ## Candidate Sections {#sec-meaning-as-arrangement-candidates}
 
 Experiments that could go in this chapter, not run:
@@ -348,11 +306,11 @@ Experiments that could go in this chapter, not run:
 
 ## Question and Answer {#sec-meaning-as-arrangement-answer}
 
-*Question:* can two spaces be aligned from relations alone?
+*Question:* what survives a change of coordinates, and can two static spaces be aligned through it?
 
 *Answer:* to be written when the chapter is answered.
 
-*Next:* from messages to machines: can the function of a system we did not build be recovered (@sec-ch-alien-technology)?
+*Next:* from static spaces to systems with no dictionary: can two systems of communication be aligned from relations alone (@sec-ch-universal-translator)?
 
 ## Exercises {#sec-meaning-as-arrangement-exercises}
 

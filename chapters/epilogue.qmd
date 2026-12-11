@@ -13,7 +13,7 @@ The chapters before this one ask how far a vector with a distance can carry each
 |:--|:--|:--|:--|
 | Ultimate Librarian | @sec-ch-meaning-as-likeness to @sec-ch-memory-retrieval | untested | |
 | Last Exam | @sec-ch-meaning-across-scales to @sec-ch-meaning-as-generation | untested | |
-| Universal translator | @sec-ch-meaning-as-arrangement | untested | |
+| Universal translator | @sec-ch-universal-translator | untested | |
 | Alien technology | @sec-ch-alien-technology | untested | |
 The table has no total, because a profile across tests is not an average. The number that matters for a verdict is the literature number for the same approach; ours is a smoke test, run on a laptop, which can fail and cannot rank methods at scale. The probe and the literature row are fixed before a chapter is written, failures are recorded, and the sceptics are part of the row, with their sources (the per-chapter scorecard of the old chapter of tests is in the snapshot `embedding-technologies-stubs-v2/tests_of_meaning.qmd`).
 

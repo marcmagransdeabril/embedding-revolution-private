@@ -1,12 +1,12 @@
 # The Universal Translator and Borg Cube Research Program {.unnumbered}
 
-These two chapters are speculative, and they say so plainly. The universal translator asks whether two spaces can be aligned from relations alone, and the Borg Cube Research Program whether an unknown system's function can be recovered from its behaviour. There is no judge for either, and a failure is not informative: the spaces, or the systems, may differ for reasons that say nothing about meaning. A pass, on a case calibrated first on a toy, is.
+These two chapters are speculative, and they say so plainly. The universal translator asks whether two systems of communication can be aligned from relations alone, which the last chapter of Part I calibrates on static spaces where a judge exists, and the Borg Cube Research Program whether an unknown system's function can be recovered from its behaviour. There is no judge for either, and a failure is not informative: the spaces, or the systems, may differ for reasons that say nothing about meaning. A pass, on a case calibrated first on a toy, is.
 
 The questions of this Part are in @tbl-part-iii-questions.
 
 | Chapter | Question |
 |:----------|:---------------------------------------|
-| @sec-ch-meaning-as-arrangement | can two spaces be aligned from relations alone? |
+| @sec-ch-universal-translator | can two systems of communication be aligned from relations alone? |
 | @sec-ch-alien-technology | can an unknown system's function be recovered from its behaviour? |
 
 : The questions of each chapter of Part III. {#tbl-part-iii-questions}

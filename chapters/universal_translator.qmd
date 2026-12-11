@@ -1,0 +1,86 @@
+---
+status: idea
+---
+
+# The Universal Translator {#sec-ch-universal-translator}
+
+<!-- Task 6 template -->
+*Part III, a speculative test: there is no judge, and a failure is not informative.* This chapter follows @sec-ch-meaning-as-arrangement, which aligns static spaces with a judge, a dictionary and a measured floor, and it takes the same question where those three are missing. **Question: can two systems of communication be aligned from relations alone?**
+
+*Data, models and loss.* Data: spaces of two systems of communication with no dictionary between them, in the order of difficulty of @sec-test-translator: two human languages first, whales and birds, Goedel's shorthand notebooks and SETI only as speculative cases. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once. The static spaces are the calibration of the earlier chapter, and the spaces of current large models are the state of the art that the chapter reads from the literature and does not train.
+
+| Model | Zoo | Role in this chapter |
+|:--|:--|:--|
+| SGNS | @sec-zoo-sgns | the calibrated rungs, run in @sec-ch-meaning-as-arrangement |
+
+The scope is what is left when the three supports of the arrangement chapter are removed. There the two spaces are static, the words are the same or paired by a dictionary, and the disagreement of a space with itself is a measured floor (@sec-one-space-floor). Here the units may not be words, there may be no pairs and no ground truth, and the spaces come from models that we do not train. The state of the art of aligning spaces without parallel data, and of the claim that independently trained models converge, is read from the literature, dated, with the numbers of its authors and with the sceptics (to source; none of it is held in `references/` yet). The static alignment, the symmetries and the floor are the chapter on arrangement (@sec-ch-meaning-as-arrangement); the function of a system that is not a language at all is the next chapter (@sec-ch-alien-technology).
+
+*Goals and expectations (proposed, to be confirmed by the author before any experiment).*
+
+*Goal 1, the calibrated ladder.* The expectation is that the rungs run on static spaces (the same model with two seeds, two models, two human languages with a seed dictionary) pass, because they have a judge, and that they set what a pass means for the rungs that follow; the rungs 3 and 4 of @sec-test-translator are stated so that they are not claimed.
+
+*Goal 2, what the state of the art reaches without pairs.* The expectation, to be taken from the literature and not from a run, is that spaces of two languages can be aligned with no dictionary where the two texts describe a similar world and that the result degrades for distant languages and for small corpora; the sources and their numbers are to be read before this goal is confirmed.
+
+*Goal 3, a pass that cannot be explained by the data.* The expectation is that a pass is informative only against a null that shuffles the order or uses a sequence that is not language, of the same size (@sec-test-translator, rung 4); and that the reading of a pass as evidence for a shared geometry of truth is one of three that the book's methods cannot separate (@sec-arr-platonic).
+
+<!-- salvaged from embedding-technologies-stubs/cross_domain_transfer.qmd, section sec-zero-shot-cross-domain -->
+## Zero-Shot Cross-Domain Transfer {#sec-zero-shot-cross-domain}
+*Transfer through aligned spaces, and the evidence for and against representational convergence across models.*
+
+<!-- salvaged from embedding-technologies-stubs/cross_domain_transfer.qmd, section sec-principles-parameters -->
+## Principles and Parameters {#sec-principles-parameters}
+*Chomsky's picture (1981) of languages as one shared core with a few switches, read geometrically: multilingual models encode grammatical relations in a subspace shared across languages, with directions specific to each (2020), the same shared-plus-specific structure as the concept subspaces of @sec-ch-meaning-as-region.*
+
+<!-- salvaged from embedding-technologies-stubs/contextual_vectors.qmd, section sec-do-different-models-share -->
+## Do Different Models Share a Geometry? {#sec-do-different-models-share}
+*Claims of representational convergence across models, as a bridge to Chapters [-@sec-ch-meaning-as-arrangement] and [-@sec-ch-meaning-across-senses], which take up alignment between spaces and across modalities.*
+
+<!-- salvaged from chapters/tests_of_meaning.qmd (snapshot: embedding-technologies-stubs-v2/tests_of_meaning.qmd), section sec-test-translator -->
+
+## A Ladder of Alignments {#sec-test-translator .idea}
+*Two spaces, no dictionary: can the structure of one be mapped onto the structure of the other from the relations alone?*
+
+Varies the language, or the species (lateral). There may be no judge and no ground truth. The test is asymmetric: a pass is informative, a failure is not, because the spaces may differ for reasons that say nothing about meaning. It needs calibration on two human languages before any other case is claimed. Introduced in @sec-symbols-no-inside (idea 15 of `notes/ideas.qmd`); the property it rests on is @sec-prop-arrangement and the symmetries of @sec-prop-invariance.
+
+Rungs (first draft, in order of difficulty; each rung is the control of the next, and the null is a random rotation):
+
+0. Same model, same text, different seeds: can the two spaces be mapped (orthogonal Procrustes with the words as pairs, then with no pairs)? This is the floor: if it fails, nothing above it can be claimed.
+1. Two different models on the same text (SGNS against PPMI-SVD, then models of different architecture and dimension): can their spaces be mapped, and is the map worse than between seeds by more than the seed gap?
+2. Two human languages with no dictionary, and with a small seed dictionary, against the null.
+3. Recovery of structure beyond the words (relations, not points), and a test of order (a shuffled text as the control).
+4. Speculative: an embedding of an animal communication system (whale codas, bird song units) mapped onto a human-language model. There is no ground truth and no judge, and a failure is not informative: the units may not be words, the corpus is small, and the space may differ for reasons that say nothing about meaning. A pass would be informative only if rung 2 passes and a shuffled or synthetic non-language sequence of the same size fails.
+
+Expected reach: rungs 0 to 2 have a judge and are run on static spaces in @sec-ch-meaning-as-arrangement, so this chapter reads them as calibration; it reaches 3 only as far as the literature does, and rung 4 is stated so that it is not claimed. These tests are easier to state than to run, and the author's ideas are kept even if they prove out of reach (dropped ones go to `notes/ideas.qmd`).
+
+## A Geometry of Truth, or a Platonic Space? {#sec-arr-platonic .idea}
+<!-- OPEN (author, 2026-11-29): speculative, kept as an idea. The author's intuition is that if the universal translator (@sec-test-translator) and the Borg Cube (@sec-ch-alien-technology) worked, the embedding spaces would capture a fundamental geometry of truth and not only an improved retrieval system. The note below records why that does not follow by itself, and what would make it testable. -->
+*If two spaces can be aligned from relations alone, and a function recovered from behaviour alone, is there one structure that both are about?*
+
+Levin proposes that the forms and functions of bodies, including bodies that evolution never selected, are drawn from a structured latent space of patterns, from static truths of mathematics to behavioural policies (kinds of minds), which he treats as causal and real in the engineer's sense: what one has to worry about or can exploit [@levin2026ingressing]. He lists the Platonic representation hypothesis [@huh2024platonic] among the ideas to unify with his model, and nothing more; the paper brings no embedding result. The author's reading is that a successful translator and a successful Borg Cube would be evidence for such a space, a geometry of truth, of "the things that work".
+
+What a pass would and would not show. A pass at rung 2 or 4 of @sec-test-translator says that the two systems share relational structure. Three readings fit it, and the book's own tests separate only the first two: (1) the data and the objective explain it (two texts about the same world, trained with the same kind of loss); (2) the world has statistics that any learner on it must recover, so the structure is shared because the world is; (3) a space of forms exists beyond the world, and both systems point into it. A pass at a rung with a null that shuffles the order or uses a non-language sequence (see rung 4) excludes some versions of (1). Nothing in the book's methods distinguishes (3) from (2), and Levin concedes that physicalism and emergence are flexible enough to absorb a single anomaly, so he asks for a research program, not a single result. Convergence is itself contested (@sec-likeness-many-spaces; [@groger2026aristotelian; @koepke2026plato]): after calibration the agreement is mostly local.
+
+A testable version, which does not need his ontology: a direction of truth fitted in one model, tested in another model, in another language and in another modality, and against the contrast of true with commonly asserted (@sec-ch-meaning-and-truth). If it transfers where the text of the corpora differs, it is a candidate for a property of the world and not of a corpus; if it does not, the "geometry of truth" is a geometry of what is said.
+
+Related literature on spaces of the possible, from the bibliography of that paper and read here in the abstracts and first pages only. A space of possible minds as a thing to be mapped, with the dimensions of difference still to be found [@sloman1984space]; a space of possible forms, the morphospace, in which the forms that exist are a small part of those that could [@mcghee2007geometry]; a space of innovations, with the claim that biological and technological innovation search the same kind of space [@wagner2014spaces]. They give the "structured space" of the proposal a meaning that needs no second realm. The deflationary reading has a formal side as well: a macroscale description can carry causal power or a type of information that the microscale lacks, which would make a space of coarse-grained patterns real in the sense of useful, with no ontology added [@hoel2016macro; @varley2022emergence]. If so, an embedding is itself a macroscale of the text, and whether it gains information or only loses it is a question the book can ask of its own spaces. The Varley and Hoel PDF held is the arXiv version of 2021, and the results are those of Boolean networks and small neuronal-like systems, not of embeddings.
+
+Expected reach: none. This section states a reading, and its status is `idea`; the reference stays in the book so that the reading is not lost.
+
+## A Latent Space of Papers That Could Exist {#sec-arr-fieldshift .idea}
+<!-- OPEN (author, 2026-12-02): idea, not run; the PDF held is the 2023 preprint, not the published version in Digital Discovery, and only its abstract was read. -->
+*Two fields with a deep symmetry: can the structure of one suggest what is missing in the other?*
+
+O'Brien and colleagues build a tool (FieldSHIFT) that rewrites published studies of neuroscience as studies of developmental bioelectricity, and present the result as a way to explore a latent space of papers that could exist, then test one prediction of it with bioinformatics [@obrien2024latent]. It is a translation between two fields with no dictionary, which makes it a case for rung 3 of @sec-test-translator (relations beyond the words), with a judge that the animal-communication case lacks: the translated hypotheses can be checked against data. What to keep: the control (a random mapping of terms between the fields) and the claim to test (the conservation of mechanisms that the mapping predicts), not the language model that does the rewriting.
+
+
+## Question and Answer {#sec-universal-translator-answer}
+
+*Question:* can two systems of communication be aligned from relations alone?
+
+*Answer:* to be written when the chapter is answered.
+
+*Next:* from messages to machines: can the function of a system we did not build be recovered (@sec-ch-alien-technology)?
+
+## Exercises {#sec-universal-translator-exercises}
+
+At most ten: six or seven to think over or look up, two or three to reproduce a result or a figure. To be written with the chapter.
