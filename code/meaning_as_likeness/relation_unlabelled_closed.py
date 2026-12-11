@@ -282,13 +282,17 @@ def step_report(rater: str, per_group: int, asks: int, tag: str) -> None:
 
 def main(argv: list[str]) -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("step", choices=["label", "consolidate", "report"])
-    parser.add_argument("--rater", choices=["opus", "qwen"], required=True)
+    parser.add_argument("step", nargs="?", choices=["label", "consolidate", "report"])
+    parser.add_argument("--rater", choices=["opus", "qwen"], default="qwen")
     parser.add_argument("--per-group", type=int, default=PER_GROUP)
     parser.add_argument("--asks", type=int, default=ASKS)
     parser.add_argument("--tag", default="")
     parser.add_argument("--limit", type=int)
     a = parser.parse_args(argv)
+    if a.step is None:  # no model is called: what `make test-code` runs
+        print("usage: python relation_unlabelled_closed.py {label | consolidate | report} [--rater qwen|opus] [--per-group N] [--asks K] "
+              "[--tag T] [--limit B]")
+        return
     if a.step == "label":
         label(a.rater, a.per_group, a.asks, a.tag, a.limit)
         _, lines = read_lines(files(a.rater, a.tag)["labels"])

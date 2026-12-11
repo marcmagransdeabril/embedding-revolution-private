@@ -1,0 +1,10 @@
+{
+ "map": {
+  "agent-patient": "encyclopedic",
+  "context_dependent": "encyclopedic",
+  "homonym": "homonym",
+  "homophone": "homonym",
+  "related_terms": "encyclopedic",
+  "semantic_field": "encyclopedic"
+ }
+}

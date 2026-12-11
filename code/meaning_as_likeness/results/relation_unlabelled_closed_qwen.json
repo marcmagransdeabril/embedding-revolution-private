@@ -1,0 +1,5706 @@
+{
+ "asks": 3,
+ "control": {
+  "any relation": {
+   "antonym": [
+    0.98,
+    0.95,
+    1.0
+   ],
+   "co-hyponym": [
+    0.42,
+    0.32,
+    0.52
+   ],
+   "derivation": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "encyclopedic": [
+    0.95,
+    0.9,
+    0.99
+   ],
+   "hypernym": [
+    0.59,
+    0.5,
+    0.6802499999999998
+   ],
+   "inflection": [
+    0.99,
+    0.97,
+    1.0
+   ],
+   "meronym": [
+    0.87,
+    0.81,
+    0.93
+   ],
+   "synonym": [
+    0.83,
+    0.76,
+    0.9
+   ]
+  },
+  "confusion": {
+   "antonym": {
+    "antonym": 93,
+    "co-hyponym": 3,
+    "derivation": 0,
+    "encyclopedic": 2,
+    "hypernym": 0,
+    "inflection": 0,
+    "meronym": 0,
+    "none": 2,
+    "other names only": 0,
+    "pairs": 100,
+    "synonym": 1
+   },
+   "co-hyponym": {
+    "antonym": 4,
+    "co-hyponym": 22,
+    "derivation": 0,
+    "encyclopedic": 9,
+    "hypernym": 1,
+    "inflection": 0,
+    "meronym": 2,
+    "none": 58,
+    "other names only": 1,
+    "pairs": 100,
+    "synonym": 3
+   },
+   "derivation": {
+    "antonym": 2,
+    "co-hyponym": 0,
+    "derivation": 82,
+    "encyclopedic": 7,
+    "hypernym": 0,
+    "inflection": 8,
+    "meronym": 0,
+    "none": 0,
+    "other names only": 1,
+    "pairs": 100,
+    "synonym": 1
+   },
+   "encyclopedic": {
+    "antonym": 1,
+    "co-hyponym": 5,
+    "derivation": 1,
+    "encyclopedic": 83,
+    "hypernym": 3,
+    "inflection": 0,
+    "meronym": 0,
+    "none": 5,
+    "other names only": 1,
+    "pairs": 100,
+    "synonym": 1
+   },
+   "hypernym": {
+    "antonym": 1,
+    "co-hyponym": 12,
+    "derivation": 1,
+    "encyclopedic": 14,
+    "hypernym": 6,
+    "inflection": 0,
+    "meronym": 5,
+    "none": 41,
+    "other names only": 0,
+    "pairs": 100,
+    "synonym": 21
+   },
+   "inflection": {
+    "antonym": 0,
+    "co-hyponym": 0,
+    "derivation": 13,
+    "encyclopedic": 0,
+    "hypernym": 0,
+    "inflection": 83,
+    "meronym": 1,
+    "none": 1,
+    "other names only": 2,
+    "pairs": 100,
+    "synonym": 0
+   },
+   "meronym": {
+    "antonym": 2,
+    "co-hyponym": 8,
+    "derivation": 5,
+    "encyclopedic": 48,
+    "hypernym": 4,
+    "inflection": 0,
+    "meronym": 17,
+    "none": 13,
+    "other names only": 0,
+    "pairs": 100,
+    "synonym": 5
+   },
+   "synonym": {
+    "antonym": 1,
+    "co-hyponym": 8,
+    "derivation": 7,
+    "encyclopedic": 7,
+    "hypernym": 2,
+    "inflection": 0,
+    "meronym": 2,
+    "none": 17,
+    "other names only": 0,
+    "pairs": 100,
+    "synonym": 59
+   }
+  },
+  "none": {
+   "all known": [
+    0.17125,
+    0.1425,
+    0.19625
+   ],
+   "antonym": [
+    0.02,
+    0.0,
+    0.05
+   ],
+   "co-hyponym": [
+    0.58,
+    0.48,
+    0.68
+   ],
+   "derivation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "encyclopedic": [
+    0.05,
+    0.01,
+    0.1
+   ],
+   "hypernym": [
+    0.41,
+    0.31975000000000003,
+    0.5
+   ],
+   "inflection": [
+    0.01,
+    0.0,
+    0.03
+   ],
+   "meronym": [
+    0.13,
+    0.07,
+    0.19
+   ],
+   "synonym": [
+    0.17,
+    0.1,
+    0.24
+   ]
+  },
+  "precision": {
+   "antonym": {
+    "relations": [
+     "antonym"
+    ],
+    "value": [
+     0.9230769230769231,
+     0.8695652173913043,
+     0.9711607142857143
+    ]
+   },
+   "co-hyponym": {
+    "relations": [
+     "co-hyponym"
+    ],
+    "value": [
+     0.5,
+     0.3691836734693878,
+     0.6226492421899165
+    ]
+   },
+   "derivation": {
+    "relations": [
+     "derivation"
+    ],
+    "value": [
+     0.7706422018348624,
+     0.6922872340425532,
+     0.8448607427055703
+    ]
+   },
+   "encyclopedic": {
+    "relations": [
+     "encyclopedic"
+    ],
+    "value": [
+     0.48823529411764705,
+     0.4107142857142857,
+     0.5687736742424242
+    ]
+   },
+   "hypernym": {
+    "relations": [
+     "hypernym"
+    ],
+    "value": [
+     0.5,
+     0.23518099547511312,
+     0.75
+    ]
+   },
+   "inflection": {
+    "relations": [
+     "inflection"
+    ],
+    "value": [
+     0.978021978021978,
+     0.945637243191591,
+     1.0
+    ]
+   },
+   "meronym": {
+    "relations": [
+     "meronym"
+    ],
+    "value": [
+     0.6666666666666666,
+     0.4799565217391304,
+     0.8421052631578947
+    ]
+   },
+   "synonym": {
+    "relations": [
+     "synonym"
+    ],
+    "value": [
+     0.7142857142857143,
+     0.6170027214250371,
+     0.8052141887962784
+    ]
+   }
+  },
+  "recall": {
+   "antonym": [
+    0.93,
+    0.88,
+    0.98
+   ],
+   "co-hyponym": [
+    0.22,
+    0.14,
+    0.3
+   ],
+   "derivation": [
+    0.82,
+    0.74,
+    0.89
+   ],
+   "encyclopedic": [
+    0.83,
+    0.75,
+    0.9
+   ],
+   "hypernym": [
+    0.06,
+    0.02,
+    0.11
+   ],
+   "inflection": [
+    0.83,
+    0.75,
+    0.9
+   ],
+   "meronym": [
+    0.17,
+    0.1,
+    0.25
+   ],
+   "synonym": [
+    0.59,
+    0.49975,
+    0.69
+   ]
+  },
+  "shared canonical names": {}
+ },
+ "differences": {
+  "far in both minus random, any": [
+   0.0,
+   -0.07,
+   0.07999999999999999
+  ],
+  "far in both minus random, no relation": [
+   -0.09000000000000001,
+   -0.17024999999999998,
+   0.0
+  ],
+  "near in both minus far in both": [
+   0.38999999999999996,
+   0.29,
+   0.5
+  ],
+  "near in both minus random, no relation": [
+   0.29999999999999993,
+   0.18,
+   0.41999999999999993
+  ],
+  "random, no relation minus random, any": [
+   0.09000000000000001,
+   -0.009999999999999995,
+   0.18
+  ]
+ },
+ "known pairs": 800,
+ "model": "qwen3.6:35b-a3b (closed list, 3 asks, majority)",
+ "named relation": {
+  "far in both": [
+   0.08,
+   0.03,
+   0.14
+  ],
+  "near in both": [
+   0.47,
+   0.37,
+   0.56
+  ],
+  "random, any": [
+   0.08,
+   0.03,
+   0.14
+  ],
+  "random, no relation": [
+   0.17,
+   0.1,
+   0.24
+  ]
+ },
+ "only an other relation": {
+  "far in both": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "near in both": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, any": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "random, no relation": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "open": {
+  "far in both": {
+   "any relation": [
+    0.08,
+    0.03,
+    0.14
+   ],
+   "groups": [
+    {
+     "count": 92,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": -0.156,
+        "SGNS": -0.129
+       },
+       "id": "p0020",
+       "names": [],
+       "words": [
+        "branch",
+        "quotation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.133,
+        "SGNS": -0.135
+       },
+       "id": "p0035",
+       "names": [],
+       "words": [
+        "disjunction",
+        "subterranean"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.113,
+        "SGNS": -0.157
+       },
+       "id": "p0047",
+       "names": [],
+       "words": [
+        "inflationary",
+        "tortured"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.148
+       },
+       "id": "p0059",
+       "names": [],
+       "words": [
+        "opera",
+        "conditional"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.151,
+        "SGNS": -0.202
+       },
+       "id": "p0064",
+       "names": [],
+       "words": [
+        "australasia",
+        "kubrick"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.159,
+        "SGNS": -0.116
+       },
+       "id": "p0065",
+       "names": [],
+       "words": [
+        "offshoot",
+        "spacecraft"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.097,
+        "SGNS": -0.141
+       },
+       "id": "p0079",
+       "names": [],
+       "words": [
+        "related",
+        "ade"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.12,
+        "SGNS": -0.155
+       },
+       "id": "p0085",
+       "names": [],
+       "words": [
+        "gregory",
+        "allowable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.163,
+        "SGNS": -0.122
+       },
+       "id": "p0090",
+       "names": [],
+       "words": [
+        "robotics",
+        "spots"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.104,
+        "SGNS": -0.144
+       },
+       "id": "p0094",
+       "names": [],
+       "words": [
+        "er",
+        "centering"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.115,
+        "SGNS": -0.119
+       },
+       "id": "p0126",
+       "names": [],
+       "words": [
+        "round",
+        "gifted"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.163,
+        "SGNS": -0.14
+       },
+       "id": "p0130",
+       "names": [],
+       "words": [
+        "skunk",
+        "successive"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.149,
+        "SGNS": -0.144
+       },
+       "id": "p0133",
+       "names": [],
+       "words": [
+        "briefly",
+        "guideline"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.122,
+        "SGNS": -0.11
+       },
+       "id": "p0147",
+       "names": [],
+       "words": [
+        "noel",
+        "cords"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.123,
+        "SGNS": -0.151
+       },
+       "id": "p0152",
+       "names": [],
+       "words": [
+        "zimmer",
+        "display"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.139,
+        "SGNS": -0.136
+       },
+       "id": "p0165",
+       "names": [],
+       "words": [
+        "hostility",
+        "laboratory"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.109,
+        "SGNS": -0.112
+       },
+       "id": "p0177",
+       "names": [],
+       "words": [
+        "semen",
+        "residential"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.096,
+        "SGNS": -0.182
+       },
+       "id": "p0180",
+       "names": [],
+       "words": [
+        "android",
+        "consult"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.135,
+        "SGNS": -0.13
+       },
+       "id": "p0187",
+       "names": [],
+       "words": [
+        "surprised",
+        "coaxial"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.124,
+        "SGNS": -0.114
+       },
+       "id": "p0189",
+       "names": [],
+       "words": [
+        "club",
+        "utilised"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.13
+       },
+       "id": "p0191",
+       "names": [],
+       "words": [
+        "boone",
+        "unwanted"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.135,
+        "SGNS": -0.103
+       },
+       "id": "p0205",
+       "names": [],
+       "words": [
+        "edgar",
+        "aloes"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.127
+       },
+       "id": "p0207",
+       "names": [],
+       "words": [
+        "determination",
+        "spa"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.158,
+        "SGNS": -0.162
+       },
+       "id": "p0209",
+       "names": [],
+       "words": [
+        "olympiad",
+        "hide"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.124
+       },
+       "id": "p0214",
+       "names": [],
+       "words": [
+        "theft",
+        "tun"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.15
+       },
+       "id": "p0221",
+       "names": [],
+       "words": [
+        "cm",
+        "dishonest"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.104,
+        "SGNS": -0.133
+       },
+       "id": "p0230",
+       "names": [],
+       "words": [
+        "neutral",
+        "sorcerer"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.106,
+        "SGNS": -0.174
+       },
+       "id": "p0237",
+       "names": [],
+       "words": [
+        "sire",
+        "yugoslavian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.113
+       },
+       "id": "p0244",
+       "names": [],
+       "words": [
+        "deaf",
+        "elasticity"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.102,
+        "SGNS": -0.106
+       },
+       "id": "p0248",
+       "names": [],
+       "words": [
+        "encroachment",
+        "fr"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.148
+       },
+       "id": "p0255",
+       "names": [],
+       "words": [
+        "yes",
+        "yorktown"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.124
+       },
+       "id": "p0264",
+       "names": [],
+       "words": [
+        "lisbon",
+        "whip"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.152,
+        "SGNS": -0.183
+       },
+       "id": "p0273",
+       "names": [],
+       "words": [
+        "discredited",
+        "krishna"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.096,
+        "SGNS": -0.139
+       },
+       "id": "p0276",
+       "names": [],
+       "words": [
+        "privately",
+        "midpoint"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.1,
+        "SGNS": -0.131
+       },
+       "id": "p0287",
+       "names": [],
+       "words": [
+        "contemporaries",
+        "redirect"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.121,
+        "SGNS": -0.108
+       },
+       "id": "p0290",
+       "names": [],
+       "words": [
+        "space",
+        "faux"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.114,
+        "SGNS": -0.142
+       },
+       "id": "p0308",
+       "names": [],
+       "words": [
+        "territorial",
+        "copycat"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.113,
+        "SGNS": -0.122
+       },
+       "id": "p0335",
+       "names": [],
+       "words": [
+        "soviets",
+        "tarot"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.1,
+        "SGNS": -0.104
+       },
+       "id": "p0370",
+       "names": [],
+       "words": [
+        "clue",
+        "overseas"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.157,
+        "SGNS": -0.108
+       },
+       "id": "p0378",
+       "names": [],
+       "words": [
+        "code",
+        "sweating"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.127
+       },
+       "id": "p0386",
+       "names": [],
+       "words": [
+        "hedge",
+        "expressed"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.111,
+        "SGNS": -0.133
+       },
+       "id": "p0411",
+       "names": [],
+       "words": [
+        "shaved",
+        "harmonic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.104,
+        "SGNS": -0.105
+       },
+       "id": "p0451",
+       "names": [],
+       "words": [
+        "luxemburg",
+        "visual"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.102,
+        "SGNS": -0.12
+       },
+       "id": "p0473",
+       "names": [],
+       "words": [
+        "terminology",
+        "burned"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.137,
+        "SGNS": -0.196
+       },
+       "id": "p0508",
+       "names": [],
+       "words": [
+        "cytochrome",
+        "sweeping"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.112,
+        "SGNS": -0.137
+       },
+       "id": "p0515",
+       "names": [],
+       "words": [
+        "peasantry",
+        "ny"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.097,
+        "SGNS": -0.128
+       },
+       "id": "p0530",
+       "names": [],
+       "words": [
+        "marcel",
+        "supplant"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.098,
+        "SGNS": -0.126
+       },
+       "id": "p0534",
+       "names": [],
+       "words": [
+        "teacher",
+        "clade"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.141,
+        "SGNS": -0.135
+       },
+       "id": "p0541",
+       "names": [],
+       "words": [
+        "trainee",
+        "novelette"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.105,
+        "SGNS": -0.104
+       },
+       "id": "p0564",
+       "names": [],
+       "words": [
+        "peerage",
+        "ut"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.12,
+        "SGNS": -0.124
+       },
+       "id": "p0598",
+       "names": [],
+       "words": [
+        "trent",
+        "rupee"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.192,
+        "SGNS": -0.12
+       },
+       "id": "p0608",
+       "names": [],
+       "words": [
+        "btu",
+        "eyes"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.102,
+        "SGNS": -0.198
+       },
+       "id": "p0609",
+       "names": [],
+       "words": [
+        "diverse",
+        "marat"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.166,
+        "SGNS": -0.194
+       },
+       "id": "p0623",
+       "names": [],
+       "words": [
+        "visit",
+        "ism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.12
+       },
+       "id": "p0644",
+       "names": [],
+       "words": [
+        "know",
+        "liberalisation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.133,
+        "SGNS": -0.113
+       },
+       "id": "p0647",
+       "names": [],
+       "words": [
+        "determining",
+        "restless"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.098,
+        "SGNS": -0.113
+       },
+       "id": "p0652",
+       "names": [],
+       "words": [
+        "expressionism",
+        "service"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.096,
+        "SGNS": -0.107
+       },
+       "id": "p0656",
+       "names": [],
+       "words": [
+        "cf",
+        "timetable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.117,
+        "SGNS": -0.123
+       },
+       "id": "p0676",
+       "names": [],
+       "words": [
+        "vicious",
+        "geophysical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.111,
+        "SGNS": -0.211
+       },
+       "id": "p0679",
+       "names": [],
+       "words": [
+        "eon",
+        "convince"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.101,
+        "SGNS": -0.108
+       },
+       "id": "p0682",
+       "names": [],
+       "words": [
+        "promote",
+        "thucydides"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.11,
+        "SGNS": -0.106
+       },
+       "id": "p0696",
+       "names": [],
+       "words": [
+        "workshop",
+        "gib"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.167,
+        "SGNS": -0.122
+       },
+       "id": "p0699",
+       "names": [],
+       "words": [
+        "comp",
+        "richness"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.111,
+        "SGNS": -0.163
+       },
+       "id": "p0705",
+       "names": [],
+       "words": [
+        "generalize",
+        "ankara"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.105,
+        "SGNS": -0.161
+       },
+       "id": "p0709",
+       "names": [],
+       "words": [
+        "literacy",
+        "flaming"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.175,
+        "SGNS": -0.161
+       },
+       "id": "p0726",
+       "names": [],
+       "words": [
+        "refusal",
+        "tier"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.135,
+        "SGNS": -0.11
+       },
+       "id": "p0727",
+       "names": [],
+       "words": [
+        "venice",
+        "chop"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.185
+       },
+       "id": "p0738",
+       "names": [],
+       "words": [
+        "assemble",
+        "islam"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.136,
+        "SGNS": -0.152
+       },
+       "id": "p0747",
+       "names": [],
+       "words": [
+        "colombia",
+        "stunned"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.104,
+        "SGNS": -0.113
+       },
+       "id": "p0750",
+       "names": [],
+       "words": [
+        "catapult",
+        "homosexual"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.1,
+        "SGNS": -0.12
+       },
+       "id": "p0758",
+       "names": [],
+       "words": [
+        "consolidate",
+        "queer"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.112,
+        "SGNS": -0.112
+       },
+       "id": "p0760",
+       "names": [],
+       "words": [
+        "setback",
+        "mythology"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.135,
+        "SGNS": -0.136
+       },
+       "id": "p0761",
+       "names": [],
+       "words": [
+        "interview",
+        "economical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.105,
+        "SGNS": -0.124
+       },
+       "id": "p0772",
+       "names": [],
+       "words": [
+        "regain",
+        "witty"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.098,
+        "SGNS": -0.112
+       },
+       "id": "p0790",
+       "names": [],
+       "words": [
+        "cryptographic",
+        "aurora"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.097,
+        "SGNS": -0.142
+       },
+       "id": "p0804",
+       "names": [],
+       "words": [
+        "server",
+        "allegorical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.112,
+        "SGNS": -0.138
+       },
+       "id": "p0806",
+       "names": [],
+       "words": [
+        "tracker",
+        "feminine"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.116,
+        "SGNS": -0.166
+       },
+       "id": "p0811",
+       "names": [],
+       "words": [
+        "household",
+        "breakaway"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.131,
+        "SGNS": -0.143
+       },
+       "id": "p0841",
+       "names": [],
+       "words": [
+        "focal",
+        "mcintosh"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.108,
+        "SGNS": -0.168
+       },
+       "id": "p0843",
+       "names": [],
+       "words": [
+        "ephemeral",
+        "omega"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.11,
+        "SGNS": -0.113
+       },
+       "id": "p0849",
+       "names": [],
+       "words": [
+        "tet",
+        "realm"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.15,
+        "SGNS": -0.112
+       },
+       "id": "p0862",
+       "names": [],
+       "words": [
+        "searching",
+        "segregation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.11,
+        "SGNS": -0.118
+       },
+       "id": "p0871",
+       "names": [],
+       "words": [
+        "class",
+        "drilled"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.157,
+        "SGNS": -0.208
+       },
+       "id": "p0874",
+       "names": [],
+       "words": [
+        "bulletin",
+        "necklace"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.141,
+        "SGNS": -0.105
+       },
+       "id": "p0884",
+       "names": [],
+       "words": [
+        "association",
+        "stylistic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.174,
+        "SGNS": -0.114
+       },
+       "id": "p0893",
+       "names": [],
+       "words": [
+        "pilot",
+        "indignation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.133,
+        "SGNS": -0.115
+       },
+       "id": "p0894",
+       "names": [],
+       "words": [
+        "convection",
+        "secret"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.157,
+        "SGNS": -0.156
+       },
+       "id": "p0900",
+       "names": [],
+       "words": [
+        "anathema",
+        "montana"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.139,
+        "SGNS": -0.159
+       },
+       "id": "p0914",
+       "names": [],
+       "words": [
+        "zoological",
+        "misery"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.099,
+        "SGNS": -0.176
+       },
+       "id": "p0930",
+       "names": [],
+       "words": [
+        "penal",
+        "versatile"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.105,
+        "SGNS": -0.113
+       },
+       "id": "p0945",
+       "names": [],
+       "words": [
+        "frequent",
+        "quantized"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.138,
+        "SGNS": -0.128
+       },
+       "id": "p0956",
+       "names": [],
+       "words": [
+        "andalusia",
+        "professional"
+       ]
+      }
+     ],
+     "relation": "none",
+     "share": [
+      0.92,
+      0.86,
+      0.97
+     ]
+    },
+    {
+     "count": 7,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": -0.141,
+        "SGNS": -0.149
+       },
+       "id": "p0257",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "nineteenth",
+        "farad"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.126,
+        "SGNS": -0.115
+       },
+       "id": "p0265",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "latin",
+        "gale"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.15,
+        "SGNS": -0.112
+       },
+       "id": "p0382",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "edwin",
+        "conurbation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.122,
+        "SGNS": -0.131
+       },
+       "id": "p0480",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "bm",
+        "drinking"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.105,
+        "SGNS": -0.117
+       },
+       "id": "p0661",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "beijing",
+        "supposition"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.126,
+        "SGNS": -0.115
+       },
+       "id": "p0673",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "b",
+        "peleus"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.119,
+        "SGNS": -0.108
+       },
+       "id": "p0692",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "incite",
+        "linnaeus"
+       ]
+      }
+     ],
+     "relation": "encyclopedic",
+     "share": [
+      0.07,
+      0.02,
+      0.12
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": -0.169,
+        "SGNS": -0.177
+       },
+       "id": "p0302",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "nb",
+        "retaliation"
+       ]
+      }
+     ],
+     "relation": "antonym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "judged by a dictionary": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "none": [
+    0.92,
+    0.86,
+    0.97
+   ],
+   "pairs": 100,
+   "relations per pair": [
+    0.08,
+    0.03,
+    0.14
+   ]
+  },
+  "near in both": {
+   "any relation": [
+    0.47,
+    0.37,
+    0.56
+   ],
+   "groups": [
+    {
+     "count": 53,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.464,
+        "SGNS": 0.41
+       },
+       "id": "q0021",
+       "names": [],
+       "words": [
+        "certainty",
+        "understand"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.482,
+        "SGNS": 0.453
+       },
+       "id": "q0023",
+       "names": [],
+       "words": [
+        "gamut",
+        "cyan"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.577,
+        "SGNS": 0.396
+       },
+       "id": "q0032",
+       "names": [],
+       "words": [
+        "reckless",
+        "mischievous"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.518,
+        "SGNS": 0.441
+       },
+       "id": "q0055",
+       "names": [],
+       "words": [
+        "sayers",
+        "murphy"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.674,
+        "SGNS": 0.573
+       },
+       "id": "q0056",
+       "names": [],
+       "words": [
+        "introduce",
+        "adopt"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.521,
+        "SGNS": 0.503
+       },
+       "id": "q0119",
+       "names": [],
+       "words": [
+        "aquarium",
+        "bird"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.502,
+        "SGNS": 0.409
+       },
+       "id": "q0165",
+       "names": [],
+       "words": [
+        "organizational",
+        "enhance"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.743,
+        "SGNS": 0.448
+       },
+       "id": "q0186",
+       "names": [],
+       "words": [
+        "untreated",
+        "coronary"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.555,
+        "SGNS": 0.45
+       },
+       "id": "q0211",
+       "names": [],
+       "words": [
+        "nanny",
+        "protagonist"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.586,
+        "SGNS": 0.41
+       },
+       "id": "q0266",
+       "names": [],
+       "words": [
+        "clement",
+        "dominic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.651,
+        "SGNS": 0.417
+       },
+       "id": "q0308",
+       "names": [],
+       "words": [
+        "hear",
+        "sure"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.59,
+        "SGNS": 0.435
+       },
+       "id": "q0311",
+       "names": [],
+       "words": [
+        "selenium",
+        "phosphate"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.436,
+        "SGNS": 0.433
+       },
+       "id": "q0411",
+       "names": [],
+       "words": [
+        "empiricism",
+        "rhetoric"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.6,
+        "SGNS": 0.559
+       },
+       "id": "q0453",
+       "names": [],
+       "words": [
+        "cause",
+        "prolonged"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.467,
+        "SGNS": 0.445
+       },
+       "id": "q0478",
+       "names": [],
+       "words": [
+        "federally",
+        "state"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.544,
+        "SGNS": 0.504
+       },
+       "id": "q0522",
+       "names": [],
+       "words": [
+        "epidemiology",
+        "hyperthyroidism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.474,
+        "SGNS": 0.457
+       },
+       "id": "q0576",
+       "names": [],
+       "words": [
+        "nullification",
+        "condemnation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.452,
+        "SGNS": 0.515
+       },
+       "id": "q0581",
+       "names": [],
+       "words": [
+        "threaded",
+        "byte"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.47,
+        "SGNS": 0.43
+       },
+       "id": "q0587",
+       "names": [],
+       "words": [
+        "arid",
+        "extremity"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.52,
+        "SGNS": 0.423
+       },
+       "id": "q0666",
+       "names": [],
+       "words": [
+        "bats",
+        "basal"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.511,
+        "SGNS": 0.427
+       },
+       "id": "q0696",
+       "names": [],
+       "words": [
+        "habitable",
+        "horizon"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.521,
+        "SGNS": 0.497
+       },
+       "id": "q0703",
+       "names": [],
+       "words": [
+        "perfection",
+        "knowledge"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.583,
+        "SGNS": 0.578
+       },
+       "id": "q0713",
+       "names": [],
+       "words": [
+        "fetal",
+        "puberty"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.463,
+        "SGNS": 0.5
+       },
+       "id": "q0762",
+       "names": [],
+       "words": [
+        "geometrically",
+        "scalar"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.497,
+        "SGNS": 0.412
+       },
+       "id": "q0815",
+       "names": [],
+       "words": [
+        "enforced",
+        "governmental"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.847,
+        "SGNS": 0.574
+       },
+       "id": "q0875",
+       "names": [],
+       "words": [
+        "cardinality",
+        "measurable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.531,
+        "SGNS": 0.455
+       },
+       "id": "q0886",
+       "names": [],
+       "words": [
+        "sentence",
+        "pleading"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.546,
+        "SGNS": 0.518
+       },
+       "id": "q0902",
+       "names": [],
+       "words": [
+        "methodology",
+        "algorithmic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.471,
+        "SGNS": 0.443
+       },
+       "id": "q0920",
+       "names": [],
+       "words": [
+        "superposition",
+        "arbitrary"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.512,
+        "SGNS": 0.409
+       },
+       "id": "q1256",
+       "names": [],
+       "words": [
+        "insecticide",
+        "viral"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.501,
+        "SGNS": 0.476
+       },
+       "id": "q1288",
+       "names": [],
+       "words": [
+        "implemented",
+        "package"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.739,
+        "SGNS": 0.65
+       },
+       "id": "q1407",
+       "names": [],
+       "words": [
+        "phenylalanine",
+        "lactic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.631,
+        "SGNS": 0.499
+       },
+       "id": "q1416",
+       "names": [],
+       "words": [
+        "payload",
+        "lm"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.583,
+        "SGNS": 0.426
+       },
+       "id": "q1420",
+       "names": [],
+       "words": [
+        "summation",
+        "calculating"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.448,
+        "SGNS": 0.464
+       },
+       "id": "q1559",
+       "names": [],
+       "words": [
+        "fresco",
+        "paleolithic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.441,
+        "SGNS": 0.448
+       },
+       "id": "q1587",
+       "names": [],
+       "words": [
+        "vertical",
+        "crest"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.599,
+        "SGNS": 0.462
+       },
+       "id": "q1630",
+       "names": [],
+       "words": [
+        "handball",
+        "champion"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.666,
+        "SGNS": 0.535
+       },
+       "id": "q1700",
+       "names": [],
+       "words": [
+        "faith",
+        "sacrament"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.549,
+        "SGNS": 0.435
+       },
+       "id": "q1734",
+       "names": [],
+       "words": [
+        "hiding",
+        "wounded"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.446,
+        "SGNS": 0.429
+       },
+       "id": "q1752",
+       "names": [],
+       "words": [
+        "retaliation",
+        "brutally"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.682,
+        "SGNS": 0.524
+       },
+       "id": "q1795",
+       "names": [],
+       "words": [
+        "netscape",
+        "acrobat"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.704,
+        "SGNS": 0.504
+       },
+       "id": "q1808",
+       "names": [],
+       "words": [
+        "robin",
+        "glen"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.533,
+        "SGNS": 0.44
+       },
+       "id": "q1819",
+       "names": [],
+       "words": [
+        "curd",
+        "minestrone"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.516,
+        "SGNS": 0.417
+       },
+       "id": "q1913",
+       "names": [],
+       "words": [
+        "yes",
+        "go"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.511,
+        "SGNS": 0.46
+       },
+       "id": "q1943",
+       "names": [],
+       "words": [
+        "research",
+        "developmental"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.512,
+        "SGNS": 0.429
+       },
+       "id": "q1991",
+       "names": [],
+       "words": [
+        "conception",
+        "kabbalah"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.442,
+        "SGNS": 0.444
+       },
+       "id": "q1998",
+       "names": [],
+       "words": [
+        "stardom",
+        "duo"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.553,
+        "SGNS": 0.473
+       },
+       "id": "q2012",
+       "names": [],
+       "words": [
+        "witty",
+        "memorable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.621,
+        "SGNS": 0.414
+       },
+       "id": "q2112",
+       "names": [],
+       "words": [
+        "moniker",
+        "dynamite"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.453,
+        "SGNS": 0.444
+       },
+       "id": "q2116",
+       "names": [],
+       "words": [
+        "depend",
+        "compensate"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.441,
+        "SGNS": 0.546
+       },
+       "id": "q2234",
+       "names": [],
+       "words": [
+        "insane",
+        "suffering"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.463,
+        "SGNS": 0.415
+       },
+       "id": "q2431",
+       "names": [],
+       "words": [
+        "characteristically",
+        "timbre"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.471,
+        "SGNS": 0.583
+       },
+       "id": "q2444",
+       "names": [],
+       "words": [
+        "identifier",
+        "browser"
+       ]
+      }
+     ],
+     "relation": "none",
+     "share": [
+      0.53,
+      0.44,
+      0.63
+     ]
+    },
+    {
+     "count": 26,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.503,
+        "SGNS": 0.408
+       },
+       "id": "q0072",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "utrecht",
+        "bavaria"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.463,
+        "SGNS": 0.466
+       },
+       "id": "q0140",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "essay",
+        "spenser"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.661,
+        "SGNS": 0.565
+       },
+       "id": "q0510",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "glycine",
+        "cytochrome"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.693,
+        "SGNS": 0.493
+       },
+       "id": "q0519",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "monotheistic",
+        "tenet"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.593,
+        "SGNS": 0.488
+       },
+       "id": "q0737",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "shortstop",
+        "milwaukee"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.526,
+        "SGNS": 0.501
+       },
+       "id": "q0767",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "penitent",
+        "martyrdom"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.558,
+        "SGNS": 0.417
+       },
+       "id": "q0801",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "chop",
+        "lettuce"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.512,
+        "SGNS": 0.443
+       },
+       "id": "q0851",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "ecuador",
+        "columbian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.575,
+        "SGNS": 0.452
+       },
+       "id": "q0870",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "mycenaean",
+        "inscription"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.496,
+        "SGNS": 0.425
+       },
+       "id": "q0898",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "detachment",
+        "military"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.444,
+        "SGNS": 0.451
+       },
+       "id": "q0984",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "feed",
+        "nursery"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.512,
+        "SGNS": 0.446
+       },
+       "id": "q1081",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "discomfort",
+        "heart"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.599,
+        "SGNS": 0.415
+       },
+       "id": "q1127",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "jung",
+        "ernst"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.44,
+        "SGNS": 0.449
+       },
+       "id": "q1157",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "taped",
+        "tv"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.532,
+        "SGNS": 0.411
+       },
+       "id": "q1159",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "ethnically",
+        "sardinian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.665,
+        "SGNS": 0.537
+       },
+       "id": "q1259",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "sperm",
+        "mating"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.457,
+        "SGNS": 0.424
+       },
+       "id": "q1441",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "cheerful",
+        "smile"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.46,
+        "SGNS": 0.428
+       },
+       "id": "q1491",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "chorale",
+        "goethe"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.683,
+        "SGNS": 0.436
+       },
+       "id": "q1558",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "baldwin",
+        "empress"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.617,
+        "SGNS": 0.484
+       },
+       "id": "q1673",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "buying",
+        "buyer"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.55,
+        "SGNS": 0.504
+       },
+       "id": "q1911",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "scholarship",
+        "biblical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.455,
+        "SGNS": 0.517
+       },
+       "id": "q2004",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "acadian",
+        "alberta"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.459,
+        "SGNS": 0.487
+       },
+       "id": "q2145",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "walloon",
+        "holland"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.513,
+        "SGNS": 0.505
+       },
+       "id": "q2343",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "anderson",
+        "american"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.55,
+        "SGNS": 0.477
+       },
+       "id": "q2373",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "manifesto",
+        "stalinism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.589,
+        "SGNS": 0.427
+       },
+       "id": "q2375",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "parliamentary",
+        "convene"
+       ]
+      }
+     ],
+     "relation": "encyclopedic",
+     "share": [
+      0.26,
+      0.18,
+      0.35
+     ]
+    },
+    {
+     "count": 11,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.526,
+        "SGNS": 0.406
+       },
+       "id": "q0036",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "episcopalian",
+        "jehovah"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.46,
+        "SGNS": 0.428
+       },
+       "id": "q0222",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "sinatra",
+        "loren"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.859,
+        "SGNS": 0.661
+       },
+       "id": "q0595",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "hexagonal",
+        "octahedron"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.495,
+        "SGNS": 0.469
+       },
+       "id": "q1247",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "overly",
+        "equally"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.46,
+        "SGNS": 0.411
+       },
+       "id": "q1662",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "trail",
+        "glen"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.516,
+        "SGNS": 0.443
+       },
+       "id": "q1681",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "hermitage",
+        "guggenheim"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.655,
+        "SGNS": 0.644
+       },
+       "id": "q1803",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "sensory",
+        "consciousness"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.46,
+        "SGNS": 0.433
+       },
+       "id": "q1814",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "speak",
+        "think"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.807,
+        "SGNS": 0.575
+       },
+       "id": "q2084",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "herodotus",
+        "pliny"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.875,
+        "SGNS": 0.535
+       },
+       "id": "q2213",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "pentecostal",
+        "lutheranism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.48,
+        "SGNS": 0.454
+       },
+       "id": "q2387",
+       "names": [
+        "co-hyponym"
+       ],
+       "words": [
+        "sorry",
+        "silly"
+       ]
+      }
+     ],
+     "relation": "co-hyponym",
+     "share": [
+      0.11,
+      0.05,
+      0.18
+     ]
+    },
+    {
+     "count": 4,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.507,
+        "SGNS": 0.475
+       },
+       "id": "q0096",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "literal",
+        "metaphor"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.469,
+        "SGNS": 0.424
+       },
+       "id": "q0173",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "hardened",
+        "thin"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.44,
+        "SGNS": 0.434
+       },
+       "id": "q1648",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "concentric",
+        "anisotropic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.56,
+        "SGNS": 0.467
+       },
+       "id": "q1651",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "confident",
+        "dismay"
+       ]
+      }
+     ],
+     "relation": "antonym",
+     "share": [
+      0.04,
+      0.01,
+      0.08
+     ]
+    },
+    {
+     "count": 3,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.504,
+        "SGNS": 0.429
+       },
+       "id": "q0517",
+       "names": [
+        "hypernym"
+       ],
+       "words": [
+        "monsoon",
+        "storm"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.628,
+        "SGNS": 0.539
+       },
+       "id": "q1301",
+       "names": [
+        "hypernym"
+       ],
+       "words": [
+        "enactment",
+        "laws"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.632,
+        "SGNS": 0.493
+       },
+       "id": "q1679",
+       "names": [
+        "hypernym"
+       ],
+       "words": [
+        "quartz",
+        "gemstone"
+       ]
+      }
+     ],
+     "relation": "hypernym",
+     "share": [
+      0.03,
+      0.0,
+      0.07
+     ]
+    },
+    {
+     "count": 2,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.495,
+        "SGNS": 0.404
+       },
+       "id": "q1429",
+       "names": [
+        "derivation"
+       ],
+       "words": [
+        "physics",
+        "inertial"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.713,
+        "SGNS": 0.489
+       },
+       "id": "q1683",
+       "names": [
+        "derivation"
+       ],
+       "words": [
+        "addiction",
+        "obsessive"
+       ]
+      }
+     ],
+     "relation": "derivation",
+     "share": [
+      0.02,
+      0.0,
+      0.05
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.504,
+        "SGNS": 0.429
+       },
+       "id": "q0517",
+       "names": [
+        "meronym"
+       ],
+       "words": [
+        "monsoon",
+        "storm"
+       ]
+      }
+     ],
+     "relation": "meronym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.496,
+        "SGNS": 0.398
+       },
+       "id": "q0899",
+       "names": [
+        "synonym"
+       ],
+       "words": [
+        "dismal",
+        "miserable"
+       ]
+      }
+     ],
+     "relation": "synonym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "judged by a dictionary": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "none": [
+    0.53,
+    0.44,
+    0.63
+   ],
+   "pairs": 100,
+   "relations per pair": [
+    0.48,
+    0.38,
+    0.58
+   ]
+  },
+  "random, any": {
+   "any relation": [
+    0.08,
+    0.03,
+    0.14
+   ],
+   "groups": [
+    {
+     "count": 92,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.201,
+        "SGNS": 0.258
+       },
+       "id": "q0001",
+       "names": [],
+       "words": [
+        "collective",
+        "convenience"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.11,
+        "SGNS": 0.144
+       },
+       "id": "q0002",
+       "names": [],
+       "words": [
+        "roth",
+        "bringing"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.001,
+        "SGNS": 0.188
+       },
+       "id": "q0005",
+       "names": [],
+       "words": [
+        "rally",
+        "cable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.14,
+        "SGNS": 0.158
+       },
+       "id": "q0007",
+       "names": [],
+       "words": [
+        "basil",
+        "shanghai"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.054,
+        "SGNS": 0.021
+       },
+       "id": "q0014",
+       "names": [],
+       "words": [
+        "absolute",
+        "filmmaker"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.001,
+        "SGNS": 0.051
+       },
+       "id": "q0015",
+       "names": [],
+       "words": [
+        "primacy",
+        "eight"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.076,
+        "SGNS": -0.096
+       },
+       "id": "q0020",
+       "names": [],
+       "words": [
+        "mayoral",
+        "convert"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.072,
+        "SGNS": 0.22
+       },
+       "id": "q0029",
+       "names": [],
+       "words": [
+        "westernmost",
+        "reconstruct"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.071,
+        "SGNS": 0.221
+       },
+       "id": "q0039",
+       "names": [],
+       "words": [
+        "thyroid",
+        "mag"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.014,
+        "SGNS": 0.046
+       },
+       "id": "q0042",
+       "names": [],
+       "words": [
+        "collagen",
+        "ives"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.064,
+        "SGNS": 0.179
+       },
+       "id": "q0049",
+       "names": [],
+       "words": [
+        "oriole",
+        "each"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.197,
+        "SGNS": 0.235
+       },
+       "id": "q0051",
+       "names": [],
+       "words": [
+        "rehabilitation",
+        "visit"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.074,
+        "SGNS": -0.047
+       },
+       "id": "q0052",
+       "names": [],
+       "words": [
+        "staunchly",
+        "dos"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.058,
+        "SGNS": 0.101
+       },
+       "id": "q0054",
+       "names": [],
+       "words": [
+        "switch",
+        "noted"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.048,
+        "SGNS": -0.042
+       },
+       "id": "q0063",
+       "names": [],
+       "words": [
+        "intangible",
+        "harpoon"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.097,
+        "SGNS": 0.094
+       },
+       "id": "q0065",
+       "names": [],
+       "words": [
+        "monomer",
+        "strategy"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.033,
+        "SGNS": 0.156
+       },
+       "id": "q0067",
+       "names": [],
+       "words": [
+        "skeleton",
+        "statement"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.103,
+        "SGNS": 0.048
+       },
+       "id": "q0069",
+       "names": [],
+       "words": [
+        "swaziland",
+        "superintendent"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.151,
+        "SGNS": 0.147
+       },
+       "id": "q0070",
+       "names": [],
+       "words": [
+        "tentative",
+        "manichaeism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.124,
+        "SGNS": 0.027
+       },
+       "id": "q0082",
+       "names": [],
+       "words": [
+        "subsurface",
+        "distinctively"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.114,
+        "SGNS": 0.215
+       },
+       "id": "q0087",
+       "names": [],
+       "words": [
+        "colorful",
+        "cartoonist"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.159,
+        "SGNS": 0.066
+       },
+       "id": "q0101",
+       "names": [],
+       "words": [
+        "amusing",
+        "adult"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.006,
+        "SGNS": -0.022
+       },
+       "id": "q0103",
+       "names": [],
+       "words": [
+        "father",
+        "aa"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.209,
+        "SGNS": 0.226
+       },
+       "id": "q0104",
+       "names": [],
+       "words": [
+        "translate",
+        "interrupt"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.048,
+        "SGNS": 0.041
+       },
+       "id": "q0105",
+       "names": [],
+       "words": [
+        "scripted",
+        "geographical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.137,
+        "SGNS": 0.13
+       },
+       "id": "q0107",
+       "names": [],
+       "words": [
+        "aegis",
+        "android"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.32,
+        "SGNS": 0.105
+       },
+       "id": "q0109",
+       "names": [],
+       "words": [
+        "precaution",
+        "misogyny"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.011,
+        "SGNS": 0.135
+       },
+       "id": "q0113",
+       "names": [],
+       "words": [
+        "marrakesh",
+        "symbolic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.091,
+        "SGNS": 0.08
+       },
+       "id": "q0114",
+       "names": [],
+       "words": [
+        "billiards",
+        "herbaceous"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.039,
+        "SGNS": 0.161
+       },
+       "id": "q0122",
+       "names": [],
+       "words": [
+        "geology",
+        "indivisible"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.027,
+        "SGNS": -0.013
+       },
+       "id": "q0137",
+       "names": [],
+       "words": [
+        "astrobiology",
+        "saxe"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.055,
+        "SGNS": 0.051
+       },
+       "id": "q0153",
+       "names": [],
+       "words": [
+        "passion",
+        "aspirin"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.078,
+        "SGNS": 0.287
+       },
+       "id": "q0158",
+       "names": [],
+       "words": [
+        "scale",
+        "factorization"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.015,
+        "SGNS": 0.022
+       },
+       "id": "q0168",
+       "names": [],
+       "words": [
+        "himmler",
+        "neuron"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.102,
+        "SGNS": 0.077
+       },
+       "id": "q0183",
+       "names": [],
+       "words": [
+        "hook",
+        "huygens"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.05,
+        "SGNS": 0.056
+       },
+       "id": "q0190",
+       "names": [],
+       "words": [
+        "seeker",
+        "fijian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.215,
+        "SGNS": 0.104
+       },
+       "id": "q0193",
+       "names": [],
+       "words": [
+        "appellation",
+        "faulty"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.286,
+        "SGNS": 0.255
+       },
+       "id": "q0196",
+       "names": [],
+       "words": [
+        "stylistic",
+        "benchmark"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.008,
+        "SGNS": 0.101
+       },
+       "id": "q0198",
+       "names": [],
+       "words": [
+        "toll",
+        "predominant"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.024,
+        "SGNS": 0.068
+       },
+       "id": "q0199",
+       "names": [],
+       "words": [
+        "arcade",
+        "reputation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.018,
+        "SGNS": 0.048
+       },
+       "id": "q0212",
+       "names": [],
+       "words": [
+        "unreleased",
+        "transcendence"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.029,
+        "SGNS": 0.09
+       },
+       "id": "q0214",
+       "names": [],
+       "words": [
+        "invasion",
+        "lined"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.01,
+        "SGNS": 0.017
+       },
+       "id": "q0227",
+       "names": [],
+       "words": [
+        "milestone",
+        "girl"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.171,
+        "SGNS": 0.142
+       },
+       "id": "q0229",
+       "names": [],
+       "words": [
+        "marrakesh",
+        "doric"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.006,
+        "SGNS": -0.031
+       },
+       "id": "q0245",
+       "names": [],
+       "words": [
+        "dawson",
+        "helios"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.095,
+        "SGNS": 0.048
+       },
+       "id": "q0247",
+       "names": [],
+       "words": [
+        "meson",
+        "ellison"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.182,
+        "SGNS": 0.291
+       },
+       "id": "q0249",
+       "names": [],
+       "words": [
+        "save",
+        "unfinished"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.234,
+        "SGNS": 0.123
+       },
+       "id": "q0254",
+       "names": [],
+       "words": [
+        "concealed",
+        "struggling"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.048,
+        "SGNS": -0.098
+       },
+       "id": "q0257",
+       "names": [],
+       "words": [
+        "oppression",
+        "sacramento"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.014,
+        "SGNS": -0.01
+       },
+       "id": "q0258",
+       "names": [],
+       "words": [
+        "bright",
+        "audit"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.13,
+        "SGNS": 0.141
+       },
+       "id": "q0260",
+       "names": [],
+       "words": [
+        "experiential",
+        "prominence"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.19,
+        "SGNS": 0.087
+       },
+       "id": "q0275",
+       "names": [],
+       "words": [
+        "impress",
+        "wholly"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.248,
+        "SGNS": 0.26
+       },
+       "id": "q0282",
+       "names": [],
+       "words": [
+        "veterinary",
+        "improve"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.047,
+        "SGNS": 0.039
+       },
+       "id": "q0292",
+       "names": [],
+       "words": [
+        "rematch",
+        "multiple"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.004,
+        "SGNS": 0.027
+       },
+       "id": "q0295",
+       "names": [],
+       "words": [
+        "correctness",
+        "peerage"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.309,
+        "SGNS": 0.282
+       },
+       "id": "q0298",
+       "names": [],
+       "words": [
+        "examination",
+        "sociological"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.145,
+        "SGNS": 0.179
+       },
+       "id": "q0306",
+       "names": [],
+       "words": [
+        "conscript",
+        "fashioned"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.112,
+        "SGNS": 0.047
+       },
+       "id": "q0309",
+       "names": [],
+       "words": [
+        "seventies",
+        "eel"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.014,
+        "SGNS": 0.04
+       },
+       "id": "q0324",
+       "names": [],
+       "words": [
+        "compensation",
+        "links"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.03,
+        "SGNS": -0.009
+       },
+       "id": "q0329",
+       "names": [],
+       "words": [
+        "abdominal",
+        "favorable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.036,
+        "SGNS": 0.065
+       },
+       "id": "q0340",
+       "names": [],
+       "words": [
+        "montage",
+        "adversely"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.278,
+        "SGNS": 0.289
+       },
+       "id": "q0342",
+       "names": [],
+       "words": [
+        "dressing",
+        "despair"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.139,
+        "SGNS": -0.132
+       },
+       "id": "q0346",
+       "names": [],
+       "words": [
+        "elaborate",
+        "durango"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.199,
+        "SGNS": 0.061
+       },
+       "id": "q0354",
+       "names": [],
+       "words": [
+        "originator",
+        "broom"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.038,
+        "SGNS": 0.11
+       },
+       "id": "q0355",
+       "names": [],
+       "words": [
+        "biochemist",
+        "brahman"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.335,
+        "SGNS": 0.347
+       },
+       "id": "q0356",
+       "names": [],
+       "words": [
+        "baseline",
+        "sampling"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.084,
+        "SGNS": 0.108
+       },
+       "id": "q0358",
+       "names": [],
+       "words": [
+        "strengthening",
+        "tablet"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.015,
+        "SGNS": -0.054
+       },
+       "id": "q0362",
+       "names": [],
+       "words": [
+        "catalytic",
+        "hominid"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.057,
+        "SGNS": -0.026
+       },
+       "id": "q0369",
+       "names": [],
+       "words": [
+        "gogh",
+        "recognise"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.044,
+        "SGNS": -0.125
+       },
+       "id": "q0371",
+       "names": [],
+       "words": [
+        "lambert",
+        "allocate"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.074,
+        "SGNS": 0.14
+       },
+       "id": "q0377",
+       "names": [],
+       "words": [
+        "strengthening",
+        "electronically"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.155,
+        "SGNS": 0.135
+       },
+       "id": "q0388",
+       "names": [],
+       "words": [
+        "hang",
+        "humble"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.01,
+        "SGNS": 0.1
+       },
+       "id": "q0390",
+       "names": [],
+       "words": [
+        "simplex",
+        "bradley"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.057,
+        "SGNS": 0.115
+       },
+       "id": "q0403",
+       "names": [],
+       "words": [
+        "exilic",
+        "organize"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.015,
+        "SGNS": 0.13
+       },
+       "id": "q0405",
+       "names": [],
+       "words": [
+        "michelson",
+        "terrified"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.023,
+        "SGNS": -0.064
+       },
+       "id": "q0408",
+       "names": [],
+       "words": [
+        "figure",
+        "airlift"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.21,
+        "SGNS": 0.158
+       },
+       "id": "q0409",
+       "names": [],
+       "words": [
+        "qualification",
+        "literal"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.008,
+        "SGNS": 0.097
+       },
+       "id": "q0415",
+       "names": [],
+       "words": [
+        "pulsar",
+        "sheffield"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.06,
+        "SGNS": 0.206
+       },
+       "id": "q0426",
+       "names": [],
+       "words": [
+        "demonic",
+        "press"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.235,
+        "SGNS": 0.064
+       },
+       "id": "q0432",
+       "names": [],
+       "words": [
+        "dm",
+        "hogan"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.04,
+        "SGNS": -0.127
+       },
+       "id": "q0438",
+       "names": [],
+       "words": [
+        "steele",
+        "deportation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.125,
+        "SGNS": 0.003
+       },
+       "id": "q0444",
+       "names": [],
+       "words": [
+        "circumstance",
+        "mortar"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.011,
+        "SGNS": 0.079
+       },
+       "id": "q0446",
+       "names": [],
+       "words": [
+        "catch",
+        "banker"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.003,
+        "SGNS": -0.028
+       },
+       "id": "q0448",
+       "names": [],
+       "words": [
+        "anatomical",
+        "overly"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.046,
+        "SGNS": 0.066
+       },
+       "id": "q0466",
+       "names": [],
+       "words": [
+        "dock",
+        "instructional"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.097,
+        "SGNS": 0.121
+       },
+       "id": "q0468",
+       "names": [],
+       "words": [
+        "athenian",
+        "baton"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.038,
+        "SGNS": 0.217
+       },
+       "id": "q0469",
+       "names": [],
+       "words": [
+        "ro",
+        "enclosing"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.122,
+        "SGNS": 0.077
+       },
+       "id": "q0473",
+       "names": [],
+       "words": [
+        "puppeteer",
+        "viewpoint"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.288,
+        "SGNS": 0.262
+       },
+       "id": "q0476",
+       "names": [],
+       "words": [
+        "elimination",
+        "unbiased"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.057,
+        "SGNS": 0.147
+       },
+       "id": "q0477",
+       "names": [],
+       "words": [
+        "ordovician",
+        "xxii"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.227,
+        "SGNS": 0.068
+       },
+       "id": "q0482",
+       "names": [],
+       "words": [
+        "polite",
+        "weave"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.056,
+        "SGNS": 0.041
+       },
+       "id": "q0489",
+       "names": [],
+       "words": [
+        "baldrick",
+        "autoimmune"
+       ]
+      }
+     ],
+     "relation": "none",
+     "share": [
+      0.92,
+      0.86,
+      0.97
+     ]
+    },
+    {
+     "count": 5,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": -0.032,
+        "SGNS": 0.13
+       },
+       "id": "q0043",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "planck",
+        "thyroid"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.032,
+        "SGNS": 0.245
+       },
+       "id": "q0150",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "el",
+        "madagascar"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.08,
+        "SGNS": 0.141
+       },
+       "id": "q0313",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "lebanon",
+        "royalty"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.188,
+        "SGNS": 0.11
+       },
+       "id": "q0321",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "bauhaus",
+        "leary"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.187,
+        "SGNS": 0.391
+       },
+       "id": "q0366",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "comedian",
+        "lev"
+       ]
+      }
+     ],
+     "relation": "encyclopedic",
+     "share": [
+      0.05,
+      0.01,
+      0.1
+     ]
+    },
+    {
+     "count": 2,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.193,
+        "SGNS": 0.205
+       },
+       "id": "q0026",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "allied",
+        "unfavourable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.078,
+        "SGNS": 0.196
+       },
+       "id": "q0175",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "implicated",
+        "annihilated"
+       ]
+      }
+     ],
+     "relation": "antonym",
+     "share": [
+      0.02,
+      0.0,
+      0.05
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.168,
+        "SGNS": 0.09
+       },
+       "id": "q0237",
+       "names": [
+        "derivation"
+       ],
+       "words": [
+        "transsexual",
+        "ism"
+       ]
+      }
+     ],
+     "relation": "derivation",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "judged by a dictionary": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "none": [
+    0.92,
+    0.86,
+    0.97
+   ],
+   "pairs": 100,
+   "relations per pair": [
+    0.08,
+    0.03,
+    0.14
+   ]
+  },
+  "random, no relation": {
+   "any relation": [
+    0.17,
+    0.1,
+    0.24
+   ],
+   "groups": [
+    {
+     "count": 83,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.117,
+        "SGNS": 0.059
+       },
+       "id": "q0008",
+       "names": [],
+       "words": [
+        "cultured",
+        "armistice"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.304,
+        "SGNS": 0.343
+       },
+       "id": "q0010",
+       "names": [],
+       "words": [
+        "overt",
+        "excuse"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.176,
+        "SGNS": 0.07
+       },
+       "id": "q0011",
+       "names": [],
+       "words": [
+        "nicotine",
+        "darkened"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.233,
+        "SGNS": 0.269
+       },
+       "id": "q0012",
+       "names": [],
+       "words": [
+        "haifa",
+        "scarcely"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.021,
+        "SGNS": 0.203
+       },
+       "id": "q0016",
+       "names": [],
+       "words": [
+        "chaplin",
+        "luxury"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.081,
+        "SGNS": 0.023
+       },
+       "id": "q0024",
+       "names": [],
+       "words": [
+        "emu",
+        "ariadne"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.276,
+        "SGNS": 0.362
+       },
+       "id": "q0025",
+       "names": [],
+       "words": [
+        "disaster",
+        "hostage"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.051,
+        "SGNS": 0.02
+       },
+       "id": "q0033",
+       "names": [],
+       "words": [
+        "reaching",
+        "cajun"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.29,
+        "SGNS": 0.205
+       },
+       "id": "q0034",
+       "names": [],
+       "words": [
+        "bad",
+        "accordingly"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.005,
+        "SGNS": 0.046
+       },
+       "id": "q0040",
+       "names": [],
+       "words": [
+        "duo",
+        "secularism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.046,
+        "SGNS": 0.065
+       },
+       "id": "q0045",
+       "names": [],
+       "words": [
+        "avian",
+        "midrash"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.169,
+        "SGNS": 0.069
+       },
+       "id": "q0046",
+       "names": [],
+       "words": [
+        "sometime",
+        "faroese"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.276,
+        "SGNS": 0.202
+       },
+       "id": "q0047",
+       "names": [],
+       "words": [
+        "privilege",
+        "engels"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.015,
+        "SGNS": 0.02
+       },
+       "id": "q0050",
+       "names": [],
+       "words": [
+        "disney",
+        "kantian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.224,
+        "SGNS": 0.145
+       },
+       "id": "q0053",
+       "names": [],
+       "words": [
+        "fully",
+        "focus"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.07,
+        "SGNS": 0.001
+       },
+       "id": "q0058",
+       "names": [],
+       "words": [
+        "fatality",
+        "crest"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.115,
+        "SGNS": 0.198
+       },
+       "id": "q0059",
+       "names": [],
+       "words": [
+        "pressure",
+        "ideology"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.217,
+        "SGNS": 0.271
+       },
+       "id": "q0060",
+       "names": [],
+       "words": [
+        "draco",
+        "promptly"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.362,
+        "SGNS": 0.328
+       },
+       "id": "q0061",
+       "names": [],
+       "words": [
+        "extraordinary",
+        "cruel"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.226,
+        "SGNS": 0.094
+       },
+       "id": "q0064",
+       "names": [],
+       "words": [
+        "realist",
+        "heterogeneous"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.117,
+        "SGNS": 0.184
+       },
+       "id": "q0068",
+       "names": [],
+       "words": [
+        "consolidated",
+        "kidnapping"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.152,
+        "SGNS": 0.143
+       },
+       "id": "q0071",
+       "names": [],
+       "words": [
+        "registered",
+        "batch"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.198,
+        "SGNS": 0.162
+       },
+       "id": "q0075",
+       "names": [],
+       "words": [
+        "fate",
+        "visionary"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.04,
+        "SGNS": 0.134
+       },
+       "id": "q0078",
+       "names": [],
+       "words": [
+        "fitzgerald",
+        "subjectivity"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.012,
+        "SGNS": 0.055
+       },
+       "id": "q0079",
+       "names": [],
+       "words": [
+        "overt",
+        "here"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.025,
+        "SGNS": 0.21
+       },
+       "id": "q0083",
+       "names": [],
+       "words": [
+        "combo",
+        "marvel"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.081,
+        "SGNS": 0.182
+       },
+       "id": "q0084",
+       "names": [],
+       "words": [
+        "ladder",
+        "webster"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.032,
+        "SGNS": 0.065
+       },
+       "id": "q0085",
+       "names": [],
+       "words": [
+        "eritrean",
+        "obsession"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.137,
+        "SGNS": 0.161
+       },
+       "id": "q0086",
+       "names": [],
+       "words": [
+        "aroused",
+        "burr"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.326,
+        "SGNS": 0.166
+       },
+       "id": "q0088",
+       "names": [],
+       "words": [
+        "derived",
+        "fatty"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.035,
+        "SGNS": 0.183
+       },
+       "id": "q0089",
+       "names": [],
+       "words": [
+        "outer",
+        "guarantee"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.039,
+        "SGNS": 0.054
+       },
+       "id": "q0091",
+       "names": [],
+       "words": [
+        "proverbs",
+        "london"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.149,
+        "SGNS": 0.091
+       },
+       "id": "q0093",
+       "names": [],
+       "words": [
+        "mirror",
+        "smaller"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.056,
+        "SGNS": 0.084
+       },
+       "id": "q0097",
+       "names": [],
+       "words": [
+        "binary",
+        "pretend"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.07,
+        "SGNS": 0.053
+       },
+       "id": "q0102",
+       "names": [],
+       "words": [
+        "realization",
+        "keyboardist"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.029,
+        "SGNS": 0.022
+       },
+       "id": "q0111",
+       "names": [],
+       "words": [
+        "buffer",
+        "montezuma"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.308,
+        "SGNS": 0.227
+       },
+       "id": "q0121",
+       "names": [],
+       "words": [
+        "resist",
+        "ultimate"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.035,
+        "SGNS": 0.045
+       },
+       "id": "q0128",
+       "names": [],
+       "words": [
+        "world",
+        "varying"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.028,
+        "SGNS": 0.074
+       },
+       "id": "q0130",
+       "names": [],
+       "words": [
+        "dynamics",
+        "vietnam"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.188,
+        "SGNS": 0.217
+       },
+       "id": "q0136",
+       "names": [],
+       "words": [
+        "plaque",
+        "sidewalk"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.017,
+        "SGNS": 0.053
+       },
+       "id": "q0138",
+       "names": [],
+       "words": [
+        "train",
+        "augustinian"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.051,
+        "SGNS": 0.081
+       },
+       "id": "q0141",
+       "names": [],
+       "words": [
+        "neutrino",
+        "nationality"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.166,
+        "SGNS": 0.146
+       },
+       "id": "q0143",
+       "names": [],
+       "words": [
+        "indirectly",
+        "debris"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.032,
+        "SGNS": 0.155
+       },
+       "id": "q0144",
+       "names": [],
+       "words": [
+        "latency",
+        "fighter"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.005,
+        "SGNS": 0.137
+       },
+       "id": "q0152",
+       "names": [],
+       "words": [
+        "largely",
+        "frictional"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.013,
+        "SGNS": 0.064
+       },
+       "id": "q0166",
+       "names": [],
+       "words": [
+        "jacobite",
+        "vegetable"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.055,
+        "SGNS": 0.106
+       },
+       "id": "q0169",
+       "names": [],
+       "words": [
+        "epistemological",
+        "boar"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.046,
+        "SGNS": -0.054
+       },
+       "id": "q0176",
+       "names": [],
+       "words": [
+        "imperium",
+        "migratory"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.005,
+        "SGNS": 0.192
+       },
+       "id": "q0178",
+       "names": [],
+       "words": [
+        "passover",
+        "but"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.015,
+        "SGNS": 0.14
+       },
+       "id": "q0188",
+       "names": [],
+       "words": [
+        "shear",
+        "tennis"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.21,
+        "SGNS": 0.299
+       },
+       "id": "q0194",
+       "names": [],
+       "words": [
+        "june",
+        "flight"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.043,
+        "SGNS": 0.094
+       },
+       "id": "q0200",
+       "names": [],
+       "words": [
+        "equinox",
+        "deterioration"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.04,
+        "SGNS": 0.065
+       },
+       "id": "q0201",
+       "names": [],
+       "words": [
+        "relationship",
+        "aquila"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.101,
+        "SGNS": 0.324
+       },
+       "id": "q0202",
+       "names": [],
+       "words": [
+        "monroe",
+        "cannon"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.035,
+        "SGNS": 0.138
+       },
+       "id": "q0203",
+       "names": [],
+       "words": [
+        "philology",
+        "deceptive"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.302,
+        "SGNS": 0.363
+       },
+       "id": "q0205",
+       "names": [],
+       "words": [
+        "extinction",
+        "hypothetical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.152,
+        "SGNS": 0.276
+       },
+       "id": "q0207",
+       "names": [],
+       "words": [
+        "grocery",
+        "allergy"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.037,
+        "SGNS": -0.053
+       },
+       "id": "q0208",
+       "names": [],
+       "words": [
+        "cooper",
+        "determination"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.062,
+        "SGNS": 0.049
+       },
+       "id": "q0216",
+       "names": [],
+       "words": [
+        "kin",
+        "albert"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.029,
+        "SGNS": 0.033
+       },
+       "id": "q0219",
+       "names": [],
+       "words": [
+        "shy",
+        "speedway"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.04,
+        "SGNS": 0.018
+       },
+       "id": "q0223",
+       "names": [],
+       "words": [
+        "domicile",
+        "cd"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.164,
+        "SGNS": 0.188
+       },
+       "id": "q0224",
+       "names": [],
+       "words": [
+        "except",
+        "cow"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.016,
+        "SGNS": 0.118
+       },
+       "id": "q0225",
+       "names": [],
+       "words": [
+        "propane",
+        "orbiter"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.148,
+        "SGNS": 0.08
+       },
+       "id": "q0226",
+       "names": [],
+       "words": [
+        "projected",
+        "docking"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.078,
+        "SGNS": -0.005
+       },
+       "id": "q0230",
+       "names": [],
+       "words": [
+        "copious",
+        "ram"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.001,
+        "SGNS": 0.079
+       },
+       "id": "q0231",
+       "names": [],
+       "words": [
+        "rumor",
+        "output"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.257,
+        "SGNS": 0.262
+       },
+       "id": "q0232",
+       "names": [],
+       "words": [
+        "executioner",
+        "tee"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.033,
+        "SGNS": 0.13
+       },
+       "id": "q0236",
+       "names": [],
+       "words": [
+        "alive",
+        "sax"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.065,
+        "SGNS": 0.194
+       },
+       "id": "q0241",
+       "names": [],
+       "words": [
+        "football",
+        "wi"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.151,
+        "SGNS": 0.17
+       },
+       "id": "q0242",
+       "names": [],
+       "words": [
+        "diminished",
+        "appropriation"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.023,
+        "SGNS": 0.005
+       },
+       "id": "q0243",
+       "names": [],
+       "words": [
+        "efficient",
+        "ara"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.264,
+        "SGNS": 0.234
+       },
+       "id": "q0244",
+       "names": [],
+       "words": [
+        "gris",
+        "milan"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.082,
+        "SGNS": 0.123
+       },
+       "id": "q0250",
+       "names": [],
+       "words": [
+        "divorce",
+        "grammatical"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.038,
+        "SGNS": 0.125
+       },
+       "id": "q0253",
+       "names": [],
+       "words": [
+        "savings",
+        "pinto"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.016,
+        "SGNS": 0.317
+       },
+       "id": "q0259",
+       "names": [],
+       "words": [
+        "mozambique",
+        "mart"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.145,
+        "SGNS": 0.251
+       },
+       "id": "q0270",
+       "names": [],
+       "words": [
+        "examination",
+        "pragmatism"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.055,
+        "SGNS": 0.051
+       },
+       "id": "q0272",
+       "names": [],
+       "words": [
+        "seated",
+        "inexpensive"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.039,
+        "SGNS": 0.029
+       },
+       "id": "q0273",
+       "names": [],
+       "words": [
+        "tearing",
+        "colour"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.011,
+        "SGNS": 0.074
+       },
+       "id": "q0274",
+       "names": [],
+       "words": [
+        "election",
+        "divergence"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.084,
+        "SGNS": 0.184
+       },
+       "id": "q0276",
+       "names": [],
+       "words": [
+        "perth",
+        "encounter"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.025,
+        "SGNS": 0.024
+       },
+       "id": "q0280",
+       "names": [],
+       "words": [
+        "candle",
+        "harbour"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.063,
+        "SGNS": -0.037
+       },
+       "id": "q0287",
+       "names": [],
+       "words": [
+        "connors",
+        "bluish"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.03,
+        "SGNS": 0.132
+       },
+       "id": "q0288",
+       "names": [],
+       "words": [
+        "interpol",
+        "similarly"
+       ]
+      }
+     ],
+     "relation": "none",
+     "share": [
+      0.83,
+      0.76,
+      0.9
+     ]
+    },
+    {
+     "count": 13,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.128,
+        "SGNS": 0.265
+       },
+       "id": "q0018",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "beheading",
+        "walking"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.034,
+        "SGNS": 0.106
+       },
+       "id": "q0048",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "mauritius",
+        "journalistic"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.06,
+        "SGNS": 0.062
+       },
+       "id": "q0076",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "benin",
+        "transformed"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.05,
+        "SGNS": 0.039
+       },
+       "id": "q0092",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "radically",
+        "pennsylvania"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.112,
+        "SGNS": 0.138
+       },
+       "id": "q0094",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "legislation",
+        "einstein"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.1,
+        "SGNS": 0.125
+       },
+       "id": "q0180",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "riding",
+        "listed"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.018,
+        "SGNS": 0.092
+       },
+       "id": "q0181",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "med",
+        "lutheran"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.012,
+        "SGNS": 0.023
+       },
+       "id": "q0217",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "english",
+        "caretaker"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.402,
+        "SGNS": 0.386
+       },
+       "id": "q0228",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "soldier",
+        "fortress"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": -0.069,
+        "SGNS": -0.104
+       },
+       "id": "q0234",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "gps",
+        "manchu"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.046,
+        "SGNS": 0.055
+       },
+       "id": "q0238",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "kg",
+        "berne"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.06,
+        "SGNS": -0.06
+       },
+       "id": "q0261",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "dome",
+        "bs"
+       ]
+      },
+      {
+       "cosine": {
+        "PPMI-SVD": 0.001,
+        "SGNS": -0.033
+       },
+       "id": "q0284",
+       "names": [
+        "encyclopedic"
+       ],
+       "words": [
+        "tate",
+        "sadness"
+       ]
+      }
+     ],
+     "relation": "encyclopedic",
+     "share": [
+      0.13,
+      0.07,
+      0.19
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.41,
+        "SGNS": 0.323
+       },
+       "id": "q0112",
+       "names": [
+        "antonym"
+       ],
+       "words": [
+        "fast",
+        "simultaneous"
+       ]
+      }
+     ],
+     "relation": "antonym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.044,
+        "SGNS": 0.137
+       },
+       "id": "q0191",
+       "names": [
+        "derivation"
+       ],
+       "words": [
+        "successive",
+        "derived"
+       ]
+      }
+     ],
+     "relation": "derivation",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.251,
+        "SGNS": 0.27
+       },
+       "id": "q0209",
+       "names": [
+        "meronym"
+       ],
+       "words": [
+        "lady",
+        "veil"
+       ]
+      }
+     ],
+     "relation": "meronym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    },
+    {
+     "count": 1,
+     "pairs": [
+      {
+       "cosine": {
+        "PPMI-SVD": 0.179,
+        "SGNS": 0.226
+       },
+       "id": "q0197",
+       "names": [
+        "synonym"
+       ],
+       "words": [
+        "supporting",
+        "excellent"
+       ]
+      }
+     ],
+     "relation": "synonym",
+     "share": [
+      0.01,
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "judged by a dictionary": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "none": [
+    0.83,
+    0.76,
+    0.9
+   ],
+   "pairs": 100,
+   "relations per pair": [
+    0.17,
+    0.1,
+    0.24
+   ]
+  }
+ },
+ "per group": 100
+}

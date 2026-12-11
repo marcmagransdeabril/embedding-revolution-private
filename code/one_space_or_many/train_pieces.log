@@ -87,3 +87,5 @@ sgns_1of16_p3_s0 (7,768,000 words): 237s
 ppmi_svd_1of16_p3_s1 (7,768,000 words): 5s
 sgns_1of16_p3_s1 (7,768,000 words): 241s
 ppmi_svd_1of8_p0_s0 (15,537,000 words): 29s
+sgns_1of8_p0_s0 (15,537,000 words): 2935s
+ppmi_svd_1of8_p0_s1 (15,537,000 words): 28s
