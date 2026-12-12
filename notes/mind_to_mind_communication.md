@@ -128,3 +128,13 @@ Read: vec2vec, Huh, Groger, Koepke; Mikolov, Conneau, Sogaard, Vulic; Moschella,
 - Shared input world in every case (images, film, tokens, anchors); no experiment with different inputs for the two sides.
 - Unreconciled: Cache-to-Cache 2.5x speedup in the abstract vs per-pair figures in the text; Bansal's CKA "can be 0" cell is cited from Nguyen et al. and not verified; Soegaard rho 0.89 (Pearson or Spearman) not stated.
 - Not read: appendices of several papers, Haxby supplement, Gröger/Koepke appendices F-G.
+
+## 13. Second round of readings (2026-12-12)
+
+Added to `references/` and `references.bib`: smith2017offline, ruder2019survey, haxby2020hyperalignment, du2025interlat, zou2026latentmas, dery2026kvalign, wenzel2026latent, liu2026beyondtokens; jha2025universal is now `@inproceedings` (NeurIPS 2025, confirmed in the PDF). Author lists for Interlat and LatentMAS are "and others" in the bib; complete them.
+
+- Smith 2017: orthogonality is justified by self-consistency of map and inverse (a design argument); 1% (unconstrained) vs 40% (orthogonal) with identical-string seeds; English-Italian only.
+- Ruder survey: mapping approaches are the base of all unsupervised methods; fail for distant pairs; linear assumption "overly simplistic"; "not clear if there is even a definition of words that make words commensurable across languages". Sections 7-8, 10-11 not read in detail.
+- Haxby 2020: shared content is the geometry of pattern vectors, idiosyncratic content is the topography; rich naturalistic stimuli generalise, controlled ones do not; connectivity hyperalignment needs no shared stimulus (bsMVPC 10.4% vs 13.7%); residual differences are reliable and predict traits; no minimum data amount stated.
+- LLM latent communication: LatentMAS same-model only (gains over TextMAS +2.8%/+4.6% on average, mixed signs; 14.6% is vs single agent); Interlat needs a trained adapter and a fine-tuned receiver, one trained cross-family pair, ties with CoT on LLaMA; Dery uses toy Gemma-2 (100M-400M, same d_model 960 and vocabulary), NLL only, no text baseline; Wenzel: text >= latent, 92% retrieval at 140 anchors on n=25 held-out, Platonic claim is overreach; the survey (Liu) misdescribes Interlat and LatentMAS as training-free/learned projection respectively and concludes there is no universal latent advantage.
+- To check before quoting: LatentMAS Table 1 spot values (parsed from layout); Interlat/LatentMAS venues; Dery figure values (read from a low-resolution render).
