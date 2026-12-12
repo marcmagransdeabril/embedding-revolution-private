@@ -20,6 +20,12 @@ def main() -> None:
     assert enc.tokens[3] == "dawn" and o.sum() == 1 and o.argmax() == enc.ids[3]
     print(f"vocabulary: {size} words, so each token is a vector of {size} entries with a single 1 (dawn: position {enc.ids[3]})")
 
+    # Numbers quoted in the answer: "bel" and "##bel" are different entries, and "##" marks word-continuation pieces.
+    vocab = tok.get_vocab()
+    n_continuation = sum(token.startswith("##") for token in vocab)
+    print(f"bel: {vocab['bel']}, ##bel: {vocab['##bel']}; entries starting with ##: {n_continuation} of {size}")
+    assert vocab["##bel"] == enc.ids[enc.tokens.index("##bel")]
+
 
 if __name__ == "__main__":
     main()

@@ -269,3 +269,22 @@ def test_page_locators_are_for_books_only():
     assert "is for books only" in sec6
     assert "cite the key alone" in sec6
     assert "--doc" in sec6
+
+
+def test_section20_consistency_pass_is_wired_to_book_consistency_skill():
+    """§20 must call the book-consistency scripts that exist, and §14 must run check-refs.
+
+    A review does both checks: ground truth (§8) and consistency with the rest of the book (§20).
+    """
+    content = SKILL_MD.read_text(encoding="utf-8")
+    sec20 = re.search(r"### 20\. Consistency with the rest of the book(.*?)(?=\n## Output|\Z)", content, flags=re.DOTALL)
+    assert sec20 is not None, "Failed to locate §20 in review-doc/SKILL.md"
+    text = sec20.group(1)
+    assert "book_index.py search" in text and "--exclude" in text
+    assert "never" in text and "evidence for a fact" in text  # the book is not ground truth
+    assert "Tier 2" in text
+    scripts = SKILL_DIR.parent / "book-consistency" / "scripts"
+    for name in ("book_index.py", "check_refs.py", "structure_check.py"):
+        assert (scripts / name).is_file(), f"{name} missing from book-consistency/scripts"
+    sec14 = re.search(r"### 14\. Build and test(.*?)(?=### 15\.|\Z)", content, flags=re.DOTALL)
+    assert sec14 is not None and "make check-refs" in sec14.group(1)
