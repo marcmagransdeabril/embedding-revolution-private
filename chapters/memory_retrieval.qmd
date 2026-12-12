@@ -44,6 +44,7 @@ Experiments that could go in this chapter, not run:
 - ColBERT late interaction against a pooled vector (candidate, not run).
 - Hybrid search, BM25 with a dense encoder.
 - Curse of dimensionality: concentration of distances and hubness, which force approximate search.
+- Expansive against compressive memory (idea, from `notes/swm_continual_learning.md`): retrieval over notes that only accumulate, against a store that is consolidated after each step. Does cost per answer fall or rise as the store grows? Related work to read before citing: MemGPT, Agent Workflow Memory, Agentic Context Engineering.
 
 ## Question and Answer {#sec-memory-retrieval-answer}
 

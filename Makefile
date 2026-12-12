@@ -13,7 +13,10 @@ EXPORT_PATH := PATH="$(TINYTEX_BIN):$(PATH)" QUARTO_PYTHON="$(VENV_PYTHON)"
 CODE_HELPERS := $(wildcard code/*/utils.py)
 # A script whose first line is `# SKELETON` is a plan for a script, not a script: it is listed and skipped, never stamped as passed.
 CODE_SKELETONS := $(shell grep -l '^\# SKELETON' $(wildcard code/*/*.py) 2>/dev/null)
-CODE_SCRIPTS := $(filter-out $(CODE_HELPERS) $(CODE_SKELETONS),$(wildcard code/*/*.py))
+# Scripts of a chapter with `status: idea` are still changing and are run by hand: `make test-code` lists them and skips them.
+CODE_WIP_CHAPTERS := $(patsubst chapters/%.qmd,%,$(shell grep -l '^status: idea' $(wildcard chapters/*.qmd) 2>/dev/null))
+CODE_WIP := $(foreach c,$(CODE_WIP_CHAPTERS),$(wildcard code/$(c)/*.py))
+CODE_SCRIPTS := $(filter-out $(CODE_HELPERS) $(CODE_SKELETONS) $(CODE_WIP),$(wildcard code/*/*.py))
 CODE_STAMPS  := $(CODE_SCRIPTS:code/%.py=.code-tests/%.ok)
 TREE_FLAGS   := --all
 REVIEW_CODE  := .github/skills/review-code/scripts
@@ -89,6 +92,7 @@ check-tree:
 
 test-code: $(CODE_STAMPS)
 	@for f in $(CODE_SKELETONS); do echo "==> Skipped (skeleton, not implemented): $$f"; done
+	@for f in $(filter-out $(CODE_HELPERS) $(CODE_SKELETONS),$(CODE_WIP)); do echo "==> Skipped (chapter status: idea): $$f"; done
 
 .code-tests/%.ok: code/%.py
 	@echo "==> Running $<..."

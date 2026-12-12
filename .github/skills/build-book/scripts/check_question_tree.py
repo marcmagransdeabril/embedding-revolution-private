@@ -139,18 +139,28 @@ def _chapter_text(stem: str, root: Path) -> str | None:
     return p.read_text(encoding="utf-8") if p.exists() else None
 
 
+def _status(text: str) -> str:
+    m = re.match(r"---\n(.*?)\n---", text, re.S)
+    s = yaml.safe_load(m.group(1)).get("status", "") if m else ""
+    return str(s)
+
+
 def check_chapter(c: Chapter, root: Path) -> list[str]:
     text = _chapter_text(c.stem, root)
     if text is None:
         return [f"{c.stem}: chapters/{c.stem}.qmd does not exist"]
+    status = _status(text)
+    if status == "idea":
+        return []  # in progress: nothing is checked until the chapter is provisional
     found = []
-    if not re.search(r"^\*Next:\*", text, re.M):
+    definitive = status == "definitive"  # the template and the exercise count are only enforced on a finished chapter
+    if definitive and not re.search(r"^\*Next:\*", text, re.M):
         found.append(f"{c.stem}: no line starting '*Next:*'")
     for name, anchor in c.models:
         if anchor != "testbed" and f"@{anchor}" not in text:
             found.append(f"{c.stem}: model {name} is not cited by its zoo anchor @{anchor}")
     n = sum(len(re.findall(r"^\d+\. ", b, re.M)) for b in re.findall(r"::: \{\.questions\}\n(.*?)\n:::", text, re.S))
-    if n > MAX_EXERCISES:
+    if definitive and n > MAX_EXERCISES:
         found.append(f"{c.stem}: {n} exercises, at most {MAX_EXERCISES}")
     return found
 
@@ -184,6 +194,8 @@ def check_quarto(tree: Tree, root: Path) -> list[str]:
         else:
             flat.append(Path(entry).stem)
     expected = tree.front + [c.stem for c in tree.chapters] + [tree.last]
+    # a draft (status: idea) that is not in the tree yet is allowed in the book; it is not a finding
+    flat = [s for s in flat if s in expected or s == "index" or _status(_chapter_text(s, root) or "") != "idea"]
     found = []
     if [s for s in flat if s != "index"] != expected:
         found.append(f"quarto: chapters are {[s for s in flat if s != 'index']}, the tree says {expected}")

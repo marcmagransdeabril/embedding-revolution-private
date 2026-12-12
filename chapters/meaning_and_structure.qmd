@@ -151,6 +151,7 @@ Experiments that could go in this chapter, not run:
 - Neural theorem proving.
 - Graph against vector databases.
 - Curse of dimensionality: capacity bounds and random walks (DeepWalk, node2vec).
+- A structure the model writes for itself (idea, from `notes/swm_continual_learning.md`): the symbols are not in the vectors (VSA, TPR) and not a logic over them (LTN) but text and code outside the weights, written and revised by the model while it works (a vendor report of 2026, not independent; precedents to read: Voyager skill library, DreamCoder, LLM-Modulo). Test: does an agent with such a store keep which belongs to which, and can a human audit it?
 
 ## Question and Answer {#sec-meaning-and-structure-answer}
 

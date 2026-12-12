@@ -72,3 +72,18 @@ Entries with an empty `file` field that I did not try to fetch, because they are
 | `godel1931formal`, `tarski1944semantic`, `davidson1974very` | Copies hosted on university course pages | Replace by the publisher's version if one is available |
 | `carnap1928aufbau` | Archive.org scan of the German original | Copyright status not checked |
 | `kant1781critique`, `frege1879begriffsschrift`, `carnap1928aufbau`, `bacon1620novum` | Scans OCRed with English-only Tesseract | German and Latin text is noisy; confirm quotations by rendering the page |
+
+## Cited by the NeoCognition post (2026-12-12), no open PDF found
+
+Context in `notes/swm_continual_learning.md`. Five of its research references are now in `references/` (OSWorld 2.0, AutomationBench, ServeLearnBench, tau-bench, SkillWeaver).
+
+| Author | Year | Title | Citekey | Note |
+|---|---|---|---|---|
+| Chi, Feltovich and Glaser | 1981 | Categorization and representation of physics problems by experts and novices (Cognitive Science 5) | `chi1981categorization` | doi 10.1207/s15516709cog0502_2 |
+| Anderson, John R. | 1982 | Acquisition of cognitive skill (Psychological Review 89) | `anderson1982acquisition` | doi 10.1037/0033-295X.89.4.369 |
+| Kahneman, Daniel | 2011 | Thinking, Fast and Slow | `kahneman2011thinking` | A fetched match was a Spanish commentary, not the book; removed |
+| National Research Council | 2000 | How People Learn, expanded edition | `nrc2000howpeoplelearn` | Free reading copy at https://www.nationalacademies.org/publications/9853 (needs a manual download) |
+| Anthropic | 2026 | Claude Haiku 5.5 System Card | `anthropic2026haiku55card` | Web page |
+| Alibaba Cloud | 2026 | Alibaba Unveils Qwen3.8-27B | `alibaba2026qwen38` | Web page |
+| NeoCognition Team | 2026 | Continual learning is world modeling | `neocognition2026continual` | Blog post, page is a JavaScript app; save a print-to-PDF by hand |
+| Tolman 1948; O'Keefe and Dostrovsky 1971 | | already in the bib, cited by the post | `tolman1948cognitive`, `okeefe1971hippocampus` | No open PDF |

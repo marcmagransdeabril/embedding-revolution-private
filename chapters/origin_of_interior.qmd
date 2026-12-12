@@ -8,49 +8,40 @@ The last chapter ended with symbols that have no interior. A table of one-hot ve
 
 The oldest answer in linguistics is that it comes from use. A difference of meaning correlates with a difference of distribution [@harris1954distributional], and a word is known by the company it keeps [@firth1957synopsis]. Company is something a machine can count in a large body of text, which is what makes the idea usable without a human annotator. But "company" and "count" leave many choices open. The company of a word can be the documents in which it appears or the words in a window around it. It can be counted, or predicted. The result can be a point, or something with an extent, in a flat space or in a curved one. And the company can come from the text at hand or from another model that has read other text. Each choice is a different answer to the question of where an interior comes from, and each makes a different assumption about what a word is.
 
-This chapter walks through five of those answers, in the order in which they were proposed and, as we will see, each as a reply to something the previous one could not do: latent semantic analysis, which counts the documents a word appears in; PPMI-SVD, which counts the words around it and weighs the counts by how surprising they are; the neural language models, which learn the coordinates by predicting the next word; Gaussian and hyperbolic embeddings, which give a word an extent; and distilled static vectors, which take the company from a model trained on other text. We describe each model in the main text with the formulas that we need and no more, so that the chapters that use them can point here. We run them on the same text, so that the next chapter, @sec-ch-one-space-or-many, can ask whether the spaces they build are the same, and @sec-ch-meaning-as-likeness can ask what a distance in them says about likeness.
+This chapter walks through four of those answers, in the order in which they were proposed and, as we will see, each as a reply to something the previous one could not do. The first counts, in documents (latent semantic analysis) and then in windows weighed by how surprising they are (PPMI-SVD), and compresses the counts. The second, the neural language models, learns the coordinates by predicting the next word. The third, Gaussian and hyperbolic embeddings, gives a word an extent. The fourth, distilled static vectors, takes the company from a model trained on other text. We describe each model in the main text with the formulas that we need and no more, so that the chapters that use them can point here.
 
-The chapter is about words, one vector per word. A word in its context (@sec-ch-meaning-in-context), phrases and sentences (@sec-ch-meaning-across-scales) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters. It does not say which model is better. It says what each assumes, and which failure of the one before made it worth proposing.
+The chapter is about words, one vector per word. A word in its context (@sec-ch-meaning-in-context), phrases and sentences (@sec-ch-meaning-across-scales) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters. It does not say which model is better, and it does not measure how much two models agree. It says what each assumes, and which failure of the one before made it worth proposing.
 
-For the mathematics we use a toy corpus of thirteen sentences, small enough to compute by hand, in which `dawn` and `dusk` keep similar company and `xqzv` and `jwk` keep only each other's. For the experiments we use one text, text8 (17 million words of Wikipedia [@mahoney2006relationship]), the vocabulary of its 30,000 most frequent words and spaces of dimension $d = 100$, the same as in @sec-ch-meaning-as-likeness, and a few probe words, drawn once, that every section shows.
+The tool for this is a toy corpus. A handful of sentences, small enough to count by hand, in which `dawn` and `dusk` keep similar company, `king` and `queen` keep similar company, and `xqzv` and `jwk` keep only each other's, lets us see in a table what each model does and why. Every model of the chapter is run on a toy corpus. The next chapter, @sec-ch-one-space-or-many, takes the same models to a real text, and to a larger one, to ask whether the spaces they build are the same, and @sec-ch-meaning-as-likeness asks what a distance in them says about likeness.
 
 | Section | Company | What the model does with it | What it cannot do (the question of the next section) |
 |:--|:--|:--|:--|
-| @sec-origin-lsa | the documents of a word | low-rank approximation of the counts | the weighting of the counts is ad hoc, and a document is a coarse company |
-| @sec-origin-ppmi-svd | the words in a window | low-rank approximation of the association | linear, symmetric, needs the whole matrix first |
-| @sec-origin-prediction | the words before it | learns coordinates by predicting | one point per word, and nearness is symmetric |
-| @sec-origin-extent | the same | gives a word an extent or a place in a curved space | the company still comes from this text |
+| @sec-origin-counting | the documents of a word, or the words in a window | low-rank approximation of the counts, weighed by association | linear, symmetric, and the whole text has to be counted before anything is learned |
+| @sec-origin-prediction | the words around it | learns coordinates by predicting | one point per word, and nearness is symmetric |
+| @sec-origin-extent | the same | gives a word an extent, or a place in a curved space | the company still comes from this text |
 | @sec-origin-source | another model | copies the vectors of a model trained on other text | one vector per word, whatever the sense |
 
-: The five answers of this chapter, and what each one leaves open. The last column is a plan, and the sections must show it. {#tbl-origin-path}
+: The four answers of this chapter, and what each one leaves open. The last column is a plan, and the sections must show it. {#tbl-origin-path}
 
-The first question is the oldest and the simplest. Before any association measure or any neural network, can counting alone give a symbol coordinates that a reader would call an interior?
+The first question is the oldest and the simplest. Before any neural network, can counting alone give a symbol coordinates that a reader would call an interior, and what should be counted?
 
 ::: {.test #q-origin-1}
-**QUESTION. Can counting where a word appears give it an interior?** If we count how often each word appears in each document and approximate the table by a low-rank one, are words of the same topic near, including words that never appear in the same document but appear with the same neighbours? What does the rank do to the nearness, and what happens to the result when a few very frequent words dominate the counts?
+**QUESTION. Can counting company give a word an interior, and what should be counted?** If we count how often each word appears in each document, and approximate the table by a low-rank one, are words of the same topic near, including words that never appear in the same document but appear with the same neighbours? If we count the words in a window instead, do raw counts and counts weighed by pointwise mutual information give different neighbours for the same words, and does the weighting change the space more than the compression does? What does the rank do to the nearness, and what does the resulting matrix still lose, in word order, in the direction of a relation and in the need to count the whole text before anything is learned?
 
-*See* @sec-origin-lsa.
-:::
-
-Counting documents is a coarse company. We can count the words around a word instead, and the question becomes what to count: raw counts mostly measure how common a word is, so we ask what a count should measure and whether this matters more than the algorithm that compresses it.
-
-::: {.test #q-origin-2}
-**QUESTION. What should be counted?** If the company of a word is the words in a window around it, do raw counts and counts weighed by pointwise mutual information give different neighbours for the same probe words? Does the weighting change the space more than the choice of the compression? And what does the resulting matrix still lose, in word order, in the direction of the relation and in the need to count the whole text before anything is learned?
-
-*See* @sec-origin-ppmi-svd.
+*See* @sec-origin-counting.
 :::
 
 A count has to be finished before it can be factored, it is linear, and it forgets word order. A different route is to let the coordinates be a by-product of a task, and to ask whether predicting language, with an ordered context and a non-linear layer, gives something that counting did not.
 
-::: {.test #q-origin-3}
-**QUESTION. Can the coordinates be learned by predicting language?** Why does a table of next-word probabilities, as in Shannon's generator of the previous chapter, fail to generalize, and what does a shared table of word vectors change? What does a non-linear predictor with an ordered context add to the counts of the two previous sections, and can the vectors be reused as features for other tasks?
+::: {.test #q-origin-2}
+**QUESTION. Can the coordinates be learned by predicting language?** Why does a table of next-word probabilities, as in Shannon's generator of the previous chapter, fail to generalize, and what does a shared table of word vectors change? What does a non-linear predictor with an ordered context add to the counts of the previous section, and can the vectors be reused as features for other tasks?
 
 *See* @sec-origin-prediction.
 :::
 
 All these models give a word a point, and nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. We ask whether a word can have an extent, or a place in a space that has room for a hierarchy.
 
-::: {.test #q-origin-4}
+::: {.test #q-origin-3}
 **QUESTION. Can a point say what a word covers?** If a word is a distribution and not a point, does its width say how general it is, and does an asymmetric score separate `animal` covering `cat` from `cat` covering `animal`? If the space is curved so that it has more room away from the centre, does a hierarchy fit better than in a flat space? Are the two ideas related, and does either help on a judge of hypernymy and not only on one of likeness?
 
 *See* @sec-origin-extent.
@@ -58,124 +49,100 @@ All these models give a word a point, and nearness between points is symmetric: 
 
 All of these learn from the text that we give them. The last question asks whether that has to be so: a model trained on other text can lend its knowledge, and we ask what a static table copied from it keeps and loses.
 
-::: {.test #q-origin-5}
-**QUESTION. Must the company come from our text?** If the vector of each word is taken from a larger model trained on other text, reduced and weighted, how near are its neighbours to those of the spaces built on text8? What does the table keep of the larger model, what does it lose when the word is taken alone, and is it still company or something else?
+::: {.test #q-origin-4}
+**QUESTION. Must the company come from our text?** If the vector of each word is taken from a larger model trained on other text, reduced and weighted, how near are its neighbours to those of the spaces built on the toy text? What does the table keep of the larger model, what does it lose when the word is taken alone, and is it still company or something else?
 
 *See* @sec-origin-source.
 :::
 
 Put simply, we ask: *where can the interior of a symbol come from, and what does each source assume?*
 
-## Counting Documents: Latent Semantic Analysis {#sec-origin-lsa .idea}
+## Counting Company: Documents, Windows and Association {#sec-origin-counting .idea}
 
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-1). Sub-questions: (a) words of one topic near after a low-rank approximation, and words that never share a document but share neighbours; (b) what the rank does (the dimension is a dial); (c) raw counts against weighted counts.
+**Question.** [](#q-origin-1). Sub-questions: (a) can raw counts of a window give an interior, and why does `the` spoil them; (b) what does pointwise mutual information fix, and what does PPMI still not bring together; (c) why does a low-rank approximation bring `dawn` and `dusk` together, and what does the rank do (the dimension is a dial); (d) do counts of documents instead of windows (LSA) give the same; (e) what does the matrix lose, and what does it cost.
 
-**Source model.** LSA and LSI [@deerwester1990indexing; @landauer1997solution]: term-by-document counts, truncated SVD, a vector per word (and per document).
+**This section folds the former sections 1 (LSA) and 2 (PPMI-SVD) into one.** It is built on the sections "Counting Company: Co-occurrence and Mutual Information" and "From Counting to Geometry" of `tmp/recovered/embedding_spaces_2c0559e.qmd` (the version of 2026-10-27; the v1 copy in `tmp/recovered/embedding_spaces_v1.qmd` is later and slightly rewritten, and `tmp/recovered/code/` holds the scripts). The toy corpus of thirteen sentences is the tool of the whole chapter: `dawn` and `dusk` keep similar company, `king` and `queen` too, `xqzv` and `jwk` only each other's.
 
-**Ground truth** (`tmp/ground_truth_origin_interior.md`). Retrieval motivation, the vocabulary mismatch between query and document words, is in Deerwester 1990, p. 1-2. The SVD of a rectangular term-by-document matrix, with cosine as similarity, p. 5. The dimension is chosen for retrieval effectiveness and not for variance, p. 6. The weighting $\ln(1 + f)$ divided by the entropy of the word is in Landauer 1997, p. 6 and 8, *not* in Deerwester 1990, which left weighting out on purpose (p. 10, 14). Attribute it accordingly.
+**Proposed order (to confirm).** *First:* the toy corpus and a window of one word, the matrix $\mathbf{C}$ and the cosine of raw rows (tbl-counting, first column: `dawn` nearer to `king` than to `dusk`, because of `the`). *Second:* PMI from Shannon's surprisal, and PPMI; `the` is gone, but `dawn` and `dusk` drift apart (0.04). *Third:* SVD as a change of basis and a truncation, the patterns, the dial $d$ (tbl-svd and tbl-patterns). *Fourth:* the same SVD on counts of **documents** (each sentence of the toy corpus a document), which is latent semantic analysis, as the historical answer. *Fifth:* what the matrix loses and what it costs (order, direction, the whole text first), and the hand-over to prediction. If the order is kept, swap the first two sentences of the question so that windows come before documents.
 
-**Reuse.** Old chapter (`git show ce53579:embedding-technologies-stubs-v1/embedding_spaces.qmd`): the SVD part of "From Counting to Geometry" (change of basis, truncation, `tbl-svd`, `tbl-patterns`), adapted to a term-by-document toy matrix. Exercises of that section.
+**LSA on the toy corpus (computed, to be reproduced by a script in `code/origin_of_interior/`).** The term-by-sentence matrix has rank 9. The cosine of the raw rows is 0 for `dawn`–`dusk`, `king`–`queen`, `dawn`–`king`, `dawn`–`xqzv` and `breaks`–`falls`, because none of these pairs ever shares a sentence. After the SVD with $d = 3$ the cosines are 0.98, 1.00, −0.08, −0.01 and 0.98: words that never share a document become near because they share neighbours, which answers sub-question (d). For $d = 4$ the cosine of `dawn` and `dusk` falls to 0.23 and for $d = 5$ to 0.01, so here too the rank is a dial.
 
-**Steps in the section (italic-led, as in `meaning_as_likeness`).** *First:* the toy term-document matrix and the cosine of the raw rows. *Second:* SVD as a change of basis and truncation, and the dial $d$. *Third:* the probe words on text8, split into passages as documents. *Fourth:* what the weighting does.
+**Ground truth** (`tmp/ground_truth_origin_interior.md`). Retrieval motivation of LSI, the vocabulary mismatch between the words of a query and of a document: Deerwester 1990, p. 1-2. SVD of a rectangular term-by-document matrix with cosine as similarity: p. 5. The dimension is chosen for retrieval effectiveness and not for variance: p. 6. The weighting $\ln(1 + f)$ divided by the entropy of the word is in Landauer 1997 (p. 6 and 8), *not* in Deerwester 1990, which left weighting out on purpose (p. 10, 14); the toy world does not need it, and if it is mentioned it must be attributed to Landauer [@landauer1997solution; @deerwester1990indexing]. PMI is Fano's measure, brought to word association for lexicography by Church and Hanks, who call it the association ratio (p. 1-2) [@church1990word]. Levy et al. 2015 treat the exponent $p$ on the singular values as a hyperparameter and test $p = 0, 0.5, 1$; do *not* write that $p = 1/2$ is the usual choice [@levy2015improving]. The statement "the SVD is the best rank-$d$ approximation" is the Eckart–Young theorem [@eckart1936approximation]; not yet checked against the PDF.
 
-**Failure that opens the next section.** The weighting of the counts is ad hoc, a document is a coarse company (it tells that two words share a topic, not a neighbour), and the matrix asks to be the whole text.
+**Sidebar on SGNS (not a section).** Only what Levy and Goldberg 2014 show: at the optimum, and when $d$ is large enough for a perfect reconstruction, SGNS has $\mathbf{e}_w \cdot \mathbf{u}_c = \mathrm{PMI}(w, c) - \ln k$, so it factorizes a *shifted* PMI matrix [@levy2014neural]. The SVD of the shifted PPMI is a different, explicit method of theirs. Do not write "the same space, computed more cheaply". In the recovered chapter this belongs to "Learning by Prediction", and the plan keeps it in @sec-origin-prediction.
 
-**Exercises to write.** Reproduce the toy table with `numpy`; the effect of $d$ on the cosine of two probe words; the same with and without the entropy weight.
+**Reuse and changes.** The recovered text refers to "our world", "the Orthogonal Catastrophe" and "Shannon's Boundary Problem" as sections of the same chapter; here they are sections of the previous chapter, so the references must be rewritten. The toy tables (`tbl-counting`, `tbl-cooc-over`, `tbl-svd`, `tbl-patterns`) come from the old scripts: recompute them with `counting_toy_svd.py` and `counting_ppmi.py` before pasting, since `utils.py` was changed after the chapter was written. The paragraph on *Pride and Prejudice* (2,000 words, window of two, $d = 30$) and the old exercise 2 use a real book: decide whether to keep them as a single look at a real text, or leave all real text to @sec-ch-one-space-or-many (the decision of this plan is toy only here, text8 there).
 
-**Open.** Which passage length defines a document on text8.
+**Exercises to write.** Reproduce the counting table with `numpy`; PMI of two pairs by hand and which pair PPMI fails to bring together; the SVD of the toy PPMI matrix and row $d = 5$ of tbl-svd; the reconstruction error against $\sqrt{\sum_{i>d}\sigma_i^2}$ and against random subspaces; LSA on the toy corpus and its cosine as a function of $d$; the Markov text from the counts and what the symmetric matrix loses (old exercise 2 of Counting Company).
+
+**Failure that opens the next section.** Nothing is learned until the whole text is counted, new text means counting again, the matrix is symmetric and ignores order, and the rows are only compressed counts, not the result of any task.
 :::
 
 *To be written.*
 
 ::: {.test-answer #a-origin-1}
-**ANSWER QUESTION. Can counting where a word appears give it an interior?** *To be answered.*
-:::
-
-## What to Count: Pointwise Mutual Information and SVD {#sec-origin-ppmi-svd .idea}
-
-::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-2). Sub-questions: (a) window against document as company; (b) raw counts against PMI, and why `the` dominates; (c) does the weight change the space more than the algorithm; (d) what the matrix still loses.
-
-**Source models.** Pointwise mutual information for words [@church1990word], PPMI-SVD [@levy2015improving], the best rank-$d$ approximation [@eckart1936approximation].
-
-**Ground truth.** PMI is Fano's measure; Church and Hanks bring it to word association for lexicography and call it the association ratio (p. 1-2). Levy et al. 2015 treat the exponent on the singular values as a hyperparameter and test $p = 0, 0.5, 1$; do *not* write that $p = 1/2$ is the usual choice. Their conclusion that most of the gap between count-based and predictive models comes from hyperparameters holds for their data and settings (p. 8-10).
-
-**SGNS is a sidebar, not a section.** Say only what Levy and Goldberg 2014 show: at the optimum, and when $d$ is large enough for a perfect reconstruction, SGNS has $\mathbf{e}_w \cdot \mathbf{v}_c = \mathrm{PMI}(w, c) - \log k$, so it factorizes a *shifted* PMI matrix [@levy2014neural]. The SVD of the shifted PPMI is a different, explicit method of theirs, and it beat SGNS on similarity and lagged on analogies. Do not write "the same space, computed more cheaply". The measured stability of SGNS against PPMI-SVD is in @sec-ch-one-space-or-many.
-
-**Reuse.** Old chapter, section "Counting Company" almost as it stands: toy corpus, `tbl-cooc`, surprisal and PMI, `tbl-counting`, the Markov text exercise. Scripts `counting_*.py` of the old code, to be restored in `code/origin_of_interior/`.
-
-**Steps.** *First:* toy corpus and window counts, and why `the` pulls `dawn` towards `king`. *Second:* PMI and PPMI. *Third:* SVD of the PPMI matrix, with `dawn` and `dusk` coming together. *Fourth:* the same on text8, with the neighbours of the probe words from counts, PPMI and PPMI-SVD side by side. *Fifth:* what the matrix loses (order, direction, the whole matrix first).
-
-**Failure that opens the next section.** Linear, symmetric and order-free; nothing is learned until the whole text is counted; new text means counting again.
-
-**Exercises to write.** The old exercises 1 and 2 of "Counting Company"; compute PMI by hand for two pairs; the effect of the exponent $p$.
-
-**Open.** How much of the SVD derivation of the old chapter to keep if section 1 has already introduced it. Merge sections 1 and 2 if the chapter is too long.
-:::
-
-*To be written.*
-
-::: {.test-answer #a-origin-2}
-**ANSWER QUESTION. What should be counted?** *To be answered.*
+**ANSWER QUESTION. Can counting company give a word an interior, and what should be counted?** *To be answered.*
 :::
 
 ## Learning by Predicting: Neural Language Models {#sec-origin-prediction .idea}
 
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-3). Sub-questions: (a) why the table of next-word probabilities fails; (b) what a shared table of word vectors changes; (c) what a non-linear predictor with ordered context adds over counts; (d) can the vectors be reused as features.
+**Question.** [](#q-origin-2). Sub-questions: (a) why the table of next-word probabilities fails; (b) what a shared table of word vectors changes; (c) what a non-linear predictor with an ordered context adds over counts; (d) can the vectors be reused as features.
 
-**Source models.** NNLM [@bengio2003neural]; the ranking language model of C&W [@collobert2008unified].
+**Source models.** NNLM [@bengio2003neural]; the ranking language model of C&W [@collobert2008unified]. SGNS appears as the bridge with the previous section (see the sidebar there), not as a model of its own.
 
-**Ground truth.** Bengio 2003 (p. 1): the difficulty is the curse of dimensionality, n-gram models generalize by concatenating short overlapping sequences, and a distributed representation lets each training sentence inform exponentially many neighbouring sentences. Architecture (p. 6): a shared look-up table $C$ with no non-linearity, a tanh hidden layer, a softmax output, and *optional* direct connections from the word features to the output. C&W 2008 (p. 5): the negative window has the middle word replaced by a random word, the cost is $\max(0, 1 - f(s) + f(s^w))$, and the lookup-table features are then used for other tasks. **The motivation of C&W is semi-supervised multitask learning (p. 1, 5), not the cost of the softmax**; the cost hook of the earlier plan is not in the paper and must not be written.
+**Reuse.** The section "Learning by Prediction" of `tmp/recovered/embedding_spaces_2c0559e.qmd`: the table of Shannon made low rank, the softmax, the cross-entropy, stochastic gradient descent, the history (Hinton 1986, Bengio 2003, Mikolov 2013), negative sampling, and the result of Levy and Goldberg. Its toy check is `tmp/recovered/code/prediction_toy_sgns.py`: with $k = 2$ and $d = 5$ the score of `dawn` and `breaks` converges to $1.50 = \ln 9 - \ln 2$ and that of `dawn` and `the` to $-0.20$, the PMI values shifted. The new material of this section is the non-linear model with an ordered context, trained on the same toy corpus.
+
+**Ground truth.** Bengio 2003 (p. 1): the difficulty is the curse of dimensionality, n-gram models generalize by concatenating short overlapping sequences, and a distributed representation lets each training sentence inform exponentially many neighbouring sentences. Architecture (p. 6): a shared look-up table $C$ with no non-linearity, a tanh hidden layer, a softmax output, and *optional* direct connections from the word features to the output. C&W 2008 (p. 5): the negative window has the middle word replaced by a random word, the cost is $\max(0, 1 - f(s) + f(s^w))$, and the look-up-table features are then used for other tasks. **The motivation of C&W is semi-supervised multitask learning (p. 1, 5), not the cost of the softmax**; the hook "it avoids the softmax" is not in the paper and must not be written. Hinton 1986 is a scan with no text layer: its paraphrase in the recovered chapter is *unverified* until the PDF is OCRed.
 
 **Hook.** Shannon's word-pair generator of @sec-ch-symbols-without-interior is a table of next-word probabilities with a row per word: the row of `dawn` tells nothing about `dusk`. NNLM replaces the row by a shared vector.
 
-**Reuse.** Old chapter, section "Learning by Prediction": $\ln P(c \mid w) = \ln P(c) + \mathrm{PMI}$, the softmax and the cross-entropy box. Probably shortened, since SGNS is only a sidebar here.
+**Steps.** *First:* the table of Shannon and the number of parameters it needs on the toy corpus. *Second:* the low-rank table with a softmax, and what stochastic gradient descent does to it. *Third:* NNLM with an ordered context on the toy corpus (small enough to train in seconds, to be written). *Fourth:* C&W and the use of the vectors as features, only as a paragraph unless a toy run shows something.
 
-**Steps.** *First:* the table of Shannon and the number of parameters it needs. *Second:* the NNLM, with the shared table. *Third:* C&W and the use of the vectors as features. *Fourth:* the probe words on text8, and the difference with the counts of the previous section.
-
-**Claim to test, not to cite.** That a linear NNLM with tied positions is a bag-of-words predictor equivalent to a count model: no source was found (see @sec-ch-one-space-or-many). Say so, or measure it.
+**Claim to test, not to cite.** That a linear NNLM with tied positions is a bag-of-words predictor equivalent to a count model: no source was found (see @sec-ch-one-space-or-many). Say so, or measure it on the toy corpus.
 
 **Failure that opens the next section.** Still one point per word, nearness symmetric, no room for how general a word is.
 
-**Open.** NNLM only, or NNLM plus C&W as one subsection. The training budget on text8 (see `tmp/plan_origin_interior.md`).
+**Open.** NNLM only, or NNLM plus C&W as one subsection. The toy corpus has to be long enough for an ordered context to matter: check whether the thirteen sentences are.
 :::
 
 *To be written.*
 
-::: {.test-answer #a-origin-3}
+::: {.test-answer #a-origin-2}
 **ANSWER QUESTION. Can the coordinates be learned by predicting language?** *To be answered.*
 :::
 
 ## Giving a Word an Extent: Gaussian and Hyperbolic Embeddings {#sec-origin-extent .idea}
 
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-4). Sub-questions: (a) cosine is symmetric, so what asymmetric relation is lost; (b) a word as a distribution, and what its width says; (c) a curved space with more room away from the centre; (d) are (b) and (c) related; (e) a judge of hypernymy and not only of likeness.
+**Question.** [](#q-origin-3). Sub-questions: (a) cosine is symmetric, so what asymmetric relation is lost; (b) a word as a distribution, and what its width says; (c) a curved space with more room away from the centre; (d) are (b) and (c) related; (e) a judge of hypernymy and not only of likeness.
 
 **Source models.** Word2Gauss [@vilnis2015word]; Poincaré GloVe [@tifrea2019poincare].
 
 **Ground truth.** Both papers start from the same limitation: point embeddings do not show asymmetric relations, inclusion or hierarchy (Vilnis p. 1; Tifrea p. 1-2). Word2Gauss: symmetric energy from the expected likelihood kernel, asymmetric energy from the KL divergence, max-margin loss $\max(0, m - E(w, c_p) + E(w, c_n))$ (Vilnis p. 3-5). Poincaré GloVe: the GloVe loss with the dot product replaced by $-h(d(\mathbf{w}_i, \tilde{\mathbf{w}}_j))$; $h(x) = x^2/2$ is the direct correspondence and a starting point, and the best results used another $h$ (Tifrea p. 3). Tifrea et al. connect hyperbolic embeddings to Gaussian ones through the Fisher geometry (p. 1): **this is the bridge between the two parts of the section.** The Euclidean limit as the curvature goes to zero is stated in the appendix for the Möbius operations (p. 18), not for the whole model.
 
-**Hook.** `animal` covers `cat`, not the reverse; the cosine of the two is the same in both directions. The probe words for this section are a few hypernym pairs of WordNet.
+**Hook.** `animal` covers `cat`, not the reverse; the cosine of the two is the same in both directions.
 
-**Steps.** *First:* the symmetry of the cosine and a count of the hypernym pairs in the vocabulary. *Second:* a Gaussian word and the two energies. *Third:* the curved space and its distance. *Fourth:* the bridge between them. *Fifth:* the probe pairs on text8, with a hypernymy judge as well as the likeness judge of @sec-ch-meaning-as-likeness.
+**Toy corpus.** The thirteen sentences have no hierarchy. This section needs a second toy world with a few classes and their members (for example `animal`, `cat`, `dog`, `bird`, and sentences in which the general word appears in more contexts than the specific ones). Keep it separate from the first world, so that the tables of @sec-origin-counting stay valid, and say so in the text.
+
+**Steps.** *First:* the symmetry of the cosine, shown on the second toy world. *Second:* a Gaussian word and the two energies. *Third:* the curved space and its distance. *Fourth:* the bridge between them. *Fifth:* a hypernymy check on the toy world (does the width or the norm order `animal` above `cat`).
 
 **Failure that opens the next section.** Both are still trained on the company of this text.
 
-**Open.** One section or two. Which of the two is the main case (leaning Word2Gauss, lighter maths and a clearer picture of an extent). The training budget.
+**Open.** One section or two. Which of the two is the main case (leaning Word2Gauss, lighter maths and a clearer picture of an extent). Whether the real hypernymy judge (WordNet) is left to @sec-ch-one-space-or-many.
 :::
 
 *To be written.*
 
-::: {.test-answer #a-origin-4}
+::: {.test-answer #a-origin-3}
 **ANSWER QUESTION. Can a point say what a word covers?** *To be answered.*
 :::
 
 ## Borrowing the Company: Distilled Static Vectors {#sec-origin-source .idea}
 
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-5). Sub-questions: (a) what is distilled and how; (b) how near the neighbours are to those of the spaces built on text8; (c) what is lost when the word is taken alone; (d) is this still company.
+**Question.** [](#q-origin-4). Sub-questions: (a) what is distilled and how; (b) how near the neighbours are to those of the spaces built on the toy text; (c) what is lost when the word is taken alone; (d) is this still company.
 
 **Source model.** Model2Vec [@minishlab2024model2vec].
 
@@ -183,29 +150,31 @@ Put simply, we ask: *where can the interior of a symbol come from, and what does
 
 **Hook.** Contextual encoders exist (@sec-ch-meaning-in-context). Their knowledge can be exported to a table, and the table is static again.
 
-**Steps.** *First:* what the teacher is and what a word alone means to it. *Second:* the reduction and the weighting. *Third:* the probe words on text8's vocabulary, and the overlap of the neighbours with the other spaces of the chapter. *Fourth:* what a static table cannot hold (a word with two senses).
+**Toy corpus.** The teacher is a real pretrained model, so this section cannot be fully toy: either distill the words of the toy vocabulary with a small public sentence transformer and compare the neighbours with those of the earlier sections (`xqzv` and `jwk` are not words of the teacher, which is itself a point), or show only the distillation recipe and leave the comparison to @sec-ch-one-space-or-many. A word with two senses (a third toy world, for example `bank`) is needed for sub-question (c).
 
-**Open.** Whether to run a real pretrained model, with its cost and its reproducibility, or a small distillation of our own.
+**Steps.** *First:* what the teacher is and what a word alone means to it. *Second:* the reduction and the weighting. *Third:* the toy vocabulary through the teacher, and the overlap of its neighbours with the other spaces. *Fourth:* what a static table cannot hold (a word with two senses).
+
+**Open.** Which teacher; whether to run it in the book build (cost, reproducibility, download) or store the result.
 :::
 
 *To be written.*
 
-::: {.test-answer #a-origin-5}
+::: {.test-answer #a-origin-4}
 **ANSWER QUESTION. Must the company come from our text?** *To be answered.*
 :::
 
 ## What Each Source Assumed {#sec-origin-assumptions .idea}
 
 ::: {.callout-note title="Plan: remove before publication"}
-**Content.** A table of the five answers against what each assumed: the company, the association, the compression or the predictor, the geometry, the source, and what it throws away. Close with the question that the next chapter takes up: do these assumptions leave a trace in the space, so that models trained on the same text build different spaces, or do they agree? **Do not give the answer here.** Theory says some of the families meet at a limit (@sec-ch-one-space-or-many), and the experiment is in that chapter.
+**Content.** A table of the four answers against what each assumed: the company, the association, the compression or the predictor, the geometry, the source, and what it throws away. Close with the question that the next chapter takes up: do these assumptions leave a trace in the space, so that models trained on the same text build different spaces, or do they agree? **Do not give the answer here.** Theory says some of the families meet at a limit (@sec-ch-one-space-or-many), and the experiment is in that chapter, on text8 and then on a larger text, to see the effect of the amount of text.
 
-**Cross-chapter consequences.** `zoo_of_models.qmd` is retired once this chapter and the others no longer point to it: repoint `@sec-zoo-*` and `@sec-ch-zoo-of-models` in `meaning_as_likeness.qmd`, `one_space_or_many.qmd`, `meaning_as_region.qmd` and others (grep first), and decide where the zoo's other models go (GloVe, CBOW, fastText, random indexing, SBERT, SimCSE, TransE). The intro of `meaning_as_likeness.qmd` restates the distributional hypothesis and describes PPMI-SVD and SGNS: shorten it and point here. Random indexing is dropped from this chapter; decide later what happens to it in the family table of `one_space_or_many.qmd`.
+**Cross-chapter consequences.** `zoo_of_models.qmd` is retired once this chapter and the others no longer point to it: repoint `@sec-zoo-*` and `@sec-ch-zoo-of-models` in `meaning_as_likeness.qmd`, `one_space_or_many.qmd`, `meaning_as_region.qmd` and others (grep first), and decide where the zoo's other models go (GloVe, CBOW, fastText, random indexing, SBERT, SimCSE, TransE). The intro of `meaning_as_likeness.qmd` restates the distributional hypothesis and describes PPMI-SVD and SGNS: shorten it and point here. Random indexing is dropped from this chapter; decide later what happens to it in the family table of `one_space_or_many.qmd`. The experiments on text8 that this chapter no longer carries (the gallery, the neighbours of a probe word per model) belong to `one_space_or_many.qmd`.
 :::
 
-*To be written.* The sections above end with the question that opens the next, and this one ends with the question of @sec-ch-one-space-or-many: five sources, five assumptions, and one text. Do they build one space or many?
+*To be written.* The sections above end with the question that opens the next, and this one ends with the question of @sec-ch-one-space-or-many: four sources, four assumptions, and one text. Do they build one space or many?
 
 ## Further Reading {.unnumbered}
 
 ::: {.callout-note title="Plan: remove before publication"}
-The sources in `references.bib` are, in the order of the sections: @deerwester1990indexing and @landauer1997solution for latent semantic analysis; @church1990word, @levy2015improving and @eckart1936approximation for PPMI-SVD; @levy2014neural for the link of SGNS to the shifted PMI matrix; @bengio2003neural and @collobert2008unified for the neural language models; @vilnis2015word and @tifrea2019poincare for the extent of a word; @minishlab2024model2vec for the distilled vectors. Write each paragraph only after the claims that it makes have been checked against the PDF (see `tmp/ground_truth_origin_interior.md`).
+The sources in `references.bib` are, in the order of the sections: @deerwester1990indexing and @landauer1997solution for latent semantic analysis; @church1990word, @levy2015improving and @eckart1936approximation for PMI and SVD; @levy2014neural for the link of SGNS to the shifted PMI matrix; @bengio2003neural and @collobert2008unified for the neural language models; @vilnis2015word and @tifrea2019poincare for the extent of a word; @minishlab2024model2vec for the distilled vectors; @sutton2019bitter if the bitter lesson stays in the hand-over from counting to prediction. Write each paragraph only after the claims that it makes have been checked against the PDF (see `tmp/ground_truth_origin_interior.md`).
 :::

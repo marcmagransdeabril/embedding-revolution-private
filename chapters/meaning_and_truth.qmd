@@ -92,6 +92,7 @@ For Frege (1892) a name has a sense, which can be a description, and a reference
 Experiments that could go in this chapter, not run:
 
 - A truth direction in GPT-2 small and its sceptics.
+- A time-indexed store and the three verdicts (idea, from `notes/swm_continual_learning.md`): a rule valid from a notice date, a contact who has left. Does the answer separate "refuted" from "undetermined", and does a prediction exam on unseen situations separate a model of the job from a log of it? A 2026 vendor report gives such an exam (150 questions); its numbers are not independent and not reproduced.
 
 ## Question and Answer {#sec-meaning-and-truth-answer}
 

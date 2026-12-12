@@ -155,6 +155,7 @@ Experiments that could go in this chapter, not run:
 
 - A diffusion run on the digits (candidate, not run).
 - An autoregressive run on the digits (candidate, not run).
+- A world model that states its rules (idea, from `notes/swm_continual_learning.md`): a latent model predicts the next state; a symbolic one writes the rule, which a person can audit and correct (World Models of Ha and Schmidhuber, Vafa et al. 2024 and 2025 for a coherence test; the 2026 vendor report argues for the symbolic form and is not independent).
 
 ## Question and Answer {#sec-meaning-as-generation-answer}
 

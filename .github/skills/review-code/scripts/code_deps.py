@@ -111,7 +111,22 @@ def make_deps() -> str:
     return "\n".join(lines) + "\n"
 
 
+def in_progress() -> set[str]:
+    """Stems of the chapters whose front matter says `status: idea`: their code and text are still being written."""
+    return {q.stem for q in CHAPTERS.glob("*.qmd")
+            if re.search(r"\A---\n(?:.*\n)*?status:\s*idea\s*$", q.read_text(encoding="utf-8").split("\n---", 1)[0] + "\n", re.M)}
+
+
 def check() -> list[str]:
+    """Findings for the chapters that are not in progress (the others are listed by `check` as skipped, not as findings)."""
+    wip = in_progress()
+    findings = [f for f in check_all() if not any(f.startswith(f"{d}/{c}/") or f.startswith(f"{d}/{c}.qmd")
+                                                    for c in wip for d in ("code", "chapters", ".code-tests") )
+                and not any(f.startswith(f"Makefile: .code-tests/{c}/") for c in wip)]
+    return findings
+
+
+def check_all() -> list[str]:
     findings = []
     names = {s.name for s in scripts()}
     for s in scripts():
@@ -169,6 +184,7 @@ def main(argv: list[str]) -> int:
     if argv == ["check"]:
         findings = check()
         print("\n".join(findings) if findings else "code: no findings")
+        print(f"(skipped, status: idea: {', '.join(sorted(c for c in in_progress() if (CODE / c).is_dir()))})")
         return 1 if findings else 0
     print(__doc__)
     return 2

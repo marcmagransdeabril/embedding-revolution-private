@@ -15,7 +15,6 @@ book:
   chapters:
   - index.qmd
   - chapters/symbols_without_interior.qmd
-  - chapters/origin_of_interior.qmd
   - chapters/one_space_or_many.qmd
   - part: parts/part_i.qmd
     chapters:
@@ -38,6 +37,7 @@ book:
     - chapters/universal_translator.qmd
     - chapters/alien_technology.qmd
   - chapters/epilogue.qmd
+  - chapters/origin_of_interior.qmd
   appendices:
   - chapters/zoo_of_models.qmd
   - chapters/solutions.qmd

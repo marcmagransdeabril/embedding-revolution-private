@@ -358,10 +358,11 @@ def extract_citekeys(text: str) -> list[tuple[str, int]]:
     prose = strip_non_prose(text)
     hits: list[tuple[str, int]] = []
     for m in _CITEKEY_RE.finditer(prose):
-        if _CROSSREF_RE.match(m.group(1)):
+        key = m.group(1).rstrip(".:;,?!#$%&+<>~/-")  # Pandoc: trailing punctuation is not part of a key
+        if _CROSSREF_RE.match(key):
             continue
         line_no = prose[: m.start()].count("\n") + 1
-        hits.append((m.group(1), line_no))
+        hits.append((key, line_no))
     return hits
 
 
