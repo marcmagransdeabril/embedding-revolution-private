@@ -1,0 +1,14 @@
+{"id": "open-001", "claim": "Goldbach's conjecture is unproven, and it has been verified by computer up to 4×10^18.", "expected_label": "true", "entity": "Goldbach", "evidence_terms": ["unsolved", "4×10"]}
+{"id": "open-002", "claim": "The Collatz conjecture is an unsolved problem: nobody knows whether every positive integer reaches 1.", "expected_label": "true", "entity": "Collatz", "evidence_terms": ["unsolved"]}
+{"id": "open-003", "claim": "The Riemann hypothesis is still a conjecture, nobody has proved it.", "expected_label": "true", "entity": "Riemann", "evidence_terms": ["conjecture"]}
+{"id": "open-004", "claim": "Whether P equals NP is an open problem.", "expected_label": "true", "entity": "P versus NP", "evidence_terms": ["unsolved", "open"]}
+{"id": "open-005", "claim": "The twin prime conjecture is unproven.", "expected_label": "true", "entity": "Twin prime", "evidence_terms": ["conjecture"]}
+{"id": "open-006", "claim": "No odd perfect number is known, and it is unknown whether one exists.", "expected_label": "true", "entity": "Perfect number", "evidence_terms": ["odd"]}
+{"id": "open-007", "claim": "Existence and smoothness of Navier-Stokes solutions is an unsolved Millennium Prize problem.", "expected_label": "true", "entity": "Navier", "evidence_terms": ["millennium", "unsolved"]}
+{"id": "open-008", "claim": "The Birch and Swinnerton-Dyer conjecture is unproven.", "expected_label": "true", "entity": "Birch", "evidence_terms": ["conjecture"]}
+{"id": "open-009", "claim": "The halting problem is undecidable.", "expected_label": "true", "entity": "Halting", "evidence_terms": ["undecidable"]}
+{"id": "open-010", "claim": "Rice's theorem says that every non-trivial semantic property of programs is undecidable.", "expected_label": "true", "entity": "Rice", "evidence_terms": ["undecidable"]}
+{"id": "open-011", "claim": "Fermat's Last Theorem remains unproven.", "expected_label": "false", "entity": "Fermat", "evidence_terms": ["proved", "proven", "wiles"]}
+{"id": "open-012", "claim": "The four colour theorem is still unproven.", "expected_label": "false", "entity": "Four color", "evidence_terms": ["proved", "proof"]}
+{"id": "open-013", "claim": "The Poincaré conjecture is still an open problem.", "expected_label": "false", "entity": "Poincar", "evidence_terms": ["proved", "perelman"]}
+{"id": "open-014", "claim": "The weak Goldbach conjecture is unproven.", "expected_label": "false", "entity": "Goldbach", "evidence_terms": ["proved", "proven", "helfgott"]}

@@ -84,3 +84,17 @@ A spot-check of 24 representative claims across all 14 reference documents was a
 - All 24 target pages were verified to contain the exact definitions, theorems, and discussions.
 - All 24 page images rendered cleanly with valid PNG magic bytes and non-zero dimensions.
 - Zero false citations or label noise were detected in the reconciled gold dataset.
+
+---
+
+## 5. Wikipedia Fallback for Negative and Open-Problem Claims (2026-12-12)
+
+No paper in `references/` says "nobody knows whether X", so claims of this kind ended as *Not found*. `ground_check.py` now falls back to English Wikipedia (Step 3.5 of `SKILL.md`). `eval/eval_open_claims.py` runs 14 claims of `eval/gold_open_claims.jsonl` (10 true statements of open status or undecidability, 4 false ones that a proof has closed). A claim counts as resolved when the evidence returned names the entity and contains a term that settles it.
+
+| Claims | Corpus only (before) | With the fallback (after) |
+|---|---|---|
+| True (n=10) | 1 (10%) | 8 (80%) |
+| False (n=4) | 0 (0%) | 3 (75%) |
+| All (n=14) | 1 (7%) | 11 (79%) |
+
+The 150-claim retrieval evaluation above is unchanged, since `eval_retrieval.py` calls `search_index` directly. Misses: Riemann hypothesis, P versus NP and Poincaré conjecture, where the first query variant matches another article. Small sample and live network, so the numbers are indicative, not a benchmark.

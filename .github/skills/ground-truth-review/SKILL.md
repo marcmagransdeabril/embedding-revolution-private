@@ -101,6 +101,13 @@ for hit in res["hits"]:
     print(f"Doc: {hit['doc']}, Page: {hit['page_no']}, Section: {hit['section']}, Score: {hit['score']}")
 ```
 
+### Step 3.5: Wikipedia fallback (negative and open-problem claims)
+Some claims no paper in `references/` can support: "nobody knows whether...", "remains unproven", "no counterexample is known", "verified up to N", "undecidable". For these, and for any claim for which `references/` returns no hit, `ground_check.py` adds a `wikipedia` block to its JSON (matched fragments and the opening of the best three English Wikipedia articles, with URLs). It is on by default and needs the network:
+- It is triggered when BM25 returns no hit, or when the claim contains an open-problem cue (`unsolved`, `nobody knows`, `unproven`, `conjecture`, `no counterexample`...). `--wikipedia` forces it, `--no-wikipedia` keeps the run offline, and a search restricted with `--doc` never uses it.
+- Wikipedia is **secondary, good enough evidence for the status of a well-known open problem and for the best known bound** (for example "verified up to 4×10^18 as of 2013" for Goldbach). Quote the number and the year of the article, and name the article in the report. **No citation is added to the book** for such claims, and the book text dates the number ("as of 2013").
+- It never replaces a primary source for a theorem, a result, a quote or an attribution. If the claim is cited, resolve the citekey first (Step 1.5). Report a Wikipedia-only verdict as *Supported (secondary: Wikipedia, article, date)* or *Contradicted (secondary)*, never as a `blocker` by itself, and check the article's own references when the number is load-bearing.
+- Measured on `eval/gold_open_claims.jsonl` (see `eval/eval_open_claims.py`): the corpus alone settles almost none of these claims, the fallback settles most of them (numbers in `eval/EVAL_REPORT.md`).
+
 ### Step 4: Page Evidence Verification (Render Page to PNG)
 Inspect the actual page content of candidate hits before asserting any verdict. Do not rely solely on snippet text:
 - Render and view the high-resolution (150 DPI) page image:
@@ -120,7 +127,7 @@ Map verified evidence into findings according to four verdict categories:
   - The source contradicts the claim in the draft (e.g. wrong bound, inverted relationship, misattributed discovery, inaccurate metric).
   - Recommended severity: **`blocker`**.
   - State the file and line, the exact claim in the draft, citation `(doc, page)`, what the source states, and the required correction.
-- **Not found / ungrounded** (after synonym/analogy retries):
+- **Not found / ungrounded** (after synonym/analogy retries, and after the Wikipedia fallback of Step 3.5 for negative and open-problem claims):
   - No reference in `references/` supports the assertion after thorough query reformulation and synonym searches.
   - Recommended severity: **`blocker`**.
   - State the file and line, the ungrounded assertion, report the nearest below-floor candidate (if any) or note that no matching reference exists, and require the author to supply a valid citation or revise the claim.

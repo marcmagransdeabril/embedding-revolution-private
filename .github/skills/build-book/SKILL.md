@@ -202,14 +202,10 @@ All citations resolve against the single repository-root `references.bib`, decla
   - `file =` — path to the PDF in `references/` when a local copy is held (empty `{}` otherwise). This is the join key `ground-truth-review` uses to go from citekey → PDF → page evidence.
   - Add `doi` or `arxiv` wherever one exists.
 * **Citation style in prose**: default to narrative or parenthetical Pandoc citations (`@levy2014neural showed that…` / `…implicit matrix factorization [@levy2014neural]`). **Locators are mandatory for any specific claim** (theorem, number, benchmark): `[@levy2014neural, p. 2180]`.
-* Keep inline citations sparse; push breadth into an end-of-chapter **Further Reading** section (prose + citekeys).
+* Cite sources where the claim is made. Chapters have no Further Reading section (author's decision, 2026-12-12), so each source the reader needs sits inline next to its claim.
 * End each chapter with:
   ```markdown
   {{< pagebreak >}}
-
-  ## Further Reading {.unnumbered}
-
-  …short prose pointers using @citekeys…
 
   ## References {.unnumbered}
 

@@ -8,12 +8,17 @@ and supports on-demand page image rendering.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -234,6 +239,119 @@ def search_index(
             con.close()
 
 
+WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
+WIKIPEDIA_USER_AGENT = "embedding-revolution-ground-check/1.0 (fact-check fallback; python-urllib)"
+
+# Cues of claims about what is unknown, open, unproven or never found. A negative claim like these cannot be
+# grounded in a paper of references/ (no paper says "nobody knows"), so Wikipedia is consulted even when BM25
+# returns some lexical hit.
+OPEN_CLAIM_PATTERN = re.compile(
+    r"\b(unsolved|open problem|open question|nobody knows|no one knows|not known|unknown|unproven|unproved|"
+    r"no counterexample|no proof|remains? open|conjecture|never been (?:proved|proven|found)|"
+    r"has not been (?:proved|proven|found)|undecided)\b",
+    re.IGNORECASE,
+)
+
+
+def is_open_claim(query: str) -> bool:
+    """True when the claim says that something is unknown, open, unproven or never found."""
+    return bool(OPEN_CLAIM_PATTERN.search(query or ""))
+
+
+_WIKI_STOPWORDS = frozenset(
+    "the a an of to in on for and or is are was were be been it its this that these those with by as at from "
+    "than then so not no nor but if has have had do does did can could will would should may might must into "
+    "up to about over under between which who whom whose what when where why how all any each every some such "
+    "only also very more most less least both either neither "
+    "still remains remain unproven unproved unsolved nobody known unknown open proved proven whether exists exist "
+    "says say every one".split()
+)
+
+
+def wikipedia_query_variants(query: str) -> list[str]:
+    """Queries to try in order. MediaWiki search requires every term, so a full sentence rarely matches. Start from
+    the proper nouns of the claim (they name the article) plus its longest content words, then widen to the first
+    content words, and shrink to the three and the two longest."""
+    words = [w for w in re.findall(r"[^\W\d_][\w'\-]{2,}", query or "") if w.lower() not in _WIKI_STOPWORDS]
+    seen: list[str] = []
+    for w in words:
+        if w.lower() not in (x.lower() for x in seen):
+            seen.append(w)
+    longest = sorted(seen, key=len, reverse=True)
+    proper = [w for w in seen if w[0].isupper()]
+    named = proper + [w for w in longest if w not in proper][: max(0, 3 - len(proper))]
+    variants: list[str] = []
+    for cand in (named[:5], seen[:5], longest[:3], longest[:2]):
+        v = " ".join(cand)
+        if v and v not in variants:
+            variants.append(v)
+    return variants
+
+
+def _clean_snippet(raw: str) -> str:
+    """Strip the search-highlight markup of the MediaWiki API and collapse whitespace."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", raw or ""))).strip()
+
+
+def _http_get_json(url: str, timeout: float, retries: int = 4) -> dict[str, Any]:
+    """GET a JSON document; wait and retry when Wikipedia answers 429 or 503 (rate limit)."""
+    req = urllib.request.Request(url, headers={"User-Agent": WIKIPEDIA_USER_AGENT, "Accept": "application/json"})
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 - fixed https endpoint
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == retries - 1:
+                raise
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            time.sleep(min(float(retry_after), 30.0) if retry_after and retry_after.isdigit() else 2.0 ** (attempt + 1))
+    raise OSError("unreachable")
+
+
+def search_wikipedia(
+    query: str,
+    top_k: int = 3,
+    timeout: float = 10.0,
+    fetch_json: Any = None,
+) -> dict[str, Any]:
+    """Fallback evidence from English Wikipedia (secondary source, no citation needed for open-problem claims).
+
+    Returns the matched fragments of the best `top_k` articles (`snippet`) and the opening of each article
+    (`intro`, at most 700 characters), which for an open problem states its status and the best known bound.
+    Network errors are reported in `error` and never raise, so an offline review still works.
+    """
+    fetch = fetch_json or (lambda url: _http_get_json(url, timeout))
+    variants = wikipedia_query_variants(query)
+    if not variants:
+        return {"query": query, "source": "wikipedia", "total_hits": 0, "hits": [], "error": None}
+    results: list[dict[str, Any]] = []
+    intros: dict[str, str] = {}
+    used = ""
+    try:
+        for used in variants:
+            params = {"action": "query", "list": "search", "srsearch": used, "srlimit": str(top_k),
+                      "srprop": "snippet", "format": "json", "formatversion": "2"}
+            found = fetch(WIKIPEDIA_API + "?" + urllib.parse.urlencode(params))
+            results = found.get("query", {}).get("search", [])
+            if results:
+                break
+        titles = [r["title"] for r in results]
+        if titles:
+            params = {"action": "query", "prop": "extracts", "exintro": "1", "explaintext": "1",
+                      "exlimit": str(len(titles)), "titles": "|".join(titles), "format": "json", "formatversion": "2"}
+            pages = fetch(WIKIPEDIA_API + "?" + urllib.parse.urlencode(params)).get("query", {}).get("pages", [])
+            intros = {pg.get("title", ""): _clean_snippet(pg.get("extract", ""))[:700] for pg in pages}
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as e:
+        return {"query": query, "source": "wikipedia", "total_hits": 0, "hits": [], "error": f"{type(e).__name__}: {e}"}
+    hits = [{
+        "title": r["title"],
+        "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(r["title"].replace(" ", "_")),
+        "snippet": _clean_snippet(r.get("snippet", "")),
+        "intro": intros.get(r["title"], ""),
+    } for r in results]
+    return {"query": query, "source": "wikipedia", "searched": used, "total_hits": len(hits), "hits": hits, "error": None}
+
+
 def render_page_image(
     doc: str,
     page_no: int,
@@ -289,6 +407,10 @@ def main() -> None:
     ap.add_argument("--output-image", type=Path, default=None, help="destination path for rendered PNG image")
     ap.add_argument("--references-dir", type=Path, default=DEFAULT_REFERENCES, help="path to references directory")
     ap.add_argument("--db-path", type=Path, default=None, help="path to SQLite database file")
+    ap.add_argument("--no-wikipedia", action="store_true",
+                    help="never query Wikipedia (default: query it when references/ has no hit, or the claim says "
+                         "that something is open, unknown or unproven)")
+    ap.add_argument("--wikipedia", action="store_true", help="always add Wikipedia evidence to the result")
     args = ap.parse_args()
 
     # Standalone render-page mode
@@ -332,6 +454,12 @@ def main() -> None:
         doc=args.doc,
         floor=args.floor,
     )
+    use_wiki = args.wikipedia or (
+        not args.no_wikipedia and args.doc is None and (result["total_hits"] == 0 or is_open_claim(args.query))
+    )
+    if use_wiki:
+        # Secondary evidence: it supports claims about what is open or unknown, which no paper in references/ states.
+        result["wikipedia"] = search_wikipedia(args.query, top_k=args.top_k if args.top_k < 5 else 3)
     print(json.dumps(result, indent=2))
 
 

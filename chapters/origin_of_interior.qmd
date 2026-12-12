@@ -488,9 +488,3 @@ Six models, five families, then: the interior of a word can be counted from its 
 
 **Cross-chapter consequences.** `zoo_of_models.qmd` is retired once this chapter and the others no longer point to it: repoint `@sec-zoo-*` and `@sec-ch-zoo-of-models` in `meaning_as_likeness.qmd`, `one_space_or_many.qmd` and `meaning_as_region.qmd` (grep first), and decide where the zoo's other models go (CBOW, fastText, random indexing, SBERT, SimCSE, TransE). The family table of `one_space_or_many.qmd` and the table of this chapter must agree. The intro of `meaning_as_likeness.qmd` restates the distributional hypothesis and describes PPMI-SVD and SGNS: shorten it and point here. The experiments on real text belong to `one_space_or_many.qmd`, on text8 and then on a larger text.
 :::
-
-## Further Reading {.unnumbered}
-
-::: {.callout-note title="Plan: remove before publication"}
-Sources in `references.bib`, in the order of the sections: @deerwester1990indexing and @landauer1997solution (LSA); @church1990word, @levy2015improving, @eckart1936approximation, @mikolov2013efficient, @levy2014neural and @pennington2014glove (PMI, SVD, SGNS, GloVe); @bengio2003neural and @collobert2008unified (neural language models); @tifrea2019poincare and @vilnis2015word (curved space and distributions); @minishlab2024model2vec (distilled vectors); @hinton1986learning and @sutton2019bitter if they stay in the text. Write each paragraph only after checking its claims against the PDF (see `tmp/ground_truth_origin_interior.md`); the Hinton 1986 PDF has no text layer.
-:::

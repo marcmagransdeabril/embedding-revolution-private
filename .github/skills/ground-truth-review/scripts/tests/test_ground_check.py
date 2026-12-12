@@ -480,3 +480,66 @@ def test_cli_subprocess_execution(tmp_path: Path):
     assert proc_missing.returncode != 0
     out_missing_json = json.loads(proc_missing.stdout)
     assert out_missing_json["status"] == "error"
+
+
+# ---------------------------------------------------------------------------
+# Wikipedia fallback (secondary evidence for open-problem and negative claims)
+# ---------------------------------------------------------------------------
+from ground_check import is_open_claim, search_wikipedia, wikipedia_query_variants  # noqa: E402
+
+
+def _fake_wikipedia(calls: list[str], hit_when: str = "Goldbach"):
+    """A stand-in for the MediaWiki API: it finds an article only when the search string contains `hit_when`."""
+    def fetch(url: str) -> dict[str, Any]:
+        calls.append(url)
+        if "list=search" in url:
+            if hit_when.lower() in url.lower():
+                return {"query": {"search": [{"title": "Goldbach's conjecture",
+                                              "snippet": 'one of the oldest <span class="searchmatch">unsolved</span> problems'}]}}
+            return {"query": {"search": []}}
+        return {"query": {"pages": [{"title": "Goldbach's conjecture",
+                                     "extract": "It has been shown to hold for all numbers less than 4×10^18."}]}}
+    return fetch
+
+
+def test_is_open_claim_detects_negative_claims() -> None:
+    assert is_open_claim("As of 2026, nobody knows whether the Collatz loop stops")
+    assert is_open_claim("Goldbach's conjecture remains unproven")
+    assert not is_open_claim("Shannon proved the source coding theorem")
+
+
+def test_query_variants_shrink_to_content_words() -> None:
+    variants = wikipedia_query_variants("The conjecture has been verified for all numbers up to a large bound")
+    assert variants[0].startswith("conjecture")
+    assert all(len(v.split()) <= 5 for v in variants)
+    assert len(variants[-1].split()) <= 3
+    assert wikipedia_query_variants("the of a") == []
+
+
+def test_search_wikipedia_returns_snippet_and_intro_and_retries_shorter_queries() -> None:
+    calls: list[str] = []
+    out = search_wikipedia("Goldbach conjecture has been verified by a large distributed computer search",
+                           fetch_json=_fake_wikipedia(calls))
+    assert out["error"] is None and out["total_hits"] == 1
+    hit = out["hits"][0]
+    assert hit["title"] == "Goldbach's conjecture" and hit["url"].endswith("Goldbach%27s_conjecture")
+    assert "unsolved" in hit["snippet"] and "<span" not in hit["snippet"]
+    assert "4×10^18" in hit["intro"]
+
+
+def test_search_wikipedia_reports_network_errors_without_raising() -> None:
+    def broken(url: str) -> dict[str, Any]:
+        raise OSError("offline")
+    out = search_wikipedia("Goldbach conjecture", fetch_json=broken)
+    assert out["total_hits"] == 0 and "offline" in out["error"]
+
+
+def test_cli_no_wikipedia_flag_keeps_the_search_offline(tmp_path: Path) -> None:
+    db = tmp_path / "index.sqlite"
+    init_db(db).close()
+    proc = subprocess.run(
+        [sys.executable, str(GROUND_CHECK_SCRIPT), "Goldbach conjecture unproven", "--db-path", str(db), "--no-wikipedia"],
+        capture_output=True, text=True, check=True,
+    )
+    result = json.loads(proc.stdout)
+    assert result["total_hits"] == 0 and "wikipedia" not in result
