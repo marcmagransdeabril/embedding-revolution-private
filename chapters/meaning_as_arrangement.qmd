@@ -187,7 +187,7 @@ Sources (first pass). Geometry as what survives a group of transformations [@kle
 
 Harris, Firth and Wittgenstein offer a theory of where meaning is derived from use and the words around it. Harris's measurable claim (1954) is that "difference of meaning correlates with difference of distribution" [@harris1954distributional]; Firth (1957) takes collocation as one level of meaning, next to the context of situation [@firth1957synopsis]; and Wittgenstein (1953) says that the meaning of a word is its use "for a large class of cases—though not for all" [@wittgenstein1953philosophical, §43].
 
-::: {.test #q-likeness-4}
+::: {.test #q-arrangement-1}
 **Q4. Does company recover likeness?** If likeness of meaning shows as likeness of company, are the things judged alike indeed near, and correspondingly, are the ones judged near alike?
 
 *See* @sec-loss-decides-near.

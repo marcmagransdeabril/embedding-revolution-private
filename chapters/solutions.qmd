@@ -243,147 +243,6 @@ solutions there; `make validate` fails if this file is out of date.
     The distance is graded: `bubble_sort` and `insertion_sort` coincide, `identity` is nearer to the sorters than `sort_descending` is, and the groups have a structure that one-hot vectors could not express. But `bubble_sort` and `sort_unless_huge` are also at distance 0, although they are different functions. They disagree only on lists of 1,000 items or more, such as `list(range(1000, 0, -1))`, which none of the probes comes close to. A positive distance is a proof: any probe on which the two outputs differ, for example any list that is not already sorted for `bubble_sort` and `identity`, is a counterexample to equality that can be checked. A zero distance is only the absence of evidence, since finitely many probes cannot cover the infinitely many inputs. This is Rice's theorem seen from the side of embeddings: deciding whether two programs are the same function is impossible, but we can find differences by testing and obtain a graded similarity from the tests that survive, with no guarantee for the rest. Learned code embeddings do the same with a far richer notion of behaviour.
 :::
 
-::: {.answers ref="origin_of_interior"}
-1. The script `counting_lsa_toy.py` builds the matrix and its SVD:
-
-    ```python
-    x = np.zeros((len(vocab), len(docs)))             # words by sentences
-    for j, d in enumerate(docs):
-        for w in d:
-            x[index[w], j] += 1
-    u, s, _ = np.linalg.svd(x, full_matrices=False)
-    e = u[:, :3] * s[:3]                              # embeddings, d = 3
-    ```
-
-    No pair of @tbl-lsa ever stands in one sentence (`dawn` and `dusk` are in different sentences, and so are `king` and `queen`), so their rows of counts have no non-zero column in common and the cosine is 0. The SVD does not look at whether two rows share a column but at which patterns of sentences explain them. The sentences about the sky are alike, because they share `the`, `over` and `hills` or `sea`, and so are those about the court, and `dawn` and `dusk` lean the same way on the patterns that separate the sky from the court. When more patterns are kept, those that tell one sentence from another separate them again.
-
-2. The script `counting_ppmi.py` does it. Count the neighbours inside each sentence, then convert to PPMI:
-
-    ```python
-    import numpy as np
-
-    sentences = [line.split() for line in corpus]       # the thirteen sentences
-    vocab = sorted({w for s in sentences for w in s})
-    index = {w: i for i, w in enumerate(vocab)}
-    C = np.zeros((len(vocab), len(vocab)))
-    for s in sentences:
-        for i in range(len(s) - 1):                      # window of one word, in both directions
-            C[index[s[i]], index[s[i + 1]]] += 1
-            C[index[s[i + 1]], index[s[i]]] += 1
-
-    n_pairs = C.sum()                                    # |D| = 108 pairs
-    pw, pc = C.sum(1) / n_pairs, C.sum(0) / n_pairs
-    with np.errstate(divide="ignore"):
-        pmi = np.log2(C / n_pairs / np.outer(pw, pc))    # -inf where C = 0
-    ppmi = np.where(C > 0, np.maximum(pmi, 0), 0)
-    ```
-
-    The row of `dawn` is `{breaks: 3, the: 3}` and that of `dusk` is `{falls: 2, the: 2}`. By hand, $|\mathcal{D}| = 108$, `dawn` appears in 6 pairs, `breaks` in 6 and `the` in 33, so $\mathrm{PMI}(\text{dawn}, \text{breaks}) = \log_2 \frac{3/108}{(6/108)(6/108)} = \log_2 9 = 3.17$ bits, while $\mathrm{PMI}(\text{dawn}, \text{the}) = \log_2 \frac{3/108}{(6/108)(33/108)} = \log_2 1.64 = 0.71$ bits. The cosines of @tbl-counting follow: raw counts rank `dawn`–`king` (0.57) above `dawn`–`dusk` (0.50) because of `the`; PPMI removes that pull (0.05) but leaves `dawn` and `dusk` unrelated (0.04), because they never stand next to the same informative word: one is followed by `breaks` and the other by `falls`. The pair that PPMI fails to bring together is `dawn`–`dusk`.
-
-3. The script `counting_markov_text.py` counts the neighbours of every word of *Pride and Prejudice* in two ways, with a symmetric window (`c` right before or right after `w`, the matrix $\mathbf{C}$ of this section) and with a directed one (`c` right after `w`), and runs the chain:
-
-    ```python
-    import random
-    from collections import Counter, defaultdict
-
-    counts = defaultdict(Counter)
-    for w, c in zip(words, words[1:]):
-        counts[w][c] += 1
-        if symmetric:
-            counts[c][w] += 1                      # the matrix forgets the order
-
-    def generate(start, length):
-        out = [start]
-        while len(out) < length:
-            row = counts[out[-1]]                  # drawing from the row with weights C[w, c] is drawing from P(c | w)
-            out += random.choices(list(row), weights=row.values())
-        return out
-    ```
-
-    Dividing $\hat{P}(w,c) = C_{wc}/|\mathcal{D}|$ by $\hat{P}(w)$ cancels $|\mathcal{D}|$, so the chain needs only the row of the current word. With the symmetric counts, a run starting at `the` gives "the door it was attending of their sight of score the sir dear my comparative height comparative their indulged and it pleased with me showed me but bingley when she", and with the directed counts "the beautiful grounds of lamentations resounding perpetually talked to mr collins begins to know no opinion i am the old friends this she will carry everything worse timed there is". Neither is a meaningful sentence, but the second has stretches of plausible English ("talked to mr collins", "i am the old friends"), while the first has hardly any ("of score the sir", "comparative height comparative"). The reason is that the symmetric chain can step backwards as well as forwards. Over 2,000 generated words, only 63% of the pairs of consecutive words stand in that order in the book, against 100% for the directed chain, which can only follow transitions that occur. A symmetric matrix cannot tell "the king" from "king the", so it keeps which words are neighbours and loses the direction in which they are. That is enough to compare the contexts of words, which is why it works for embeddings, and not enough to produce sentences.
-
-4. Take the `ppmi` matrix of the counting and PPMI exercise and truncate its SVD (script `counting_toy_svd.py`, which asserts every value of @tbl-svd and @tbl-patterns):
-
-    ```python
-    u, s_, vt = np.linalg.svd(ppmi)
-    E = u[:, :5] * s_[:5]                                # embeddings, d = 5
-    coordinates = u * s_                                 # columns: the patterns of tbl-patterns
-    ```
-
-    Cosines of the rows of `E[:, :d]` give @tbl-svd for each $d$, and the first seven columns of `coordinates`, with the singular values `s_`, give @tbl-patterns. The sign of a whole column may come out reversed with respect to the table (the SVD fixes it only up to sign), which changes no cosine. The rank-5 embeddings give 0.997 for `dawn`–`dusk`, 1.000 for `king`–`queen` (0.99999 before rounding), 0.090 for `dawn`–`king` and 0.000 for `dawn`–`xqzv`. `breaks` and `falls` share only the neighbour `over`, so their cosine in the PPMI matrix is just 0.331, whereas in the rank-5 embeddings it is 0.999. The factorization has merged the two axes, and with them `dawn` and `dusk`. Varying $d$ shows the dial. With $d = 2$ the sky and the court are not yet separated (`dawn`–`king` 0.585), from $d = 4$ they are, and from $d = 6$ the sixth and seventh patterns split `dawn` from `dusk` (0.478 at $d = 6$, 0.041 at $d = 8$), which is the PPMI matrix again. For $d \le 4$ the embedding of `xqzv` is the zero vector, since the only pattern on which it has a coordinate is the fifth, and the rounding errors of the computation (of the order of $10^{-16}$) give it a random direction, so a cosine computed without care is meaningless. The code must treat a vector of norm zero as having no cosine. The corpus does not say which $d$ is right. It tells us that $d = 4$ or 5 separates the themes without splitting `dawn` from `dusk`, but that is a judgement about what we want from the embedding, and in practice it is settled by how the embeddings perform on data they were not fitted to (see exercise 3).
-
-5. The script `counting_book_svd.py` builds the $2000 \times 2000$ matrix by adding, for each distance $k = 1, 2$, the pairs of words that are $k$ positions apart (in both directions), computes the PPMI and takes the SVD with $d = 30$, with $\mathbf{E} = \mathbf{U}_d\mathbf{\Sigma}_d$ as in the text. For *Pride and Prejudice* the nearest neighbours are:
-
-    | Word | Raw counts (top 5) | PPMI (top 5) | SVD, $d=30$ (top 8) |
-    |:---|:---|:---|:---|
-    | `sister` | mother, daughter, brother, own, father | my, her, jane, friend, s | father, mother, bennet, daughter, friend, aunt, brother, uncle |
-    | `morning` | day, house, evening, room, of | saturday, evening, day, hours, reception | day, week, following, evening, saturday, winter, next, till |
-    | `darcy` | collins, bingley, wickham, jones, denny | mr, he, she, elizabeth, her | bingley, jane, bennet, mr, elizabeth, he, she, miss |
-    | `london` | town, meryton, love, general, hertfordshire | bed, saturday, led, gone, netherfield | town, netherfield, brighton, bed, gone, cross, hertfordshire, longbourn |
-
-    The SVD gives the cleanest lists, but the margin is smaller than in the toy corpus, and the result is not perfect. Raw counts are dominated by frequent words (`own`, `of`, `house`, `room`). PPMI alone removes them but is noisy, since in a single novel many pairs are seen once or twice (`reception`, `led`, `s`, `bed`) and a rare context has a tiny $P(c)$, which inflates its PMI. The SVD averages that noise away by keeping only the patterns that many words share. The remaining errors say what the similarity is: `bennet` is a surname, not a relative, but fills the same slots as `sister` in this one book, `bed` and `gone` are what happens in and to `london` in this one book, and the neighbours of `darcy` are other characters, titles and pronouns (`mr`, `miss`, `he`, `she`) rather than synonyms. The distributional hypothesis delivers words that occur in similar contexts, which includes substitutes (`mother` for `sister`) and associates (`bed` for `london`) for a small corpus of 128,000 words. The lists should improve with more text.
-
-6. The script `counting_eckart_young.py` computes the error and checks the identity with `np.isclose`, and compares it with the projection $\mathbf{Q}\mathbf{Q}^\top\mathbf{M}$ onto 1,000 random $d$-dimensional subspaces ($\mathbf{Q}$ comes from a QR decomposition of a Gaussian matrix):
-
-    | $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-    |:----------------------|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-    | $\|\mathbf{M}-\mathbf{M}_d\|_F$ | 11.93 | 10.74 | 9.56 | 8.24 | 7.05 | 6.13 | 5.07 | 3.86 |
-    | best random subspace | 12.31 | 11.60 | 11.18 | 10.48 | 9.85 | 9.33 | 8.65 | 7.97 |
-    | cosine(`dawn`, `dusk`) | 1.000 | 0.999 | 0.997 | 0.997 | 0.997 | 0.478 | 0.103 | 0.041 |
-
-    The truncated SVD is always better than the best of 1,000 random subspaces, as its optimality predicts, and its error falls steadily to zero at $d = 12$, the rank of the matrix. A smaller error is not a better embedding, though. The error measures how faithfully $\mathbf{M}_d$ copies $\mathbf{M}$, and $\mathbf{M}$ is the evidence, not the truth. It records that `dawn` was followed by `breaks` and `dusk` by `falls`, a difference of the sample. The approximation that generalizes is the one that ignores it, which happens at $d \le 5$. From $d = 6$ the model starts to reproduce the idiosyncrasies of the corpus and `dawn` and `dusk` move apart. This is the usual trade-off between fit and generalization, and in practice $d$ is chosen by evaluating the embeddings on a task and not by the reconstruction error.
-
-7. The script `prediction_nnlm_conjunction.py` trains the three models with Adam on the sixteen words to predict:
-
-    ```python
-    class Net(nn.Module):
-        def __init__(self, kind):
-            super().__init__()
-            self.kind = kind
-            self.emb = nn.Embedding(V, D)
-            n_in = D if kind.startswith("bag") else 2 * D          # the sum of two vectors or their concatenation
-            self.body = (nn.Sequential(nn.Linear(n_in, H), nn.Tanh(), nn.Linear(H, V)) if kind.endswith("tanh")
-                         else nn.Linear(n_in, V))
-
-        def forward(self, x):
-            e = self.emb(x)
-            return self.body(e.sum(1) if self.kind.startswith("bag") else e.flatten(1))
-    ```
-
-    The first colour is a fair coin (1 bit), so is the second (1 bit), the third word is determined by them (0 bits) and the end mark is certain (0 bits). The floor is 2 bits for four words, 0.5 bits per word. A model with no hidden layer gives each possible next word a score that is the sum of a term of the first colour and a term of the second. The score of `same` minus the score of `diff` is then $f(a) + g(b)$ for some numbers, and no choice of them makes it positive for `red red` and `blue blue` and negative for `red blue` and `blue red`. The best that it can do is one half for each answer, a loss of 3 bits for four words, 0.75 per word. The runs give 0.7502 for the linear model and 0.5002 with $\tanh$ (four dimensions, eight hidden units, 1,000 steps, five seeds, and a probability of 0.99 or more for the right third word with $\tanh$ and 0.5 without it). With the sum of the two vectors and $\tanh$ the loss is 0.5002 as well. The rule is symmetric in the two colours, so the sum loses nothing that matters. A rule that does not respect symmetry separates them, for example that the third word repeats the first colour: `red blue` and `blue red` have the same sum and different answers. The linear case is also what the counted vectors of the first sections can represent, and the hidden layer is what adds conjunctions.
-
-8. The script `hierarchy_world.py` computes both:
-
-    ```python
-    contexts = {w: set() for w in ("cat", "dog", "bird", "animal")}
-    for sentence in HIERARCHY_WORLD:
-        _, noun, verb = sentence.split()
-        contexts[noun] |= {"the", verb}              # the words next to the noun
-    share = lambda a, b: len(contexts[a] & contexts[b]) / len(contexts[a])
-    ```
-
-    The share of `cat`, `dog` and `bird` that is in `animal` is 1.00 for all three, and the share of `animal` in each is 0.50, 0.50 and 0.67. Between members the shares are 0.67 for `cat` and `dog` in both directions and 0.67 and 0.50 for `cat` and `bird`. The cosine is a function of the pair taken as a set, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so whatever it says about `cat` and `animal` it says about `animal` and `cat` (0.74 both ways). The rule "all the contexts of the first word are contexts of the second" holds for the three members and `animal` and for no pair of members, and it is not symmetric. It works because the toy corpus gives every member only frames that suit `animal`, which is the distributional inclusion hypothesis. In real text the hypernym appears in fewer contexts than its members (one sees "look at that eagle", and rarely "look at that mammal" [@vilnis2015word, p. 8]), and the rule fails for it.
-
-9. The script `tree_distortion.py` fits each space starting from a radial layout of the tree and from a random point, and keeps the better of the two. The loss compares the embedded distance $d_{ij}$ with the tree distance $t_{ij}$:
-
-    ```python
-    loss = (((d / torch.exp(log_s) - t) / t.clamp(min=1))[mask] ** 2).mean()   # relative error, free global scale
-    ```
-
-    It gives a mean relative error of 0.240 and a worst-case distortion of 19.5 for two flat dimensions, 0.173 and 4.9 for three, 0.115 and 3.0 for five, 0.071 and 2.1 for twenty, and 0.037 and 1.5 for the Poincaré disk with two. Even twenty flat dimensions leave an error that the disk with two almost halves, and the worst case reached by the disk (1.5) is not reached by twenty. The reason is a count. The nodes of a tree at distance $r$ from the root grow like $3^r$, while the length of a circle of radius $r$ in the plane grows like $r$ and the area of a disc like $r^2$, so the leaves do not fit at the right distances from one another. In hyperbolic space both grow exponentially [@nickel2017poincare, p. 2], and a tree can be embedded in two dimensions with arbitrarily low distortion, which is not true in Euclidean space of any dimension [@ganea2018hyperbolic, p. 4]. The table is one tree, one optimizer and one run of each (a different tree or a different schedule would move the numbers), so the pattern is what to trust and not the third digit.
-
-10. The script `distilled_toy.py` prints the first three items and `distilled_polysemy.py` the last one, with the revision of the model pinned in `distilled_common.py`:
-
-    ```python
-    from model2vec import StaticModel
-
-    model = StaticModel.from_pretrained("minishlab/potion-base-8M", revision=POTION_REV)
-    vec = model.encode(["dawn", "dusk", "king", "queen"])          # one row each: a table lookup and a mean of pieces
-    ```
-
-    The pairs that are alike in the toy text are alike in the table (`dawn`–`dusk` 0.28, `king`–`queen` 0.32) and `dawn`–`king` is near zero, but all the cosines are far below those of the counted space, and the order of the neighbours agrees with it only a little (a mean rank correlation of 0.22 against 0.15 for shuffled words). What could not have come from the toy corpus is everything outside it: `sunrise` and `twilight` near `dawn`, a row for `puppy`, and pieces of other words in `xqzv` (`x ##q ##z ##v`), whose cosine with `jwk` (0.13) comes from letters and not from company. `bank` is one row, and the row leans towards `money` and `loan` (0.48 and 0.45) more than towards `river` and `shore` (0.22 and 0.19). A table assigns one vector to a token without looking at the sentence, so any word with two senses gets a compromise that favours the sense that was most frequent in the text of the teacher. The values depend on the model and its revision, so it is the pattern and not the digits that is stable.
-:::
-
 ::: {.answers ref="one_space_or_many"}
 1. A rank-100 matrix cannot reproduce a $30{,}000 \times 30{,}000$ matrix of PMI values unless that matrix has rank at most 100, which a matrix of this kind does not. The reconstruction is then a compromise, and the loss decides which cells to sacrifice: the squared error of the SVD cares about the cells with large values, the logistic loss weights each cell by how often the pair occurs. We should expect the two spaces to agree on the structure of frequent pairs and to differ on rare ones.
 
@@ -523,4 +382,145 @@ solutions there; `make validate` fails if this file is out of date.
 2. A fixed radius $\epsilon$ contains many neighbours in a dense region and few in a sparse one, so the same $\epsilon$ does not mean the same likeness everywhere, and in a sparse region the nearest neighbour may already be far. The rank, the $k$-th nearest, adapts to the density: the $k$ neighbours of a word are the nearest it has, whatever the distance. The price is that the rank is not symmetric (a word can be among the neighbours of another without the reverse) and ignores how far the $k$-th is.
 
 3. The script `reading_nearness.py` does it with the spaces of `train_spaces.py`. For the first figure: score the pairs of the judge by the raw cosine, by the cosine after subtracting the mean and after also removing the first 1, 3 and 10 principal directions (`np.linalg.svd` of the centred matrix), with a bootstrap interval over pairs, the 95th percentile of the correlation with shuffled labels and the same correlation for Gaussian vectors; add the correlation of the cosine with the mean log frequency of the two words. For the second: for each judged pair take the cosine to the 10th neighbour of each word as the density of the region, cut the pairs in three groups of density, and compare in each group the correlation with the judge of the cosine and of the rank. The scripts were written and not yet run together, so the figures of the chapter are still stubs.
+:::
+
+::: {.answers ref="origin_of_interior"}
+1. The script `counting_lsa_toy.py` builds the matrix and its SVD:
+
+    ```python
+    x = np.zeros((len(vocab), len(docs)))             # words by sentences
+    for j, d in enumerate(docs):
+        for w in d:
+            x[index[w], j] += 1
+    u, s, _ = np.linalg.svd(x, full_matrices=False)
+    e = u[:, :3] * s[:3]                              # embeddings, d = 3
+    ```
+
+    No pair of @tbl-lsa ever stands in one sentence (`dawn` and `dusk` are in different sentences, and so are `king` and `queen`), so their rows of counts have no non-zero column in common and the cosine is 0. The SVD does not look at whether two rows share a column but at which patterns of sentences explain them. The sentences about the sky are alike, because they share `the`, `over` and `hills` or `sea`, and so are those about the court, and `dawn` and `dusk` lean the same way on the patterns that separate the sky from the court. When more patterns are kept, those that tell one sentence from another separate them again.
+
+2. The script `counting_ppmi.py` does it. Count the neighbours inside each sentence, then convert to PPMI:
+
+    ```python
+    import numpy as np
+
+    sentences = [line.split() for line in corpus]       # the thirteen sentences
+    vocab = sorted({w for s in sentences for w in s})
+    index = {w: i for i, w in enumerate(vocab)}
+    C = np.zeros((len(vocab), len(vocab)))
+    for s in sentences:
+        for i in range(len(s) - 1):                      # window of one word, in both directions
+            C[index[s[i]], index[s[i + 1]]] += 1
+            C[index[s[i + 1]], index[s[i]]] += 1
+
+    n_pairs = C.sum()                                    # |D| = 108 pairs
+    pw, pc = C.sum(1) / n_pairs, C.sum(0) / n_pairs
+    with np.errstate(divide="ignore"):
+        pmi = np.log2(C / n_pairs / np.outer(pw, pc))    # -inf where C = 0
+    ppmi = np.where(C > 0, np.maximum(pmi, 0), 0)
+    ```
+
+    The row of `dawn` is `{breaks: 3, the: 3}` and that of `dusk` is `{falls: 2, the: 2}`. By hand, $|\mathcal{D}| = 108$, `dawn` appears in 6 pairs, `breaks` in 6 and `the` in 33, so $\mathrm{PMI}(\text{dawn}, \text{breaks}) = \log_2 \frac{3/108}{(6/108)(6/108)} = \log_2 9 = 3.17$ bits, while $\mathrm{PMI}(\text{dawn}, \text{the}) = \log_2 \frac{3/108}{(6/108)(33/108)} = \log_2 1.64 = 0.71$ bits. The cosines of @tbl-counting follow: raw counts rank `dawn`–`king` (0.57) above `dawn`–`dusk` (0.50) because of `the`; PPMI removes that pull (0.05) but leaves `dawn` and `dusk` unrelated (0.04), because they never stand next to the same informative word: one is followed by `breaks` and the other by `falls`. The pair that PPMI fails to bring together is `dawn`–`dusk`.
+
+3. The script `counting_markov_text.py` counts the neighbours of every word of *Pride and Prejudice* in two ways, with a symmetric window (`c` right before or right after `w`, the matrix $\mathbf{C}$ of this section) and with a directed one (`c` right after `w`), and runs the chain:
+
+    ```python
+    import random
+    from collections import Counter, defaultdict
+
+    counts = defaultdict(Counter)
+    for w, c in zip(words, words[1:]):
+        counts[w][c] += 1
+        if symmetric:
+            counts[c][w] += 1                      # the matrix forgets the order
+
+    def generate(start, length):
+        out = [start]
+        while len(out) < length:
+            row = counts[out[-1]]                  # drawing from the row with weights C[w, c] is drawing from P(c | w)
+            out += random.choices(list(row), weights=row.values())
+        return out
+    ```
+
+    Dividing $\hat{P}(w,c) = C_{wc}/|\mathcal{D}|$ by $\hat{P}(w)$ cancels $|\mathcal{D}|$, so the chain needs only the row of the current word. With the symmetric counts, a run starting at `the` gives "the door it was attending of their sight of score the sir dear my comparative height comparative their indulged and it pleased with me showed me but bingley when she", and with the directed counts "the beautiful grounds of lamentations resounding perpetually talked to mr collins begins to know no opinion i am the old friends this she will carry everything worse timed there is". Neither is a meaningful sentence, but the second has stretches of plausible English ("talked to mr collins", "i am the old friends"), while the first has hardly any ("of score the sir", "comparative height comparative"). The reason is that the symmetric chain can step backwards as well as forwards. Over 2,000 generated words, only 63% of the pairs of consecutive words stand in that order in the book, against 100% for the directed chain, which can only follow transitions that occur. A symmetric matrix cannot tell "the king" from "king the", so it keeps which words are neighbours and loses the direction in which they are. That is enough to compare the contexts of words, which is why it works for embeddings, and not enough to produce sentences.
+
+4. Take the `ppmi` matrix of the counting and PPMI exercise and truncate its SVD (script `counting_toy_svd.py`, which asserts every value of @tbl-svd and @tbl-patterns):
+
+    ```python
+    u, s_, vt = np.linalg.svd(ppmi)
+    E = u[:, :5] * s_[:5]                                # embeddings, d = 5
+    coordinates = u * s_                                 # columns: the patterns of tbl-patterns
+    ```
+
+    Cosines of the rows of `E[:, :d]` give @tbl-svd for each $d$, and the first seven columns of `coordinates`, with the singular values `s_`, give @tbl-patterns. The sign of a whole column may come out reversed with respect to the table (the SVD fixes it only up to sign), which changes no cosine. The rank-5 embeddings give 0.997 for `dawn`–`dusk`, 1.000 for `king`–`queen` (0.99999 before rounding), 0.090 for `dawn`–`king` and 0.000 for `dawn`–`xqzv`. `breaks` and `falls` share only the neighbour `over`, so their cosine in the PPMI matrix is just 0.331, whereas in the rank-5 embeddings it is 0.999. The factorization has merged the two axes, and with them `dawn` and `dusk`. Varying $d$ shows the dial. With $d = 2$ the sky and the court are not yet separated (`dawn`–`king` 0.585), from $d = 4$ they are, and from $d = 6$ the sixth and seventh patterns split `dawn` from `dusk` (0.478 at $d = 6$, 0.041 at $d = 8$), which is the PPMI matrix again. For $d \le 4$ the embedding of `xqzv` is the zero vector, since the only pattern on which it has a coordinate is the fifth, and the rounding errors of the computation (of the order of $10^{-16}$) give it a random direction, so a cosine computed without care is meaningless. The code must treat a vector of norm zero as having no cosine. The corpus does not say which $d$ is right. It tells us that $d = 4$ or 5 separates the themes without splitting `dawn` from `dusk`, but that is a judgement about what we want from the embedding, and in practice it is settled by how the embeddings perform on data they were not fitted to.
+
+5. The script `counting_book_svd.py` builds the $2000 \times 2000$ matrix by adding, for each distance $k = 1, 2$, the pairs of words that are $k$ positions apart (in both directions), computes the PPMI and takes the SVD with $d = 30$, with $\mathbf{E} = \mathbf{U}_d\mathbf{\Sigma}_d$ as in the text. For *Pride and Prejudice* the nearest neighbours are:
+
+    | Word | Raw counts (top 5) | PPMI (top 5) | SVD, $d=30$ (top 8) |
+    |:---|:---|:---|:---|
+    | `sister` | mother, daughter, brother, own, father | my, her, jane, friend, s | father, mother, bennet, daughter, friend, aunt, brother, uncle |
+    | `morning` | day, house, evening, room, of | saturday, evening, day, hours, reception | day, week, following, evening, saturday, winter, next, till |
+    | `darcy` | collins, bingley, wickham, jones, denny | mr, he, she, elizabeth, her | bingley, jane, bennet, mr, elizabeth, he, she, miss |
+    | `london` | town, meryton, love, general, hertfordshire | bed, saturday, led, gone, netherfield | town, netherfield, brighton, bed, gone, cross, hertfordshire, longbourn |
+
+    The SVD gives the cleanest lists, but the margin is smaller than in the toy corpus, and the result is not perfect. Raw counts are dominated by frequent words (`own`, `of`, `house`, `room`). PPMI alone removes them but is noisy, since in a single novel many pairs are seen once or twice (`reception`, `led`, `s`, `bed`) and a rare context has a tiny $P(c)$, which inflates its PMI. The SVD averages that noise away by keeping only the patterns that many words share. The remaining errors say what the similarity is: `bennet` is a surname, not a relative, but fills the same slots as `sister` in this one book, `bed` and `gone` are what happens in and to `london` in this one book, and the neighbours of `darcy` are other characters, titles and pronouns (`mr`, `miss`, `he`, `she`) rather than synonyms. The distributional hypothesis delivers words that occur in similar contexts, which includes substitutes (`mother` for `sister`) and associates (`bed` for `london`) for a small corpus of 128,000 words. The lists should improve with more text.
+
+6. The script `counting_eckart_young.py` computes the error and checks the identity with `np.isclose`, and compares it with the projection $\mathbf{Q}\mathbf{Q}^\top\mathbf{M}$ onto 1,000 random $d$-dimensional subspaces ($\mathbf{Q}$ comes from a QR decomposition of a Gaussian matrix):
+
+    | $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+    |:----------------------|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+    | $\|\mathbf{M}-\mathbf{M}_d\|_F$ | 11.93 | 10.74 | 9.56 | 8.24 | 7.05 | 6.13 | 5.07 | 3.86 |
+    | best random subspace | 12.31 | 11.60 | 11.18 | 10.48 | 9.85 | 9.33 | 8.65 | 7.97 |
+    | cosine(`dawn`, `dusk`) | 1.000 | 0.999 | 0.997 | 0.997 | 0.997 | 0.478 | 0.103 | 0.041 |
+
+    The truncated SVD is always better than the best of 1,000 random subspaces, as its optimality predicts, and its error falls steadily to zero at $d = 12$, the rank of the matrix. A smaller error is not a better embedding, though. The error measures how faithfully $\mathbf{M}_d$ copies $\mathbf{M}$, and $\mathbf{M}$ is the evidence, not the truth. It records that `dawn` was followed by `breaks` and `dusk` by `falls`, a difference of the sample. The approximation that generalizes is the one that ignores it, which happens at $d \le 5$. From $d = 6$ the model starts to reproduce the idiosyncrasies of the corpus and `dawn` and `dusk` move apart. This is the usual trade-off between fit and generalization, and in practice $d$ is chosen by evaluating the embeddings on a task and not by the reconstruction error.
+
+7. The script `prediction_nnlm_conjunction.py` trains the three models with Adam on the sixteen words to predict:
+
+    ```python
+    class Net(nn.Module):
+        def __init__(self, kind):
+            super().__init__()
+            self.kind = kind
+            self.emb = nn.Embedding(V, D)
+            n_in = D if kind.startswith("bag") else 2 * D          # the sum of two vectors or their concatenation
+            self.body = (nn.Sequential(nn.Linear(n_in, H), nn.Tanh(), nn.Linear(H, V)) if kind.endswith("tanh")
+                         else nn.Linear(n_in, V))
+
+        def forward(self, x):
+            e = self.emb(x)
+            return self.body(e.sum(1) if self.kind.startswith("bag") else e.flatten(1))
+    ```
+
+    The first colour is a fair coin (1 bit), so is the second (1 bit), the third word is determined by them (0 bits) and the end mark is certain (0 bits). The floor is 2 bits for four words, 0.5 bits per word. A model with no hidden layer gives each possible next word a score that is the sum of a term of the first colour and a term of the second. The score of `same` minus the score of `diff` is then $f(a) + g(b)$ for some numbers, and no choice of them makes it positive for `red red` and `blue blue` and negative for `red blue` and `blue red`. The best that it can do is one half for each answer, a loss of 3 bits for four words, 0.75 per word. The runs give 0.7502 for the linear model and 0.5002 with $\tanh$ (four dimensions, eight hidden units, 1,000 steps, five seeds, and a probability of 0.99 or more for the right third word with $\tanh$ and 0.5 without it). With the sum of the two vectors and $\tanh$ the loss is 0.5002 as well. The rule is symmetric in the two colours, so the sum loses nothing that matters. A rule that does not respect symmetry separates them, for example that the third word repeats the first colour: `red blue` and `blue red` have the same sum and different answers. The linear case is also what the counted vectors of the first sections can represent, and the hidden layer is what adds conjunctions.
+
+8. The script `hierarchy_world.py` computes both:
+
+    ```python
+    contexts = {w: set() for w in ("cat", "dog", "bird", "animal")}
+    for sentence in HIERARCHY_WORLD:
+        _, noun, verb = sentence.split()
+        contexts[noun] |= {"the", verb}              # the words next to the noun
+    share = lambda a, b: len(contexts[a] & contexts[b]) / len(contexts[a])
+    ```
+
+    The share of `cat`, `dog` and `bird` that is in `animal` is 1.00 for all three, and the share of `animal` in each is 0.50, 0.50 and 0.67. Between members the shares are 0.67 for `cat` and `dog` in both directions and 0.67 and 0.50 for `cat` and `bird`. The cosine is a function of the pair taken as a set, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so whatever it says about `cat` and `animal` it says about `animal` and `cat` (0.74 both ways). The rule "all the contexts of the first word are contexts of the second" holds for the three members and `animal` and for no pair of members, and it is not symmetric. It works because the toy corpus gives every member only frames that suit `animal`, which is the distributional inclusion hypothesis. In real text the hypernym appears in fewer contexts than its members (one sees "look at that eagle", and rarely "look at that mammal" [@vilnis2015word]), and the rule fails for it.
+
+9. The script `tree_distortion.py` fits each space starting from a radial layout of the tree and from a random point, and keeps the better of the two. The loss compares the embedded distance $d_{ij}$ with the tree distance $t_{ij}$:
+
+    ```python
+    loss = (((d / torch.exp(log_s) - t) / t.clamp(min=1))[mask] ** 2).mean()   # relative error, free global scale
+    ```
+
+    It gives a mean relative error of 0.240 and a worst-case distortion of 19.5 for two flat dimensions, 0.173 and 4.9 for three, 0.115 and 3.0 for five, 0.071 and 2.1 for twenty, and 0.037 and 1.5 for the Poincaré disk with two. Even twenty flat dimensions leave an error that the disk with two almost halves, and the worst case reached by the disk (1.5) is not reached by twenty. The reason is a count. The nodes of a tree at distance $r$ from the root grow like $3^r$, while the length of a circle of radius $r$ in the plane grows like $r$ and the area of a disc like $r^2$, so the leaves do not fit at the right distances from one another. In hyperbolic space both grow exponentially [@nickel2017poincare], and a tree can be embedded in two dimensions with arbitrarily low distortion, which is not true in Euclidean space of any dimension [@ganea2018hyperbolic]. The table is one tree, one optimizer and one run of each (a different tree or a different schedule would move the numbers), so the pattern is what to trust and not the third digit.
+
+10. The script `distilled_toy.py` prints the first three items and `distilled_polysemy.py` the last one, with the revision of the model pinned in `distilled_common.py`:
+
+    ```python
+    from model2vec import StaticModel
+
+    model = StaticModel.from_pretrained("minishlab/potion-base-8M", revision=POTION_REV)
+    vec = model.encode(["dawn", "dusk", "king", "queen"])          # one row each: a table lookup and a mean of pieces
+    ```
+
+    The pairs that are alike in the toy text are alike in the table (`dawn`–`dusk` 0.28, `king`–`queen` 0.32) and `dawn`–`king` is near zero, but all the cosines are far below those of the counted space, and the order of the neighbours agrees with it only a little (a mean rank correlation of 0.22 against 0.15 for shuffled words). What could not have come from the toy corpus is everything outside it: `sunrise` and `twilight` near `dawn`, a row for `puppy`, and pieces of other words in `xqzv` (`x ##q ##z ##v`), whose cosine with `jwk` (0.13) comes from letters and not from company. `bank` is one row, and the row leans towards `money` and `loan` (0.48 and 0.45) more than towards `river` and `shore` (0.22 and 0.19). A table assigns one vector to a token without looking at the sentence, so any word with two senses gets a compromise that favours the sense that was most frequent in the text of the teacher. The values depend on the model and its revision, so it is the pattern and not the digits that is stable.
 :::

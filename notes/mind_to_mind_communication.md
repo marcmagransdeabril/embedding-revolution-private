@@ -116,3 +116,15 @@ Observation (mine): this line reuses the alignment machinery of sections 1–4 (
 ## 11. Status update (2026-12-12)
 
 Downloaded to `references/` and added to `references.bib` (citation keys): mikolov2013exploiting, conneau2018word, sogaard2018limitations, vulic2020good, maiorca2023latent, norelli2023asif, jha2025universal, bansal2021revisiting, lazaridou2017multiagent, haxby2011common, fu2026cache. Cited in `chapters/universal_translator.qmd` (`@sec-ut-mind-to-mind`). Metadata (authors, years) taken from arXiv; venues (ICLR, NeurIPS, ACL, EMNLP, Neuron) from memory and snippets, so check them. Not yet downloaded: Smith 2017, Ruder survey, Haxby 2020 eLife, Guntupalli 2016, Cannistraci et al. (bootstrapping anchors), Lewis (1969, a book), and the 2026 latent-communication papers. The papers were checked only at the passages cited in the chapter.
+
+## 12. Full readings (2026-12-12, by reading agents; main texts, appendices partly)
+
+Read: vec2vec, Huh, Groger, Koepke; Mikolov, Conneau, Sogaard, Vulic; Moschella, Maiorca, ASIF, Bansal, Kornblith; Lazaridou, Haxby, Cache-to-Cache. Findings are folded into `@sec-ut-mind-to-mind`. Points to remember:
+
+- vec2vec: same corpus domain on both sides, text embedders only; same-backbone pairs are trivial (identity gets top-1 1.00); MIMIC top-1 0.01-0.13 for many cross-backbone pairs; CLIP pairs near zero; hard pairs converged in 3 of 15 seeds; headline numbers are best-of-N; no different-domain training. Venue seen in the PDF header: NeurIPS 2025 (bib entry is still `@misc`; update after checking).
+- Convergence is coarse: Huh 0.16 mutual-kNN; Groger: neighbour identity, not distances; Koepke: fixed-k cross-modal alignment collapses at 15M gallery, within-modality stays 0.35-0.62.
+- Cross-lingual: failure conditions (morphology, domain, algorithm, corpus size, training length) in Sogaard 2018 and Vulic 2020; no formal notion of untranslatability anywhere.
+- Anchors: 300-768 (Moschella), about the latent dimension and still improving at 1500 (Maiorca); no bound derived.
+- Shared input world in every case (images, film, tokens, anchors); no experiment with different inputs for the two sides.
+- Unreconciled: Cache-to-Cache 2.5x speedup in the abstract vs per-pair figures in the text; Bansal's CKA "can be 0" cell is cited from Nguyen et al. and not verified; Soegaard rho 0.89 (Pearson or Spearman) not stated.
+- Not read: appendices of several papers, Haxby supplement, Gröger/Koepke appendices F-G.
