@@ -4,133 +4,513 @@ status: idea
 
 # Where Does an Interior Come From? {#sec-ch-origin-of-interior}
 
-The last chapter ended with symbols that have no interior. A table of one-hot vectors puts every word at a right angle to every other, so `dawn` is as far from `dusk` as from the meaningless `xqzv`, and Rice's theorem put the exact meaning of even a program out of reach. If exact meaning is out of reach, what is left is a graded nearness, and a graded nearness needs coordinates that a symbol does not bring with it. This chapter asks where such an interior could come from.
+@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information without asking what a message means, Chomsky ordered grammars by the memory they need without asking what their symbols mean, and the orthogonal catastrophe showed why: written as one-hot vectors, `dawn` is exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one tells us anything about the other. A table of dense vectors written by hand removed the problem, but someone who already knew what the words meant had to write it, and Rice's theorem warned us that exact meaning is out of reach even for programs. What remains is a graded nearness, and a graded nearness needs coordinates, an interior, that a symbol does not bring with it. This chapter asks where such an interior could come from, if nobody writes it.
 
-The oldest answer in linguistics is that it comes from use. A difference of meaning correlates with a difference of distribution [@harris1954distributional], and a word is known by the company it keeps [@firth1957synopsis]. Company is something a machine can count in a large body of text, which is what makes the idea usable without a human annotator. But "company" and "count" leave many choices open. The company of a word can be the documents in which it appears or the words in a window around it. It can be counted, or predicted. The result can be a point, or something with an extent, in a flat space or in a curved one. And the company can come from the text at hand or from another model that has read other text. Each choice is a different answer to the question of where an interior comes from, and each makes a different assumption about what a word is.
+The oldest answer is that it comes from use. Words that mean different things tend to occur in different environments [@harris1954distributional], and a word is known by the company it keeps [@firth1957synopsis]. Company is something a machine can count in a large body of text, so the idea needs no annotator. But the sentence leaves many choices open. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or something with an extent, in a flat space or in a curved one. And the company can come from the text we have or from a model that has read other text. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
 
-This chapter walks through four of those answers, in the order in which they were proposed and, as we will see, each as a reply to something the previous one could not do. The first counts, in documents (latent semantic analysis) and then in windows weighed by how surprising they are (PPMI-SVD), and compresses the counts. The second, the neural language models, learns the coordinates by predicting the next word. The third, Gaussian and hyperbolic embeddings, gives a word an extent. The fourth, distilled static vectors, takes the company from a model trained on other text. We describe each model in the main text with the formulas that we need and no more, so that the chapters that use them can point here.
-
-The chapter is about words, one vector per word. A word in its context (@sec-ch-meaning-in-context), phrases and sentences (@sec-ch-meaning-across-scales) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters. It does not say which model is better, and it does not measure how much two models agree. It says what each assumes, and which failure of the one before made it worth proposing.
-
-The tool for this is a toy corpus. A handful of sentences, small enough to count by hand, in which `dawn` and `dusk` keep similar company, `king` and `queen` keep similar company, and `xqzv` and `jwk` keep only each other's, lets us see in a table what each model does and why. Every model of the chapter is run on a toy corpus. The next chapter, @sec-ch-one-space-or-many, takes the same models to a real text, and to a larger one, to ask whether the spaces they build are the same, and @sec-ch-meaning-as-likeness asks what a distance in them says about likeness.
+We follow four of these answers in the order in which they were proposed, and we will see that each was a reply to something its predecessor could not do. The first counts the company and compresses the counts. The second learns the coordinates by predicting the company instead of counting it. The third gives a word an extent, so that it can say what it covers. The fourth takes the company from a model that has read other text. We do not decide here which one is best, nor how much they agree: that is the question of @sec-ch-one-space-or-many, and what a distance in them says about likeness is that of @sec-ch-meaning-as-likeness. Here we want to understand what each one does and why it was needed, and for that we use the best tool we have, a toy corpus. A handful of sentences, small enough to be read and counted by hand, in which `dawn` and `dusk` keep similar company, `king` and `queen` keep similar company, and `xqzv` and `jwk` keep only each other's, shows on a table what each model computes, so that nothing has to be taken on trust. The models of this chapter are run on such small texts. The chapter is about words, one vector per word; a word in its context (@sec-ch-meaning-in-context), phrases and sentences (@sec-ch-meaning-across-scales) and images and sounds (@sec-ch-meaning-across-senses) have their own chapters.
 
 | Section | Company | What the model does with it | What it cannot do (the question of the next section) |
 |:--|:--|:--|:--|
-| @sec-origin-counting | the documents of a word, or the words in a window | low-rank approximation of the counts, weighed by association | linear, symmetric, and the whole text has to be counted before anything is learned |
-| @sec-origin-prediction | the words around it | learns coordinates by predicting | one point per word, and nearness is symmetric |
+| @sec-origin-counting | the words in a window, or the documents | compresses the counts, weighed by association | the whole text must be counted first, and the result is linear and symmetric |
+| @sec-origin-prediction | the same | learns the coordinates by predicting | one point per word, and nearness is symmetric |
 | @sec-origin-extent | the same | gives a word an extent, or a place in a curved space | the company still comes from this text |
 | @sec-origin-source | another model | copies the vectors of a model trained on other text | one vector per word, whatever the sense |
 
-: The four answers of this chapter, and what each one leaves open. The last column is a plan, and the sections must show it. {#tbl-origin-path}
+: The four answers of this chapter, and what each one leaves open. {#tbl-origin-path}
 
 The first question is the oldest and the simplest. Before any neural network, can counting alone give a symbol coordinates that a reader would call an interior, and what should be counted?
 
 ::: {.test #q-origin-1}
-**QUESTION. Can counting company give a word an interior, and what should be counted?** If we count how often each word appears in each document, and approximate the table by a low-rank one, are words of the same topic near, including words that never appear in the same document but appear with the same neighbours? If we count the words in a window instead, do raw counts and counts weighed by pointwise mutual information give different neighbours for the same words, and does the weighting change the space more than the compression does? What does the rank do to the nearness, and what does the resulting matrix still lose, in word order, in the direction of a relation and in the need to count the whole text before anything is learned?
+**QUESTION. Can counting company give a word an interior, and what should be counted?** If we count the words that stand next to each word, do the rows of counts bring `dawn` and `dusk` together, and what spoils them? What does it mean to count only the surprising company, and what does it still not bring together? Can a low-rank approximation do it, and what does the rank do? And if we count documents instead of windows, as latent semantic analysis does, do we get the same?
 
 *See* @sec-origin-counting.
 :::
 
-A count has to be finished before it can be factored, it is linear, and it forgets word order. A different route is to let the coordinates be a by-product of a task, and to ask whether predicting language, with an ordered context and a non-linear layer, gives something that counting did not.
+A count has to be finished before it can be factored, and it knows nothing about a task. A different route is to let the coordinates appear as a by-product of predicting.
 
 ::: {.test #q-origin-2}
-**QUESTION. Can the coordinates be learned by predicting language?** Why does a table of next-word probabilities, as in Shannon's generator of the previous chapter, fail to generalize, and what does a shared table of word vectors change? What does a non-linear predictor with an ordered context add to the counts of the previous section, and can the vectors be reused as features for other tasks?
+**QUESTION. Can the coordinates be learned by predicting the company, and do they differ from the counted ones?** Why does a table of next-word probabilities, like Shannon's generator, fail to generalize, and what changes when each word has a vector of its own? Does a model that learns by predicting end up with the same object as the counts, and where does it differ? What does it gain, and what does a non-linear predictor with an ordered context add?
 
 *See* @sec-origin-prediction.
 :::
 
-All these models give a word a point, and nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. We ask whether a word can have an extent, or a place in a space that has room for a hierarchy.
+All these models give a word a point, and nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse.
 
 ::: {.test #q-origin-3}
-**QUESTION. Can a point say what a word covers?** If a word is a distribution and not a point, does its width say how general it is, and does an asymmetric score separate `animal` covering `cat` from `cat` covering `animal`? If the space is curved so that it has more room away from the centre, does a hierarchy fit better than in a flat space? Are the two ideas related, and does either help on a judge of hypernymy and not only on one of likeness?
+**QUESTION. Can a point say what a word covers?** If a word is a distribution and not a point, does its width say how general it is, and does an asymmetric score separate `animal` covering `cat` from `cat` covering `animal`? If the space is curved so that it has more room away from the centre, does a hierarchy fit better than in a flat space? Are the two ideas related?
 
 *See* @sec-origin-extent.
 :::
 
-All of these learn from the text that we give them. The last question asks whether that has to be so: a model trained on other text can lend its knowledge, and we ask what a static table copied from it keeps and loses.
+All of these learn from the text that we give them. The last question asks whether that has to be so.
 
 ::: {.test #q-origin-4}
-**QUESTION. Must the company come from our text?** If the vector of each word is taken from a larger model trained on other text, reduced and weighted, how near are its neighbours to those of the spaces built on the toy text? What does the table keep of the larger model, what does it lose when the word is taken alone, and is it still company or something else?
+**QUESTION. Must the company come from our text?** If the vector of each word is taken from a larger model trained on other text, how near are its neighbours to those of the spaces built on our toy text? What does the table keep of the larger model, what does it lose when the word is taken alone, and is it still company?
 
 *See* @sec-origin-source.
 :::
 
 Put simply, we ask: *where can the interior of a symbol come from, and what does each source assume?*
 
-## Counting Company: Documents, Windows and Association {#sec-origin-counting .idea}
+## Counting Company: Co-occurrence, Mutual Information and Geometry {#sec-origin-counting .provisional}
 
-::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-1). Sub-questions: (a) can raw counts of a window give an interior, and why does `the` spoil them; (b) what does pointwise mutual information fix, and what does PPMI still not bring together; (c) why does a low-rank approximation bring `dawn` and `dusk` together, and what does the rank do (the dimension is a dial); (d) do counts of documents instead of windows (LSA) give the same; (e) what does the matrix lose, and what does it cost.
+Both the Orthogonal Catastrophe and Rice's theorem of @sec-ch-symbols-without-interior expose the limits of one-hot representations, as every symbol is equally far from every other and exact meaning cannot be computed. The alternative is to describe a symbol by a pattern of real-valued coordinates spread across many dimensions. The idea is older than it looks. In 1986 Geoffrey Hinton contrasted two ways in which a neural network can represent concepts [@hinton1986learning]. In the *localist* representation each concept is a single unit, which is the one-hot vector under another name. In the *distributed* representation a concept is a pattern of activity over many units, and each unit takes part in many concepts. Its advantage, he argued, is automatic generalization, since when the weights change to absorb something new about one concept, the change also affects every concept whose pattern is similar. This is the transfer that the one-hot model of the Orthogonal Catastrophe could not deliver and the dense vectors could, in exercise 2 of that section, where `dusk` got a probability of 0.98 of being a time of day without ever appearing in the training set. Counting, the subject of this section, is the first step towards such patterns for words; later in this section the counts become dense vectors.
 
-**This section folds the former sections 1 (LSA) and 2 (PPMI-SVD) into one.** It is built on the sections "Counting Company: Co-occurrence and Mutual Information" and "From Counting to Geometry" of `tmp/recovered/embedding_spaces_2c0559e.qmd` (the version of 2026-10-27; the v1 copy in `tmp/recovered/embedding_spaces_v1.qmd` is later and slightly rewritten, and `tmp/recovered/code/` holds the scripts). The toy corpus of thirteen sentences is the tool of the whole chapter: `dawn` and `dusk` keep similar company, `king` and `queen` too, `xqzv` and `jwk` only each other's.
+For words we have a problem. The dense table of the Orthogonal Catastrophe was written by hand, by someone who already knew what `dawn` and `dusk` meant, and no one can write one for 50,000 words. We need a source of meaning that requires no human annotator. We could use the idea we saw in the section on Chomsky's Staircase, that a word can be known by the company it keeps, because company is something a machine can count.
 
-**Proposed order (to confirm).** *First:* the toy corpus and a window of one word, the matrix $\mathbf{C}$ and the cosine of raw rows (tbl-counting, first column: `dawn` nearer to `king` than to `dusk`, because of `the`). *Second:* PMI from Shannon's surprisal, and PPMI; `the` is gone, but `dawn` and `dusk` drift apart (0.04). *Third:* SVD as a change of basis and a truncation, the patterns, the dial $d$ (tbl-svd and tbl-patterns). *Fourth:* the same SVD on counts of **documents** (each sentence of the toy corpus a document), which is latent semantic analysis, as the historical answer. *Fifth:* what the matrix loses and what it costs (order, direction, the whole text first), and the hand-over to prediction. If the order is kept, swap the first two sentences of the question so that windows come before documents.
+Here is a toy corpus of thirteen sentences, laid out in two columns. Ten describe a sky and a court with queens and kings, and the last three contain the meaningless `xqzv` and a companion `jwk`, which stand only next to each other and to `the`, and in the case of `jwk` once next to itself:
 
-**LSA on the toy corpus (computed, to be reproduced by a script in `code/origin_of_interior/`).** The term-by-sentence matrix has rank 9. The cosine of the raw rows is 0 for `dawn`–`dusk`, `king`–`queen`, `dawn`–`king`, `dawn`–`xqzv` and `breaks`–`falls`, because none of these pairs ever shares a sentence. After the SVD with $d = 3$ the cosines are 0.98, 1.00, −0.08, −0.01 and 0.98: words that never share a document become near because they share neighbours, which answers sub-question (d). For $d = 4$ the cosine of `dawn` and `dusk` falls to 0.23 and for $d = 5$ to 0.01, so here too the rank is a dial.
+```
+the dawn breaks over the hills      the king wears the crown
+the dusk falls over the hills       the queen wears the crown
+the dawn breaks over the sea        the king rules the land
+the dusk falls over the sea         the queen rules the land
+the dawn breaks over the sea        the king rules the land
+the xqzv jwk                        the jwk xqzv jwk
+the xqzv jwk jwk xqzv
+```
 
-**Ground truth** (`tmp/ground_truth_origin_interior.md`). Retrieval motivation of LSI, the vocabulary mismatch between the words of a query and of a document: Deerwester 1990, p. 1-2. SVD of a rectangular term-by-document matrix with cosine as similarity: p. 5. The dimension is chosen for retrieval effectiveness and not for variance: p. 6. The weighting $\ln(1 + f)$ divided by the entropy of the word is in Landauer 1997 (p. 6 and 8), *not* in Deerwester 1990, which left weighting out on purpose (p. 10, 14); the toy world does not need it, and if it is mentioned it must be attributed to Landauer [@landauer1997solution; @deerwester1990indexing]. PMI is Fano's measure, brought to word association for lexicography by Church and Hanks, who call it the association ratio (p. 1-2) [@church1990word]. Levy et al. 2015 treat the exponent $p$ on the singular values as a hyperparameter and test $p = 0, 0.5, 1$; do *not* write that $p = 1/2$ is the usual choice [@levy2015improving]. The statement "the SVD is the best rank-$d$ approximation" is the Eckart–Young theorem [@eckart1936approximation]; not yet checked against the PDF.
+Fix a window of one word on each side, and let $C_{wc}$ be the number of times the word $c$ appears immediately before or immediately after the word $w$, counting both sides together. Since the window is symmetric, `the dawn` and `dawn the` add the same count, so the matrix ignores order and is symmetric too, $C_{wc} = C_{cw}$. In a real language the left and right neighbours play different roles (an article comes before its noun, a verb after its subject), so merging them loses the direction. That matters for syntax but little for similarity, which is what we are after, and exercise 2 shows the cost; a richer model would count the two sides separately. Given the set $\mathcal{V}$ of sixteen words, the result is a $|\mathcal{V}| \times |\mathcal{V}|$ matrix $\mathbf{C}$, of size $16 \times 16$ here, and the row of $w$ is a vector with one entry per word of the vocabulary, a profile of its neighbours, where the one-hot vector had a single 1 at the position of the word itself. @tbl-cooc shows the rows of five words, restricted to the six columns where any of them has a non-zero count.
 
-**Sidebar on SGNS (not a section).** Only what Levy and Goldberg 2014 show: at the optimum, and when $d$ is large enough for a perfect reconstruction, SGNS has $\mathbf{e}_w \cdot \mathbf{u}_c = \mathrm{PMI}(w, c) - \ln k$, so it factorizes a *shifted* PMI matrix [@levy2014neural]. The SVD of the shifted PPMI is a different, explicit method of theirs. Do not write "the same space, computed more cheaply". In the recovered chapter this belongs to "Learning by Prediction", and the plan keeps it in @sec-origin-prediction.
+| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | 3 | 3 | 0 | 0 | 0 | 0 |
+| `dusk` | 2 | 0 | 2 | 0 | 0 | 0 |
+| `king` | 3 | 0 | 0 | 1 | 2 | 0 |
+| `queen` | 2 | 0 | 0 | 1 | 1 | 0 |
+| `xqzv` | 2 | 0 | 0 | 0 | 0 | 5 |
 
-**Reuse and changes.** The recovered text refers to "our world", "the Orthogonal Catastrophe" and "Shannon's Boundary Problem" as sections of the same chapter; here they are sections of the previous chapter, so the references must be rewritten. The toy tables (`tbl-counting`, `tbl-cooc-over`, `tbl-svd`, `tbl-patterns`) come from the old scripts: recompute them with `counting_toy_svd.py` and `counting_ppmi.py` before pasting, since `utils.py` was changed after the chapter was written. The paragraph on *Pride and Prejudice* (2,000 words, window of two, $d = 30$) and the old exercise 2 use a real book: decide whether to keep them as a single look at a real text, or leave all real text to @sec-ch-one-space-or-many (the decision of this plan is toy only here, text8 there).
+: Rows of the co-occurrence matrix $\mathbf{C}$ for five words of the toy corpus. {#tbl-cooc}
 
-**Exercises to write.** Reproduce the counting table with `numpy`; PMI of two pairs by hand and which pair PPMI fails to bring together; the SVD of the toy PPMI matrix and row $d = 5$ of tbl-svd; the reconstruction error against $\sqrt{\sum_{i>d}\sigma_i^2}$ and against random subspaces; LSA on the toy corpus and its cosine as a function of $d$; the Markov text from the counts and what the symmetric matrix loses (old exercise 2 of Counting Company).
+The row of `dawn` has two non-zero entries, `breaks` (3 times) and `the` (3 times), and that of `dusk` has `falls` (2) and `the` (2). Their cosine similarity, the dot product of the `dawn` and `dusk` rows divided by the product of their lengths, is $6/(\sqrt{18}\sqrt{8}) = 0.50$ (never negative for counts), all of it contributed by `the`. The first column of @tbl-counting, further below, gives the cosine of four pairs of words. Raw counts get `king` and `queen` right (0.98), but they put `dawn` closer to `king` (0.57) than to `dusk` (0.50), and even give it some similarity to the meaningless `xqzv` (0.26). The culprit is `the`, which stands next to everything, so that sharing it says almost nothing.
 
-**Failure that opens the next section.** Nothing is learned until the whole text is counted, new text means counting again, the matrix is symmetric and ignores order, and the rows are only compressed counts, not the result of any task.
+Raw counts fail because they ignore how common each neighbour is. Shannon's tools measure this directly. Pick at random one of the pairs counted in $\mathbf{C}$, a word $w$ and one of its neighbours $c$. The surprisal of each word alone is $-\log_2 P(w)$ and $-\log_2 P(c)$ bits, and that of the pair is $-\log_2 P(w,c)$. If the two words were independent, their surprisals would add, as entropies did in the first section of @sec-ch-symbols-without-interior, and the surprisal of the pair would be exactly the sum of the surprisals of its two words. The *pointwise mutual information* (PMI) is the difference, how many bits less surprising the pair is than its two words taken separately:
+
+$$
+\mathrm{PMI}(w,c) = -\log_2 P(w) - \log_2 P(c) + \log_2 P(w,c) = \log_2 \frac{P(w,c)}{P(w)\,P(c)}.
+$$
+
+It is zero if the pair appears exactly as often as independent words would produce it, positive if the words attract each other, and negative if they avoid each other. In the toy corpus, `dawn` and `breaks` have surprisals of 4.17 bits each, 8.34 bits in total, but the pair has only 5.17 bits: 3.17 bits less. `dawn` and `the` have 4.17 and 1.71 bits, 5.88 bits in total, and the pair the same 5.17 bits: 0.71 bits less. Averaged over all the pairs, weighted by $P(w,c)$, this difference is Shannon's *mutual information* between a word and its neighbour, $I(W;W') = H(W) + H(W') - H(W,W')$, which is zero exactly when the entropies add, that is, when neighbours are independent of words. We need only the value for a single pair, which Church and Hanks used to find word associations for lexicography [@church1990word].
+
+The true probabilities are unknown, but we can estimate them by the relative frequencies in the corpus. Let $|\mathcal{D}| = \sum_{w,c} C_{wc}$ be the total number of pairs. The estimates are
+
+$$
+\hat{P}(w,c) = \frac{C_{wc}}{|\mathcal{D}|}, \qquad \hat{P}(w) = \frac{\sum_c C_{wc}}{|\mathcal{D}|}, \qquad \hat{P}(c) = \frac{\sum_w C_{wc}}{|\mathcal{D}|},
+$$
+
+where the marginals are the sums of the rows and the columns of the matrix, divided by $|\mathcal{D}|$. From here on, $\mathrm{PMI}(w,c)$ means the value obtained by plugging these estimates into the formula. The estimates are reliable for frequent pairs and noisy for rare ones, which matters below.
+
+In the toy corpus `dawn` stands next to `breaks` nine times more often than chance, $\mathrm{PMI} = \log_2 9 = 3.17$ bits, but next to `the` only 1.64 times more often, 0.71 bits. A pair that never occurs has $\mathrm{PMI} = -\infty$, and a negative value estimated from a handful of counts is hardly more reliable, so the usual remedy is to keep only the positive evidence, the *positive PMI* (PPMI), $\mathrm{PPMI}(w,c) = \max(0, \mathrm{PMI}(w,c))$.
+
+| Pair | Counts | PPMI |
+|:---|:---:|:---:|
+| `dawn`–`dusk` | 0.50 | 0.04 |
+| `king`–`queen` | 0.98 | 0.98 |
+| `dawn`–`king` | 0.57 | 0.05 |
+| `dawn`–`xqzv` | 0.26 | 0.00 |
+
+: Cosine similarity of four pairs of words in the toy corpus, for raw counts and for PPMI. {#tbl-counting}
+
+The second column of @tbl-counting shows the effect. The pull of `the` is gone, and `dawn` is no longer close to `king` (0.05). But `dawn` and `dusk` have also drifted apart (0.04), because they never stand next to the same informative word, with one followed by `breaks` and the other by `falls`. We have reweighted the counts and kept the coordinates of the one-hot vectors, rows that are long and sparse, and nearly orthogonal. Yet `dawn` and `dusk` should be alike, since both appear in the same kind of sentence. What can we do to fix this?
+
+The PPMI matrix keeps `dawn` and `dusk` apart because one is followed by `breaks` and the other by `falls`. @tbl-cooc-over shows the rows of that matrix for these two words and for `breaks` and `falls`, restricted to the six columns where any of them is non-zero:
+
+| | `the` | `breaks` | `falls` | `dawn` | `dusk` | `over` |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 |
+| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 |
+| `breaks` | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
+| `falls` | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
+
+: Rows of the PPMI matrix $\mathbf{M}$ for `dawn`, `dusk`, `breaks` and `falls`, in bits. Zeros are pairs that never occur. {#tbl-cooc-over}
+
+The rows of `dawn` and `dusk` share only `the`, which has a small value, and they are kept apart by two columns: `dawn` stands next to `breaks` and `dusk` next to `falls`. But those two columns are not completely unrelated. The rows of `breaks` and `falls` are different, because one word stands next to `dawn` and the other next to `dusk`, but both stand next to `over` (e.g., `the dawn breaks over the hills` and `the dusk falls over the hills`), so they play the same role, and their cosine is 0.331. If `breaks` and `falls` counted as the same coordinate, `dawn` and `dusk` would be alike. But whether they are alike depends on whether `breaks` and `falls` are, and the reverse. How can a method discover all of this at once?
+
+Think of the rows of the PPMI matrix $\mathbf{M}$ as a data set with one point per word, where the row $\mathbf{m}_w$ tells how $w$ combines with each of the $|\mathcal{V}|$ context words. The PMI of a pair tells us whether two words keep each other's company, and `dawn` and `dusk` never do. Instead, we can compare whether the two words have the same companions, that is, how both combine with all the other words, which is what the cosine of their rows does. But it does so coordinate by coordinate, and the coordinates `breaks` and `falls` are treated as unrelated, like two axes of a one-hot vector. `dawn` is large on one, `dusk` on the other, and their cosine is 0.041. We need coordinates in which `breaks` and `falls` count as the same thing.
+
+We can change coordinates by choosing a new orthonormal basis of *patterns*, unit vectors that mix many context words, and describing each word by its coordinates along them. This loses nothing. It is a rotation, so all dot products, distances and cosines stay the same as in the old coordinates, because the dot product of two rows is the sum, over the patterns, of the products of their coordinates. But if cosines and distances do not change, what is the rotation for? Dropping coordinates, keeping only those along $d$ of the patterns, is what loses information, and the only step that changes distances, because it removes the terms of that sum that belong to the other patterns. So everything depends on which patterns we keep.
+
+Which $d$ patterns should we keep? The ones that distort the rows the least. Replace each row $\mathbf{m}_w$ by its projection on the subspace spanned by the patterns, and measure the damage by the reconstruction error, the sum over all words of the squared distance between a row and its projection:
+
+$$
+\min_{\mathbf{V}_d} \sum_w \bigl\| \mathbf{m}_w - \mathbf{V}_d \mathbf{V}_d^\top \mathbf{m}_w \bigr\|^2,
+$$
+
+where $\mathbf{V}_d$ has $d$ orthonormal columns, the patterns, and $\mathbf{V}_d \mathbf{V}_d^\top \mathbf{m}_w$ is the projection of $\mathbf{m}_w$ onto the $d$-dimensional subspace spanned by the patterns. This is, up to centring, the optimization problem of *principal component analysis* (PCA). By Pythagoras, the squared length of a row is the squared length of its projection plus that of the remainder, so the problem has an equivalent reading, which is to find the subspace on which the projected words keep as much of their total squared length as possible.
+
+The *singular value decomposition* (SVD) solves the problem of PCA without centring. Standard PCA first subtracts the mean of each column, and we do not. In the PPMI matrix $\mathbf{M}$ the value zero already has a meaning, no association, and subtracting the mean would shift it. It would also fill the zeros of a sparse matrix with non-zero values. The SVD factors $\mathbf{M}$ as $\mathbf{M} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^\top$, where $\mathbf{U}$ and $\mathbf{V}$ have orthonormal columns and $\mathbf{\Sigma}$ is diagonal, with entries $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ called the *singular values*. The solution has four main properties. First, the columns of $\mathbf{V}$ are the patterns, orthogonal to each other and ordered by importance. Second, the best subspace of dimension $d$ is spanned by the first $d$ of them and lies inside the best subspace of dimension $d+1$, which only adds one more pattern, so we compute the decomposition once and then choose $d$ afterwards. It is not obvious that picking the patterns one at a time, each the best given the previous ones, gives the best subspace overall, but it can be proved that it does. Third, the squares $\sigma_k^2$ say how much of the total squared length the $k$-th pattern keeps, so the reconstruction error of keeping $d$ patterns is exactly $\sum_{i>d} \sigma_i^2$, and the decay of the singular values tells how much a given $d$ costs. Fourth, the coordinates of the words along the patterns are the rows of $\mathbf{U}\mathbf{\Sigma}$, since $\mathbf{M}\mathbf{V} = \mathbf{U}\mathbf{\Sigma}$; keeping the first $d$ gives the best rank-$d$ approximation $\mathbf{M}_d = \mathbf{U}_d \mathbf{\Sigma}_d \mathbf{V}_d^\top$ of the matrix. It has the same shape as $\mathbf{M}$, since the product of $|\mathcal{V}| \times d$, $d \times d$ and $d \times |\mathcal{V}|$ matrices is $|\mathcal{V}| \times |\mathcal{V}|$. It is what we get from the full decomposition by setting $\sigma_i = 0$ for $i > d$. Its entries are not zero-padded, since it is generally dense and takes non-zero values where $\mathbf{M}$ has zeros.
+
+Take the PPMI matrix $\mathbf{M}$ and define
+
+$$
+\mathbf{E} = \mathbf{M}\mathbf{V}_d = \mathbf{U}_d \mathbf{\Sigma}_d \in \mathbb{R}^{|\mathcal{V}| \times d}.
+$$
+
+The row of a word in $\mathbf{E}$ lists its coordinates along the $d$ strongest SVD patterns. Going back, $\mathbf{M}_d = \mathbf{E}\mathbf{V}_d^\top$, so the rows of $\mathbf{M}_d$ are the same points written again in the $|\mathcal{V}|$ coordinates of the context words, and $\mathbf{E}$ keeps only the $d$ numbers that describe them. This is the matrix $\mathbf{E}$ of one of the questions in the Orthogonal Catastrophe, whose rows are the embeddings, except that nobody chose its values. Since $\mathbf{E}\mathbf{E}^\top = \mathbf{M}_d \mathbf{M}_d^\top$, the dot product of two embeddings is the dot product of the corresponding rows of the best rank-$d$ approximation of $\mathbf{M}$, so two words are close when the same $d$ patterns explain their neighbours. In the row $d = 5$ of @tbl-svd, `dawn` and `dusk` have a cosine of 0.997, `king` and `queen` 1.000, and `dawn` is far from `king` (0.090) and from the meaningless `xqzv`. The mechanism is the one we guessed, as `breaks` and `falls` also have a cosine of 0.999. These cosines are close to 1 without being 1. In the first five patterns `dusk` is almost, but not exactly, a multiple of `dawn`, and the same holds for `falls` and `breaks`.
+
+| | `dawn`–`dusk` | `king`–`queen` | `dawn`–`king` | `dawn`–`xqzv` | `breaks`–`falls` |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| PPMI | 0.041 | 0.980 | 0.045 | 0.000 | 0.331 |
+| SVD, $d=2$ | 0.999 | 1.000 | 0.585 | – | 1.000 |
+| SVD, $d=4$ | 0.997 | 1.000 | 0.090 | – | 0.999 |
+| SVD, $d=5$ | 0.997 | 1.000 | 0.090 | 0.000 | 0.999 |
+| SVD, $d=6$ | 0.478 | 1.000 | 0.094 | 0.000 | 0.681 |
+| SVD, $d=8$ | 0.041 | 1.000 | 0.034 | 0.000 | 0.326 |
+| SVD, $d=12$ | 0.041 | 0.980 | 0.045 | 0.000 | 0.331 |
+
+: Cosine similarity of five pairs of words, for the PPMI matrix and for its SVD embeddings with increasing $d$. The PPMI row is also what the SVD gives with $d = 12$ or more, the rank of the matrix. For $d \le 4$ the vector of `xqzv` is zero, since it has no coordinate on the first four patterns, so its cosine is undefined and the table shows a dash. The value 1.000 for `king`–`queen` is rounded from 0.99999. {#tbl-svd}
+
+What does dropping coordinates leave out? @tbl-patterns shows the coordinates of eleven words of the toy corpus along the first seven patterns, that is, the first seven columns of $\mathbf{U}\mathbf{\Sigma}$.
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | −0.92 | 1.43 | 1.08 | 0 | 0 | −1.39 | 1.79 |
+| `dusk` | −1.24 | 2.14 | 1.81 | 0 | 0 | 1.54 | −1.58 |
+| `breaks` | −1.11 | −1.99 | 1.69 | 0 | 0 | 1.23 | 1.88 |
+| `falls` | −1.42 | −2.67 | 2.38 | 0 | 0 | −1.68 | −1.50 |
+| `over` | −1.38 | 2.40 | 2.01 | 0 | 0 | 0.04 | 0.33 |
+| `king` | −2.02 | 0.11 | −1.30 | 2.37 | 0 | −0.12 | −0.13 |
+| `queen` | −2.09 | 0.11 | −1.35 | 2.47 | 0 | −0.11 | −0.13 |
+| `wears` | −2.09 | 0.11 | −1.35 | −2.47 | 0 | −0.11 | −0.13 |
+| `rules` | −2.02 | 0.11 | −1.30 | −2.37 | 0 | −0.12 | −0.13 |
+| `xqzv` | 0 | 0 | 0 | 0 | −2.59 | 0 | 0 |
+| `jwk` | 0 | 0 | 0 | 0 | −3.38 | 0 | 0 |
+| $\sigma_k$ | 5.65 | 5.19 | 4.90 | 4.84 | 4.26 | 3.49 | 3.44 |
+
+: Coordinates of eleven words along the first seven patterns of the toy PPMI matrix, and the singular value of each pattern. The remaining nonzero singular values are $\sigma_8, \dots, \sigma_{12}$ = 3.30, 2.84, 2.51, 0.50 and 0.50. Reversing the sign of a whole column gives an equally valid pattern, so only the relative signs within a column matter. {#tbl-patterns}
+
+Two words have coordinates of the same sign on a pattern when they lean the same way along it, and of opposite signs when they lean in opposite ways. In the first pattern, every word of the table except `xqzv` and `jwk` leans the same way, sky and court words alike. In the second, the sky words are far from zero (`dusk` 2.14, `falls` −2.67, `over` 2.40) while the court words are almost zero (0.11), so this pattern is almost entirely about the sky. In the third, the sky words are positive and the court words negative, so it contrasts the two themes. The fourth pattern is only about the court. It separates `king` and `queen` from `wears` and `rules`, and it is zero for `dawn`, `dusk`, `breaks` and `falls`. The fifth is only about the nonsense pair `xqzv`–`jwk`, and it is also zero for those four words. So on the first five patterns, `dawn` and `dusk` have coordinates of the same sign or zero, and so do `breaks` and `falls`, so nothing in these patterns separates the two words of each pair. What separates them are the sixth and seventh patterns, where `dawn` and `dusk` have coordinates of opposite signs (−1.39 and 1.54 on the sixth, 1.79 and −1.58 on the seventh), and so do `breaks` and `falls`. With $d = 5$ we keep the first five patterns and drop the sixth and seventh, so the difference between `dawn` and `dusk` is dropped with them. That difference is real, but it ranks below the patterns that organize the whole corpus.
+
+The dimension $d$ is a dial. At one end, with $d = 1$, every word is described by its position along the dominant pattern and the sky and court words look alike, even `dawn` and `king`. At $d = 2$ the cosine of `dawn` and `king` is still 0.585. Unlike cosines of counts, cosines of embeddings can be negative. At $d = 2$ the cosine of `dawn` and `falls` is −0.491. At $d = 4$ and $d = 5$, `dawn` and `king` are far apart (0.090), while `dawn` and `dusk` remain at 0.997. Beyond that, the extra directions are spent on what tells `dawn` from `dusk`, and their cosine drops to 0.478 at $d = 6$ and to 0.041 at $d = 8$. At $d = 12$, the rank of this matrix, we recover the PPMI matrix exactly, and with it all its distinctions. So the data do not show that $d = 5$ is the right choice. @tbl-svd shows a window rather than an answer, and the singular values give only a weak hint of it. The usual rule of thumb keeps the patterns before the largest drop. Among the seven patterns of @tbl-patterns the largest drop does come after the fifth, from 4.26 to 3.49, but over all twelve it comes after the tenth, from 2.51 to 0.50, where `dawn` and `dusk` are already apart again. What the truncation provides is an assumption, that the strongest patterns carry the structure shared across words and the weaker ones the idiosyncrasies of the sample, and a way to test it. $d$ is a hyperparameter, chosen by how the embeddings perform on data they were not fitted to. Low rank is not a compromise that we accept to save memory. It is the mechanism. Compression forces the model to find what the rows have in common, and what they have in common is what generalizes. It also has a practical advantage, since with a vocabulary of 50,000 to 100,000 words, each row of $\mathbf{M}$ has 50,000 to 100,000 coordinates, and an embedding keeps only $d \ll |\mathcal{V}|$ of them.
+
+Counting documents instead of windows is the older recipe, and it has a name, latent semantic analysis (LSA) [@deerwester1990indexing]. It was designed for a librarian's problem, finding the documents that answer a query when the words of the query are not the words of the document. Let each of the thirteen sentences be a document, and let $\mathbf{X}$ be the matrix of counts with one row per word and one column per sentence. Here `dawn` and `dusk` never stand in the same sentence, so the cosine of their rows is 0, and so is that of `king` and `queen` and that of every other pair of @tbl-lsa. The SVD of the same kind as above, applied to $\mathbf{X}$, finds the patterns of sentences that the words share. With $d = 3$, `dawn` and `dusk` have a cosine of 0.98 and `king` and `queen` of 1.00, while `dawn` and `king` are not alike ($-0.08$): words that never share a document become near because they share the neighbours that make the documents alike. The dial works as before. With $d = 4$ the cosine of `dawn` and `dusk` has fallen to 0.23, and with $d = 5$ to 0.01, when the patterns that tell the sentences apart are kept.
+
+| | `dawn`–`dusk` | `king`–`queen` | `dawn`–`king` | `dawn`–`xqzv` | `breaks`–`falls` |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| counts | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| SVD, $d=2$ | 1.00 | 1.00 | 0.95 | −0.14 | 1.00 |
+| SVD, $d=3$ | 0.98 | 1.00 | −0.08 | −0.01 | 0.98 |
+| SVD, $d=4$ | 0.23 | 0.91 | 0.00 | 0.00 | 0.23 |
+| SVD, $d=5$ | 0.01 | 0.82 | −0.01 | 0.00 | 0.01 |
+
+: Cosine similarity of five pairs of words, for the rows of counts of words by sentences and for the embeddings of its SVD with increasing $d$ (script `counting_lsa_toy.py`). The matrix has rank 9. {#tbl-lsa}
+
+The difference with the windows is what counts as company. A sentence is a coarse company, as it only says that two words share a topic, and a window is a finer one, as it says which words stand next to which. LSA was not given a measure of association either, and counts of every word in every document are dominated by the words that appear everywhere, which later versions of the method weigh down [@landauer1997solution]. The toy world has nothing to show on this, and it is the point at which the next idea, the association, would enter if we began from documents.
+
+The same recipe works on a real text. Exercise 2 below applies it to the 2,000 most frequent words of *Pride and Prejudice* (about 128,000 words), counting the neighbours within a window of two words and keeping $d = 30$ dimensions. It is a simplified version of the pipeline of @levy2015improving, who added some ad hoc adjustments (such as smoothing the context counts or reweighting the singular values) that we leave out. The nearest neighbours of `sister` are `father`, `mother`, `bennet`, `daughter`, `friend`, `aunt`, `brother` and `uncle`; those of `morning` are `day`, `week`, `following`, `evening` and `saturday`; and those of `darcy` are `bingley`, `jane`, `bennet`, `mr`, `elizabeth`, `he`, `she` and `miss`. Nobody told the method what a sister or a morning is. The neighbours of `darcy` also show what kind of similarity this is, not synonymy but sharing a role. Curiously, `mr`, `he` and `she` are not characters at all, but they fill the same slots. Distributional similarity mixes substitutability and association, and a model of meaning built on it will inherit both.
+
+This is the first embedding in this book computed from a real text rather than written by hand, and it comes with the costs of its method. The matrix $\mathbf{C}$ has up to $|\mathcal{V}|^2$ entries, ten billion for a vocabulary of 100,000 words. Most of them are zero, and sparse solvers store only the rest, but the factorization still needs the counts of the whole corpus before it can start, and new text means factoring again, or updating the result approximately. None of these costs concerns the quality of the vectors. They concern computing at scale. The hand-written table of the Orthogonal Catastrophe could not scale to 50,000 words, and the factorization of a complete matrix does not scale to the text of the web. In the long run, general methods that keep improving as more data and computation become available beat methods that build in what researchers knew. The SVD meets half of that requirement, since nobody wrote its values and it rests on a century of general linear algebra. But it does not meet the other half, because it cannot absorb more text simply by being given more computation. Can we obtain the same geometry without ever building the matrix, learning from one window of text at a time?
+
+::: {.questions}
+1. Using the thirteen sentences of this section, build the co-occurrence matrix with a window of one word and the PPMI matrix with `numpy`, and reproduce @tbl-counting. Print the rows of `dawn` and `dusk` of $\mathbf{C}$ and compute $\mathrm{PMI}(\text{dawn}, \text{breaks})$ and $\mathrm{PMI}(\text{dawn}, \text{the})$ by hand. Which pair does PPMI fail to bring together, and why?
+
+2. Download a book as plain text from the Internet (for example, from Project Gutenberg) and count its co-occurrences with a window of one word, as in this section. Use the estimates $\hat{P}(w,c)$ to generate text as a Markov chain. Starting from a word $w$, draw the next word $c$ with probability $\hat{P}(c \mid w) = \hat{P}(w,c)/\hat{P}(w)$, then continue from $c$. Generate thirty words. Then count only the word that *follows* each word, as in the $n = 1$ model of the exercise in Shannon's Boundary Problem, and generate thirty words again. Which text reads better, and what does the difference say about what the matrix $\mathbf{C}$ has lost?
+
+3. Take the PPMI matrix of the thirteen sentences of Counting Company and compute its SVD with `numpy`. Reproduce @tbl-svd, the cosines of the embeddings for $d = 2, 4, 5, 6, 8, 12$, and @tbl-patterns, the coordinates $\mathbf{U}\mathbf{\Sigma}$ of the words along the first seven patterns and the singular values (up to the sign of each column). Then check the claim that `breaks` and `falls` become similar: what is their cosine in the PPMI matrix and in the embeddings with $d = 5$? Finally, print the embedding of `xqzv` for $d \le 4$. What is its cosine with `dawn`, and what must your code do about it? Which $d$ would you choose for this corpus, and what evidence would you need to be sure?
+
+4. Repeat the experiment on a real book. Take the 2,000 most frequent words, count the neighbours within a window of two words, compute the PPMI and factor it with $d = 30$, as in the text. For `sister`, `morning`, `darcy` and `london`, list the nearest neighbours by cosine in three representations: raw counts, PPMI and SVD. Which representation gives the cleanest lists, which words in them are not similar in meaning, and why?
+
+5. Compute the reconstruction error $\|\mathbf{M} - \mathbf{M}_d\|_F$ of the truncated SVD of the toy PPMI matrix for $d = 1, \dots, 8$, where $\|\mathbf{A}\|_F = \sqrt{\sum_{ij} A_{ij}^2}$ is the *Frobenius norm*, the square root of the sum of the squares of all the entries (its square is the sum over all words of the squared distance between a row and its approximation, the quantity minimized in this section). Check that it equals $\sqrt{\sum_{i>d}\sigma_i^2}$. Compare it with the error of rank-$d$ approximations obtained by projecting the columns of $\mathbf{M}$ onto random $d$-dimensional subspaces. Then print the cosine of `dawn` and `dusk` for each $d$ next to the error. Does a smaller error always give a better embedding?
+
+6. Build the matrix of counts of words by sentences of the thirteen sentences, and reproduce @tbl-lsa. Why is the cosine of the raw rows 0 for every pair, and why does the SVD with $d = 3$ bring `dawn` and `dusk` together although they never stand in the same sentence?
 :::
 
-*To be written.*
+::: {.answers}
+1. The script `counting_ppmi.py` does it. Count the neighbours inside each sentence, then convert to PPMI:
+
+    ```python
+    import numpy as np
+
+    sentences = [line.split() for line in corpus]       # the thirteen sentences
+    vocab = sorted({w for s in sentences for w in s})
+    index = {w: i for i, w in enumerate(vocab)}
+    C = np.zeros((len(vocab), len(vocab)))
+    for s in sentences:
+        for i in range(len(s) - 1):                      # window of one word, in both directions
+            C[index[s[i]], index[s[i + 1]]] += 1
+            C[index[s[i + 1]], index[s[i]]] += 1
+
+    n_pairs = C.sum()                                    # |D| = 108 pairs
+    pw, pc = C.sum(1) / n_pairs, C.sum(0) / n_pairs
+    with np.errstate(divide="ignore"):
+        pmi = np.log2(C / n_pairs / np.outer(pw, pc))    # -inf where C = 0
+    ppmi = np.where(C > 0, np.maximum(pmi, 0), 0)
+    ```
+
+    The row of `dawn` is `{breaks: 3, the: 3}` and that of `dusk` is `{falls: 2, the: 2}`. By hand, $|\mathcal{D}| = 108$, `dawn` appears in 6 pairs, `breaks` in 6 and `the` in 33, so $\mathrm{PMI}(\text{dawn}, \text{breaks}) = \log_2 \frac{3/108}{(6/108)(6/108)} = \log_2 9 = 3.17$ bits, while $\mathrm{PMI}(\text{dawn}, \text{the}) = \log_2 \frac{3/108}{(6/108)(33/108)} = \log_2 1.64 = 0.71$ bits. The cosines of @tbl-counting follow: raw counts rank `dawn`–`king` (0.57) above `dawn`–`dusk` (0.50) because of `the`; PPMI removes that pull (0.05) but leaves `dawn` and `dusk` unrelated (0.04), because they never stand next to the same informative word: one is followed by `breaks` and the other by `falls`. The pair that PPMI fails to bring together is `dawn`–`dusk`.
+
+2. The script `counting_markov_text.py` counts the neighbours of every word of *Pride and Prejudice* in two ways, with a symmetric window (`c` right before or right after `w`, the matrix $\mathbf{C}$ of this section) and with a directed one (`c` right after `w`), and runs the chain:
+
+    ```python
+    import random
+    from collections import Counter, defaultdict
+
+    counts = defaultdict(Counter)
+    for w, c in zip(words, words[1:]):
+        counts[w][c] += 1
+        if symmetric:
+            counts[c][w] += 1                      # the matrix forgets the order
+
+    def generate(start, length):
+        out = [start]
+        while len(out) < length:
+            row = counts[out[-1]]                  # drawing from the row with weights C[w, c] is drawing from P(c | w)
+            out += random.choices(list(row), weights=row.values())
+        return out
+    ```
+
+    Dividing $\hat{P}(w,c) = C_{wc}/|\mathcal{D}|$ by $\hat{P}(w)$ cancels $|\mathcal{D}|$, so the chain needs only the row of the current word. With the symmetric counts, a run starting at `the` gives "the door it was attending of their sight of score the sir dear my comparative height comparative their indulged and it pleased with me showed me but bingley when she", and with the directed counts "the beautiful grounds of lamentations resounding perpetually talked to mr collins begins to know no opinion i am the old friends this she will carry everything worse timed there is". Neither is a meaningful sentence, but the second has stretches of plausible English ("talked to mr collins", "i am the old friends"), while the first has hardly any ("of score the sir", "comparative height comparative"). The reason is that the symmetric chain can step backwards as well as forwards. Over 2,000 generated words, only 63% of the pairs of consecutive words stand in that order in the book, against 100% for the directed chain, which can only follow transitions that occur. A symmetric matrix cannot tell "the king" from "king the", so it keeps which words are neighbours and loses the direction in which they are. That is enough to compare the contexts of words, which is why it works for embeddings, and not enough to produce sentences.
+
+3. Take the `ppmi` matrix of the counting and PPMI exercise and truncate its SVD (script `counting_toy_svd.py`, which asserts every value of @tbl-svd and @tbl-patterns):
+
+    ```python
+    u, s_, vt = np.linalg.svd(ppmi)
+    E = u[:, :5] * s_[:5]                                # embeddings, d = 5
+    coordinates = u * s_                                 # columns: the patterns of tbl-patterns
+    ```
+
+    Cosines of the rows of `E[:, :d]` give @tbl-svd for each $d$, and the first seven columns of `coordinates`, with the singular values `s_`, give @tbl-patterns. The sign of a whole column may come out reversed with respect to the table (the SVD fixes it only up to sign), which changes no cosine. The rank-5 embeddings give 0.997 for `dawn`–`dusk`, 1.000 for `king`–`queen` (0.99999 before rounding), 0.090 for `dawn`–`king` and 0.000 for `dawn`–`xqzv`. `breaks` and `falls` share only the neighbour `over`, so their cosine in the PPMI matrix is just 0.331, whereas in the rank-5 embeddings it is 0.999. The factorization has merged the two axes, and with them `dawn` and `dusk`. Varying $d$ shows the dial. With $d = 2$ the sky and the court are not yet separated (`dawn`–`king` 0.585), from $d = 4$ they are, and from $d = 6$ the sixth and seventh patterns split `dawn` from `dusk` (0.478 at $d = 6$, 0.041 at $d = 8$), which is the PPMI matrix again. For $d \le 4$ the embedding of `xqzv` is the zero vector, since the only pattern on which it has a coordinate is the fifth, and the rounding errors of the computation (of the order of $10^{-16}$) give it a random direction, so a cosine computed without care is meaningless. The code must treat a vector of norm zero as having no cosine. The corpus does not say which $d$ is right. It tells us that $d = 4$ or 5 separates the themes without splitting `dawn` from `dusk`, but that is a judgement about what we want from the embedding, and in practice it is settled by how the embeddings perform on data they were not fitted to (see exercise 3).
+
+4. The script `counting_book_svd.py` builds the $2000 \times 2000$ matrix by adding, for each distance $k = 1, 2$, the pairs of words that are $k$ positions apart (in both directions), computes the PPMI and takes the SVD with $d = 30$, with $\mathbf{E} = \mathbf{U}_d\mathbf{\Sigma}_d$ as in the text. For *Pride and Prejudice* the nearest neighbours are:
+
+    | Word | Raw counts (top 5) | PPMI (top 5) | SVD, $d=30$ (top 8) |
+    |:---|:---|:---|:---|
+    | `sister` | mother, daughter, brother, own, father | my, her, jane, friend, s | father, mother, bennet, daughter, friend, aunt, brother, uncle |
+    | `morning` | day, house, evening, room, of | saturday, evening, day, hours, reception | day, week, following, evening, saturday, winter, next, till |
+    | `darcy` | collins, bingley, wickham, jones, denny | mr, he, she, elizabeth, her | bingley, jane, bennet, mr, elizabeth, he, she, miss |
+    | `london` | town, meryton, love, general, hertfordshire | bed, saturday, led, gone, netherfield | town, netherfield, brighton, bed, gone, cross, hertfordshire, longbourn |
+
+    The SVD gives the cleanest lists, but the margin is smaller than in the toy corpus, and the result is not perfect. Raw counts are dominated by frequent words (`own`, `of`, `house`, `room`). PPMI alone removes them but is noisy, since in a single novel many pairs are seen once or twice (`reception`, `led`, `s`, `bed`) and a rare context has a tiny $P(c)$, which inflates its PMI. The SVD averages that noise away by keeping only the patterns that many words share. The remaining errors say what the similarity is: `bennet` is a surname, not a relative, but fills the same slots as `sister` in this one book, `bed` and `gone` are what happens in and to `london` in this one book, and the neighbours of `darcy` are other characters, titles and pronouns (`mr`, `miss`, `he`, `she`) rather than synonyms. The distributional hypothesis delivers words that occur in similar contexts, which includes substitutes (`mother` for `sister`) and associates (`bed` for `london`) for a small corpus of 128,000 words. The lists should improve with more text.
+
+5. The script `counting_eckart_young.py` computes the error and checks the identity with `np.isclose`, and compares it with the projection $\mathbf{Q}\mathbf{Q}^\top\mathbf{M}$ onto 1,000 random $d$-dimensional subspaces ($\mathbf{Q}$ comes from a QR decomposition of a Gaussian matrix):
+
+    | $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+    |:----------------------|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+    | $\|\mathbf{M}-\mathbf{M}_d\|_F$ | 11.93 | 10.74 | 9.56 | 8.24 | 7.05 | 6.13 | 5.07 | 3.86 |
+    | best random subspace | 12.31 | 11.60 | 11.18 | 10.48 | 9.85 | 9.33 | 8.65 | 7.97 |
+    | cosine(`dawn`, `dusk`) | 1.000 | 0.999 | 0.997 | 0.997 | 0.997 | 0.478 | 0.103 | 0.041 |
+
+    The truncated SVD is always better than the best of 1,000 random subspaces, as its optimality predicts, and its error falls steadily to zero at $d = 12$, the rank of the matrix. A smaller error is not a better embedding, though. The error measures how faithfully $\mathbf{M}_d$ copies $\mathbf{M}$, and $\mathbf{M}$ is the evidence, not the truth. It records that `dawn` was followed by `breaks` and `dusk` by `falls`, a difference of the sample. The approximation that generalizes is the one that ignores it, which happens at $d \le 5$. From $d = 6$ the model starts to reproduce the idiosyncrasies of the corpus and `dawn` and `dusk` move apart. This is the usual trade-off between fit and generalization, and in practice $d$ is chosen by evaluating the embeddings on a task and not by the reconstruction error.
+6. The script `counting_lsa_toy.py` builds the matrix and its SVD:
+
+    ```python
+    x = np.zeros((len(vocab), len(docs)))             # words by sentences
+    for j, d in enumerate(docs):
+        for w in d:
+            x[index[w], j] += 1
+    u, s, _ = np.linalg.svd(x, full_matrices=False)
+    e = u[:, :3] * s[:3]                              # embeddings, d = 3
+    ```
+
+    No pair of @tbl-lsa ever stands in one sentence (`dawn` and `dusk` are in different sentences, and so are `king` and `queen`), so their rows of counts have no non-zero column in common and the cosine is 0. The SVD does not look at whether two rows share a column but at which patterns of sentences explain them. The sentences about the sky are alike, because they share `the`, `over` and `hills` or `sea`, and so are those about the court, and `dawn` and `dusk` lean the same way on the patterns that separate the sky from the court. When more patterns are kept, those that tell one sentence from another separate them again.
+:::
 
 ::: {.test-answer #a-origin-1}
 **ANSWER QUESTION. Can counting company give a word an interior, and what should be counted?** *To be answered.*
 :::
 
-## Learning by Predicting: Neural Language Models {#sec-origin-prediction .idea}
 
-::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-2). Sub-questions: (a) why the table of next-word probabilities fails; (b) what a shared table of word vectors changes; (c) what a non-linear predictor with an ordered context adds over counts; (d) can the vectors be reused as features.
+## Learning by Predicting {#sec-origin-prediction .provisional}
 
-**Source models.** NNLM [@bengio2003neural]; the ranking language model of C&W [@collobert2008unified]. SGNS appears as the bridge with the previous section (see the sidebar there), not as a model of its own.
+The recipe of the previous section has two separate stages. First, it reads the whole corpus and counts, for every pair of words, how often they stand next to each other, which fills the $|\mathcal{V}| \times |\mathcal{V}|$ co-occurrence matrix $\mathbf{C}$. Second, it reweights the counts into positive pointwise mutual information and factors the result with the SVD, whose $d$ strongest patterns give each word its coordinates, its embedding. But nothing can be done until the counting is finished, and any additional text requires counting and factoring again. We would like an *online* algorithm instead, one that learns while it reads. It should produce the same kind of vectors, improve them a little with every window of words it sees, and never build the matrix $\mathbf{C}$.
 
-**Reuse.** The section "Learning by Prediction" of `tmp/recovered/embedding_spaces_2c0559e.qmd`: the table of Shannon made low rank, the softmax, the cross-entropy, stochastic gradient descent, the history (Hinton 1986, Bengio 2003, Mikolov 2013), negative sampling, and the result of Levy and Goldberg. Its toy check is `tmp/recovered/code/prediction_toy_sgns.py`: with $k = 2$ and $d = 5$ the score of `dawn` and `breaks` converges to $1.50 = \ln 9 - \ln 2$ and that of `dawn` and `the` to $-0.20$, the PMI values shifted. The new material of this section is the non-linear model with an ordered context, trained on the same toy corpus.
+Instead of counting the neighbouring words, we could *predict* them. Shannon's word-pair generator, in @sec-ch-symbols-without-interior, already worked this way, picking each word according to how often it followed the previous one. In the Orthogonal Catastrophe section of that chapter we wrote that predictor in linear algebra. The one-hot vector of the previous word selects a row of a $|\mathcal{V}| \times |\mathcal{V}|$ table of next-word probabilities. The problem with Shannon's approach is that the table is as large as the co-occurrence matrix $\mathbf{C}$, and it also inherits the flaw of the one-hot vectors that index it, since each row is estimated on its own, so what the table learns about `dawn` tells it nothing about `dusk`. What if we could instead learn low-rank vectors of dimension $d$ directly as the data flows through the system?
 
-**Ground truth.** Bengio 2003 (p. 1): the difficulty is the curse of dimensionality, n-gram models generalize by concatenating short overlapping sequences, and a distributed representation lets each training sentence inform exponentially many neighbouring sentences. Architecture (p. 6): a shared look-up table $C$ with no non-linearity, a tanh hidden layer, a softmax output, and *optional* direct connections from the word features to the output. C&W 2008 (p. 5): the negative window has the middle word replaced by a random word, the cost is $\max(0, 1 - f(s) + f(s^w))$, and the look-up-table features are then used for other tasks. **The motivation of C&W is semi-supervised multitask learning (p. 1, 5), not the cost of the softmax**; the hook "it avoids the softmax" is not in the paper and must not be written. Hinton 1986 is a scan with no text layer: its paraphrase in the recovered chapter is *unverified* until the PDF is OCRed.
+The counting section tells us what form such a predictor could take. The predictor we want is the conditional probability $P(c \mid w)$ of a neighbour $c$ given a word $w$. Taking logarithms of the conditional probability and multiplying and dividing by $P(c)$,
 
-**Hook.** Shannon's word-pair generator of @sec-ch-symbols-without-interior is a table of next-word probabilities with a row per word: the row of `dawn` tells nothing about `dusk`. NNLM replaces the row by a shared vector.
+$$
+\ln P(c \mid w) = \ln \frac{P(w,c)}{P(w)} = \ln P(c) + \ln \frac{P(w,c)}{P(w)\,P(c)} = \ln P(c) + \mathrm{PMI}(w,c),
+$$
 
-**Steps.** *First:* the table of Shannon and the number of parameters it needs on the toy corpus. *Second:* the low-rank table with a softmax, and what stochastic gradient descent does to it. *Third:* NNLM with an ordered context on the toy corpus (small enough to train in seconds, to be written). *Fourth:* C&W and the use of the vectors as features, only as a paragraph unless a toy run shows something.
+where the PMI is now measured in nats. The log-probability of a neighbour is its log-frequency plus its pointwise mutual information with $w$.
 
-**Claim to test, not to cite.** That a linear NNLM with tied positions is a bag-of-words predictor equivalent to a count model: no source was found (see @sec-ch-one-space-or-many). Say so, or measure it on the toy corpus.
+The counting section also found that the (positive) PMI matrix is well approximated by a matrix of rank $d$, $\mathbf{M} \approx \mathbf{M}_d = (\mathbf{U}_d\mathbf{\Sigma}_d)\,\mathbf{V}_d^\top$. Its entry for the pair $(w,c)$ is the dot product of two $d$-dimensional vectors, the row $w$ of $\mathbf{U}_d\mathbf{\Sigma}_d$ (the embedding of $w$) and the row $c$ of $\mathbf{V}_d$ (a second vector for $c$ as a neighbour), so the association of a pair is a dot product, not a table entry. Combining the two intuitions, we could give each word $w$ two vectors of $d$ numbers, $\mathbf{e}_w$ for when it is the word we look at and $\mathbf{v}_w$ for when it is a neighbour, replace $\mathrm{PMI}(w,c)$ by the score $\langle \mathbf{e}_w, \mathbf{v}_c \rangle$, and the log-probability becomes $\ln P(c) + \langle \mathbf{e}_w, \mathbf{v}_c \rangle$. We only need two additional adjustments to turn this into a model. First, the term $\ln P(c)$ need not be supplied, because the vectors can learn it. If $\mathbf{e}_w$ has an extra coordinate equal to 1 and $\mathbf{v}_c$ one equal to $\ln P(c)$, their dot product gains exactly $\ln P(c)$, so a single score $\langle \mathbf{e}_w, \mathbf{v}_c \rangle$ stands for both terms. And second, the probabilities of all possible neighbours of $w$ must add up to one, and the exponentials of the scores, which are positive but otherwise arbitrary, do not. Dividing each by their sum over all neighbours restores this normalization. The result computes the table of next-word probabilities instead of storing it:
 
-**Failure that opens the next section.** Still one point per word, nearness symmetric, no room for how general a word is.
+$$
+Q(c \mid w) = \frac{\exp \langle \mathbf{e}_w, \mathbf{v}_c \rangle}{\sum_{c' \in \mathcal{V}} \exp \langle \mathbf{e}_w, \mathbf{v}_{c'} \rangle}.
+$$
 
-**Open.** NNLM only, or NNLM plus C&W as one subsection. The toy corpus has to be long enough for an ordered context to matter: check whether the thirteen sentences are.
+This is the *softmax* function that turns any list of scores into a probability distribution, and the model above is the skip-gram of @mikolov2013efficient, before its speed-up approximations.
+
+Whether the form of $Q(c \mid w)$ above is correct will be decided empirically once we optimize the scores, and therefore the embedding vectors, by minimizing the loss function below. As we will see in exercise 1, minimizing this loss function brings the scores back to $\mathrm{PMI}(w,c) + \ln P(c)$ plus a constant for each word, the starting point of the argument. The vectors $\mathbf{e}_w$ are the rows of the matrix $\mathbf{E}$ of the Orthogonal Catastrophe section, the $\mathbf{v}_c$ are the rows of a second matrix $\mathbf{V}$ of the same shape, the counterpart of $\mathbf{V}_d$ in the SVD, and the table of scores is $\mathbf{E}\mathbf{V}^\top$, a $|\mathcal{V}| \times |\mathcal{V}|$ matrix of rank at most $d$, described by $2|\mathcal{V}|d$ numbers instead of $|\mathcal{V}|^2$.
+
+The softmax predictor $Q(c \mid w)$ approximates the conditional probabilities $P(c \mid w)$ with two sets of $|\mathcal{V}|$ vectors of dimension $d$, that is, $2|\mathcal{V}|d$ numbers instead of the $|\mathcal{V}|^2$ of a full table. The question now is how to find these vectors by successive approximations without building the matrix $\mathbf{C}$. This is a job for the gradient descent method, which needs a function to descend. The function should be small when $Q$ predicts the text well and large when it does not. The answer again comes from Shannon's tools. Each time the text shows a word $w$ with a neighbour $c$, the model is charged the surprisal $-\log_2 Q(c \mid w)$, a little when it expected the neighbour and a lot when it thought it almost impossible, and the average surprisal over the whole text is the *cross-entropy* of $Q$ with respect to the text (see box on cross-entropy).
+
+::: {.callout-note title="How a model learns: cross-entropy as a loss"}
+Averaged over all the pairs of the corpus, the cross-entropy or the surprisal that the model $Q$ assigns to what the text shows is
+
+$$
+H(P, Q) = -\sum_{w,c} P(w,c) \log_2 Q(c \mid w),
+$$
+
+where $P(w,c)$ is the probability of the pair in the text, estimated by $C_{wc}/|\mathcal{D}|$ as in Counting Company. It is the number of bits per pair that we would need to encode the text with a code built from the probabilities of $Q$. Training and the derivation below use natural logarithms, which measure the surprisal in nats. The losses we report are converted to bits by dividing by $\ln 2$. 
+
+Cross-entropy makes sense as a loss function for three reasons.
+
+*It is the likelihood.* The sum runs over the pairs of the text, each counted as often as it occurs, so $|\mathcal{D}|\,H(P,Q)$ is minus the logarithm of the probability that the model assigns to the whole corpus, its *likelihood*. Asking the model to give a high probability to what the text shows is the natural test of a probabilistic model, and the logarithm only turns the product over millions of pairs into a sum. Minimizing the cross-entropy and maximizing the likelihood are the same criterion, the first read by an engineer counting bits and the second by a statistician fitting parameters.
+
+*Its minimum is the right one.* No code can beat the entropy of the source, and the cross-entropy is never smaller than the conditional entropy $H(C \mid W)$, the bits per neighbour that the true distribution needs. The excess is the Kullback–Leibler divergence between $P(\cdot \mid w)$ and $Q(\cdot \mid w)$, averaged over words, that is, the bits wasted by believing the model where the text behaves otherwise, zero only if the two agree. The model cannot cheat. The probabilities of all the neighbours add up to one, and raising that of one neighbour lowers those of the others, so the cross-entropy is smallest only when $Q$ reproduces the true conditional probabilities (exercise 1). 
+
+*It can be descended.* For a single pair $(w,c)$, the derivative of $-\ln Q(c \mid w)$ with respect to the score of a neighbour $c'$ is $Q(c' \mid w) - 1$ if $c'$ is the neighbour that was observed and $Q(c' \mid w)$ otherwise: what the model predicted minus what happened. It follows in five steps. Let $\ell = -\ln Q(c \mid w)$ be the loss of the pair, and write $x_{wk} = \langle \mathbf{e}_w, \mathbf{v}_k \rangle$ for the score of neighbour $k$.
+
+1. Taking the logarithm of the softmax turns the quotient into a difference:
+$$
+\ell = -x_{wc} + \ln \sum_{k \in \mathcal{V}} e^{x_{wk}}.
+$$
+2. Differentiate each term with respect to $x_{wc'}$. The first term, $-x_{wc}$, gives $-1$ if $c' = c$ and $0$ otherwise, which we write $-\delta_{c'c}$. In the second, only the term $k = c'$ of the sum depends on $x_{wc'}$, and the chain rule gives
+$$
+\frac{\partial}{\partial x_{wc'}} \ln \sum_{k} e^{x_{wk}} = \frac{e^{x_{wc'}}}{\sum_{k} e^{x_{wk}}} = Q(c' \mid w),
+$$
+so the derivative of the logarithm of a sum of exponentials is the softmax itself.
+3. Adding both terms,
+$$
+\frac{\partial \ell}{\partial x_{wc'}} = Q(c' \mid w) - \delta_{c'c}.
+$$
+4. The scores depend on the vectors through $x_{wk} = \sum_j (\mathbf{e}_w)_j (\mathbf{v}_k)_j$, which is linear in each vector, so $\partial x_{wk} / \partial \mathbf{e}_w = \mathbf{v}_k$ and $\partial x_{wk} / \partial \mathbf{v}_{c'} = \delta_{kc'}\,\mathbf{e}_w$. The vector $\mathbf{v}_{c'}$ takes part in the score of $c'$ and in no other. Since $\ell$ depends on the vectors only through the scores, the chain rule gives $\partial \ell / \partial \boldsymbol{\theta} = \sum_{k} (\partial \ell / \partial x_{wk})\,(\partial x_{wk} / \partial \boldsymbol{\theta})$ for any parameter vector $\boldsymbol{\theta}$. The vector $\mathbf{v}_{c'}$ affects a single score, so the sum collapses to the term $k = c'$. The vector $\mathbf{e}_w$ affects every score, so all the terms survive, and the delta keeps only $k = c$ in the second part:
+$$
+\begin{aligned}
+\frac{\partial \ell}{\partial \mathbf{v}_{c'}} &= \bigl(Q(c' \mid w) - \delta_{c'c}\bigr)\,\mathbf{e}_w, \\
+\frac{\partial \ell}{\partial \mathbf{e}_w} &= \sum_{k} \bigl(Q(k \mid w) - \delta_{kc}\bigr)\,\mathbf{v}_k = -\mathbf{v}_c + \sum_{k} Q(k \mid w)\,\mathbf{v}_k.
+\end{aligned}
+$$
+5. A gradient descent step with learning rate $\eta$ moves every vector against its gradient:
+$$
+\begin{aligned}
+\mathbf{e}_w &\leftarrow \mathbf{e}_w + \eta\left(\mathbf{v}_c - \sum_{k} Q(k \mid w)\,\mathbf{v}_k\right), \\
+\mathbf{v}_{c'} &\leftarrow \mathbf{v}_{c'} - \eta\,\bigl(Q(c' \mid w) - \delta_{c'c}\bigr)\,\mathbf{e}_w \quad \text{for every } c' \in \mathcal{V}.
+\end{aligned}
+$$
+
+The derivatives with respect to all the scores add up to $1 - 1 = 0$, as they must, because adding a constant to every score leaves $Q$ unchanged (and properly normalized). Gradient descent then raises the score of the observed neighbour in proportion to the probability that the model failed to give it, and lowers the scores of the others in proportion to the probability that the model gave them.
 :::
 
-*To be written.*
+Given the cross-entropy as the loss function, let us try to reproduce the results of the previous section on the toy corpus of thirteen sentences describing a sky and a court with queens and kings. The corpus is small enough to train on directly (see exercise 3 of this section). Starting from small random vectors, we ran 1,000,000 iterations of stochastic gradient descent. Each iteration drew a sentence at random with repetition (so each of the thirteen was used about 77,000 times), and moved the vectors against the gradient of the loss of its pairs, with the vector update following the box above and a step size $\eta$ that decreases linearly from 0.1 to 0. We did this for several values of $d$ and five random starting points each. @tbl-learned-cosines is the learned counterpart of @tbl-svd: the cosines of the same five pairs of rows of $\mathbf{E}$, as the mean and the range over the five runs.
+
+| | `dawn`–`dusk` | `king`–`queen` | `dawn`–`king` | `dawn`–`xqzv` | `breaks`–`falls` |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $d=2$ | 0.47 [0.10, 1.00] | 1.00 [1.00, 1.00] | 0.05 [−0.36, 0.99] | 0.60 [0.03, 0.99] | 0.85 [0.75, 0.92] |
+| $d=4$ | −0.22 [−0.32, −0.14] | 0.96 [0.94, 0.97] | 0.18 [−0.24, 0.92] | 0.45 [−0.31, 0.85] | 0.55 [0.35, 0.61] |
+| $d=5$ | −0.45 [−0.46, −0.41] | 0.91 [0.90, 0.91] | 0.39 [0.21, 0.47] | 0.15 [0.04, 0.29] | 0.47 [0.43, 0.50] |
+| $d=6$ | −0.46 [−0.55, −0.41] | 0.91 [0.90, 0.92] | 0.32 [0.19, 0.53] | 0.13 [−0.28, 0.39] | 0.37 [0.36, 0.39] |
+| $d=8$ | −0.59 [−0.60, −0.56] | 0.91 [0.91, 0.92] | 0.26 [0.21, 0.35] | 0.12 [0.01, 0.24] | 0.30 [0.28, 0.31] |
+| $d=12$ | −0.63 [−0.64, −0.63] | 0.91 [0.91, 0.92] | 0.29 [0.28, 0.30] | 0.09 [0.08, 0.11] | 0.29 [0.28, 0.31] |
+
+: Cosine similarity of five pairs of words for the embeddings $\mathbf{E}$ learned by the softmax predictor: mean and [minimum, maximum] over five random starting points. {#tbl-learned-cosines}
+
+These are the cosines of the rows of $\mathbf{E}$, the vectors of the word we look at, and they should be read with care. The loss fixes the scores $\langle \mathbf{e}_w, \mathbf{v}_c \rangle$, not the vectors. Unlike the rows of $\mathbf{U}_d\mathbf{\Sigma}_d$ in the SVD, whose cosines are those of the rows of $\mathbf{M}_d$, these cosines are not a property of the model but of the run, which explains the ranges in the table, and only `king`–`queen`, whose words share every neighbour, agrees with @tbl-svd. A more direct assessment of what the model has learned is given by quantities that do not depend on the basis, the total loss and the estimated PMI below.
+
+| $d$ | Loss per pair (bits) | $\log_2 Q(\texttt{king} \mid \texttt{dawn})$ |
+|:---:|:---:|:---:|
+| 2 | 2.0131 | −36.0 to −8.9 |
+| 4 | 1.8515 | −52.2 to −15.5 |
+| 5 | 1.8513 | −34.8 to −22.2 |
+| 6 | 1.8513 | −27.6 to −24.5 |
+| 8 | 1.8513 | −24.3 to −21.3 |
+| 12 | 1.8513 | −22.0 to −21.8 |
+
+: Final loss per pair (mean over the five runs) and range over the runs of the log-probability that the trained predictor gives to the unseen pair `dawn`–`king`. The conditional entropy $H(C \mid W)$ of the corpus is 1.8507 bits. {#tbl-learned-loss}
+
+From $d=4$ on, the loss saturates and it does not decrease further as $d$ grows. The loss ends within 0.001 bits of 1.8507 bits per pair, the conditional entropy $H(C \mid W)$ of the corpus. This value is the limit, because the cross-entropy cannot go below it ($H(P,Q) \ge H(C \mid W)$), so no predictor of a neighbour from the word alone can compress this corpus better, and the predictor has learned $P(c \mid w)$. For $d=2$ the scores cannot fit the corpus and the loss stays well above it.
+
+What the model does fix is the matrix of scores $\mathbf{E}\mathbf{V}^\top$ to find the optimal predictions. If $Q(c \mid w) = P(c \mid w)$, then
+
+$$
+\log_2 \frac{Q(c \mid w)}{P(c)} = \log_2 \frac{P(w,c)}{P(w)\,P(c)} = \mathrm{PMI}(w,c),
+$$
+
+so the scores of the predictor, once the log-frequency of the neighbour is subtracted, are the PMI of Counting Company. @fig-pmi-compared draws, as heatmaps with the words grouped by theme, the PPMI matrix, its best rank-5 approximation $\mathbf{M}_5$ from the SVD, and $\log_2 \bigl(Q(c \mid w)/P(c)\bigr)$ for the predictor with $d=5$, clipped at 0 like the PPMI (exercise 4 reproduces it).
+
+![The PMI matrix of the toy corpus, in bits, with rows and columns grouped as sky, court, `the` and the nonsense pair: (a) PPMI, (b) its rank-5 SVD approximation, (c) $\max\bigl(0, \log_2 Q(c \mid w)/P(c)\bigr)$ of the softmax predictor with $d=5$ (one run). The three panels share the colour scale.](../figures/origin_of_interior/prediction_toy_pmi.png){#fig-pmi-compared width=100%}
+
+The predictor reproduces the PPMI matrix, panel (c) against panel (a), cell by cell, and on the pairs that occur the predictor is at most 0.12 bits away from the PMI. This is the claim of this section made visible: counting and predicting reach the same object.
+
+They differ where the text is silent. The SVD fills in pairs that never occur: `dusk`–`breaks` gets 1.7 bits and `dawn`–`falls` 1.5, because `breaks` and `falls` share `over`. This is the second-order effect that made `dawn` and `dusk` alike in the SVD. The predictor does not fill them in. It fits the pairs that occur and pushes the others far below zero (the clipping in the figure hides this). So counting and predicting reach the same object on the pairs that the text shows, but they approximate it differently where it is silent.
+
+If counting and predicting reach the same object, why did prediction take over? Not for a better geometry, as SVD on PPMI is competitive [@levy2015improving]. What prediction bought was an algorithm that uses computation well: memory proportional to the vocabulary rather than to its square, a cost per step independent of the corpus, steps that run in parallel on many processors, and vectors that keep improving as more text is read. This is the first time in this book that the algorithm, not the shape of the model, makes the difference. The model is the same low-rank linear factorization as before in the SVD.
+
+But prediction has a second advantage that counting lacks, since its objective never mentions a matrix. It says only "predict a neighbour from a word", and nothing prevents the word from becoming something richer. Predict the next word from all the words before it, replace the lookup of $\mathbf{e}_w$ by a network that reads the whole context, and keep the cross-entropy. As we will see in @sec-ch-meaning-in-context, that is how large language models are trained, and their last layer is also a softmax over the scores $\langle \mathbf{h}, \mathbf{v}_c \rangle$, the expression of $Q(c \mid w)$ with a vector $\mathbf{h}$ computed from the context in place of $\mathbf{e}_w$. 
+
+Look once more at the gradient of the predictor. Each step pulls the word towards the neighbour that the text shows and pushes it away from all the others, so learning to predict is learning to pick the right neighbour out of a list of candidates. Seen this way, the word, its window and even the vocabulary were never essential. All the method needs is a source of pairs that belong together and a set of alternatives to tell them from: two programs that agree on the same probe inputs, a photograph and its caption, the frames and the sound of one video. And this is the goal of the next sections, which first replace the vocabulary by a few noise words, and then by a batch of such alternatives, and finally drop the word and keep the contrast.
+
+::: {.questions}
+1. Show that the cross-entropy $H(P,Q) = -\sum_{w,c} P(w,c) \ln Q(c \mid w)$, the loss function used in this section, is minimal exactly when $Q(c \mid w) = P(c \mid w)$ for every word $w$ and neighbour $c$. Hint: fix a word $w$, write $p_c = P(c \mid w)$ and $q_c = Q(c \mid w)$, and use Jensen's inequality for the concave function $\ln$, $\mathbb{E}[\ln T] \le \ln \mathbb{E}[T]$, with $T = q_c/p_c$.
+
+2. Download a book as plain text from the Internet (for example, from Project Gutenberg) and split its words into the first 90% for training and the last 10% for testing. Estimate on the training part, by maximum likelihood, a unigram model, $Q(c) = C_c/T$, where $C_c$ is the count of $c$ and $T$ the number of training words, and a bigram model, $Q(c \mid w) = C_{wc}/C_w$, where $C_{wc}$ counts $c$ right after $w$ and $C_w$ counts $w$. What fraction of the consecutive word pairs of the test text does each model give probability zero, and what does that imply for the cross-entropy of each on the test text? Compute the cross-entropy, in bits per word, on the pairs to which each model gives positive probability, and compare the two models on the pairs to which the bigram gives positive probability. Explain the result, and say why a predictor computed from word vectors, as in this section, could do better than both.
+
+3. Using only `numpy`, train the softmax predictor on the thirteen sentences of Counting Company (window of one word), for $d = 2, 4, 5, 6, 8, 12$ and five random seeds each, with the gradient of the box above. Start from small random vectors and run plain stochastic gradient descent for 1,000,000 iterations. At each iteration draw one sentence at random, with repetition, and update the embedding vectors $\mathbf{e}_w$ and $\mathbf{v}_c$ with the gradient of the summed loss $-\ln Q(c \mid w)$ of its pairs, taking each word as the centre once for each neighbour on either side, with a step size $\eta$ that decreases linearly from 0.1 to 0. Build the learned counterpart of @tbl-svd, the cosines of the same five pairs of rows of $\mathbf{E}$ for each $d$ (mean and range over the seeds), with the final loss per pair over the whole corpus and $\log_2 Q(\texttt{king} \mid \texttt{dawn})$ next to them. Compare the final loss with the conditional entropy $H(C \mid W)$ of the corpus, and $Q(\texttt{breaks} \mid \texttt{dawn})$ and $Q(\texttt{the} \mid \texttt{dawn})$ with the true probabilities. Finally, for $d = 5$, compare the vectors $\mathbf{e}_w$ of $\mathbf{E}$ at the end of two different training runs. Why are they not similar, unlike those of the SVD?
+
+4. Reproduce @fig-pmi-compared. Take the PPMI matrix of Counting Company section, the best rank-5 approximation $\mathbf{M}_5$ from the SVD, and the predictor of the previous exercise with $d = 5$, and draw the three matrices as heatmaps with the same diverging colour scale centred at 0. Why are the PPMI matrix and the matrix of the predictor so similar? Then, why are the vectors of the SVD and those of the predictor different?
+:::
+
+::: {.answers}
+1. Since $P(w,c) = P(w)\,P(c \mid w)$, the cross-entropy is $\sum_w P(w)\bigl(-\sum_c p_c \ln q_c\bigr)$, and the distributions $Q(\cdot \mid w)$ of different words can be chosen independently, so it is enough to minimize each term $-\sum_c p_c \ln q_c$. Jensen's inequality says that for a concave function $f$ and a random variable $T$, $\mathbb{E}[f(T)] \le f(\mathbb{E}[T])$, with equality for a strictly concave $f$ only if $T$ is constant. Take $f = \ln$ and $T = q_c/p_c$, with $c$ drawn from $p$:
+    $$
+    \sum_c p_c \ln \frac{q_c}{p_c} \le \ln \sum_c p_c \frac{q_c}{p_c} = \ln \sum_{c \,:\, p_c > 0} q_c \le \ln 1 = 0.
+    $$
+    Note that the last step is not related to Jensen's inequality. The $q_c$ over part of the outcomes add up to at most one. The left-hand side is $-\sum_c p_c \ln p_c - \bigl(-\sum_c p_c \ln q_c\bigr)$, the entropy minus the cross-entropy, which proves the claim. Equality needs $q_c/p_c$ to be the same constant wherever $p_c > 0$, and those $q_c$ to add up to one, so the constant is 1 and $q = p$. 
+
+2. The script `prediction_cross_entropy.py` does it for *Pride and Prejudice* (115,708 training words, 12,856 test pairs). The maximum likelihood estimates give probability zero to 1.7% of the test pairs for the unigram (a word never seen in training) and to 33.4% for the bigram (a pair never seen in training), so the cross-entropy of the whole test text is infinite for both, because the test text contains events that each model deems impossible. On the pairs where each model is defined, the unigram gives 8.95 bits per word and the bigram 5.54. On the 66.6% of the pairs where the bigram is defined, the unigram gives 8.28 bits, so knowing the previous word saves 2.7 bits wherever the pair has been seen in the training set. But the bigram gives no estimate for a third of the test text. The table has too many cells for the data. A predictor computed from vectors, $Q(c \mid w) \propto \exp\langle \mathbf{e}_w, \mathbf{v}_c\rangle$, fills the unseen cells differently. A pair never seen still gets a sensible score if $w$ resembles words that were seen before $c$, so the statistics of `dawn` inform those of `dusk`.
+
+3. The script `prediction_toy_softmax.py` trains the predictor with plain stochastic gradient descent in `numpy`, for the six values of $d$ and five seeds: 1,000,000 iterations, each on one of the thirteen sentences drawn with repetition, with a step size that decreases linearly from 0.1 to 0 (it takes a few minutes). The final loss per pair and the mean over the five seeds of the cosines of the five pairs of @tbl-svd are:
+
+    | $d$ | loss (bits) | `dawn`–`dusk` | `king`–`queen` | `dawn`–`king` | `dawn`–`xqzv` | `breaks`–`falls` |
+    |:---|:---:|:---:|:---:|:---:|:---:|:---:|
+    | 2 | 2.0131 | 0.47 | 1.00 | 0.05 | 0.60 | 0.85 |
+    | 4 | 1.8515 | −0.22 | 0.96 | 0.18 | 0.45 | 0.55 |
+    | 5 | 1.8513 | −0.45 | 0.91 | 0.39 | 0.15 | 0.47 |
+    | 6 | 1.8513 | −0.46 | 0.91 | 0.32 | 0.13 | 0.37 |
+    | 8 | 1.8513 | −0.59 | 0.91 | 0.26 | 0.12 | 0.30 |
+    | 12 | 1.8513 | −0.63 | 0.91 | 0.29 | 0.09 | 0.29 |
+
+    With $d \ge 4$ the loss ends within 0.001 bits of 1.8507, the conditional entropy $H(C \mid W)$ of the corpus (the script trains in nats, reports bits, and checks that they agree to 0.01 nats), and for $d = 5$ $Q(\texttt{breaks} \mid \texttt{dawn})$ and $Q(\texttt{the} \mid \texttt{dawn})$ are between 0.499 and 0.501 in every run, like the true probabilities. With $d = 2$ the model cannot represent the corpus and the loss stays at 2.01 bits. The unseen pair is the other side. $Q(\texttt{king} \mid \texttt{dawn})$, whose true probability is 0, is pushed to between $3 \times 10^{-11}$ and $2 \times 10^{-7}$ for $d = 5$, depending on the run, and would keep falling, because a probability can tend to zero but never reach it.
+
+    For the last part the script compares the runs of seeds 0 and 1 with $d = 5$. They end with practically the same loss (1.8513 and 1.8515 bits) and similar cosines for the five pairs, but with different vectors. The cosines are:
+
+    | | `dawn`–`dusk` | `king`–`queen` | `dawn`–`king` | `dawn`–`xqzv` | `breaks`–`falls` |
+    |:---|:---:|:---:|:---:|:---:|:---:|
+    | seed 0 | −0.46 | 0.90 | 0.41 | 0.12 | 0.50 |
+    | seed 1 | −0.46 | 0.91 | 0.44 | 0.04 | 0.49 |
+
+    The vectors $\mathbf{e}_w$ themselves, in the five coordinates of each run, are:
+
+    | | seed 0 | seed 1 |
+    |:---|:---:|:---:|
+    | `dawn` | (1.66, 2.38, 3.52, −0.68, 2.84) | (−4.23, −2.93, 0.66, 1.41, 0.60) |
+    | `dusk` | (0.51, 2.19, −1.80, 0.45, −4.46) | (1.95, 0.86, 3.65, −3.18, −0.34) |
+    | `king` | (1.28, 1.39, −0.04, −1.64, −0.28) | (−0.42, −0.49, 1.92, 0.47, 1.41) |
+    | `queen` | (0.30, 1.66, 0.34, −1.82, −0.25) | (0.03, −1.16, 1.97, 0.65, 0.76) |
+
+    The cosine between the vectors of the same word in the two runs is $-0.37$ for `dawn`, $-0.13$ for `dusk`, $-0.39$ for `king` and $-0.42$ for `queen`, and the distance between the two matrices $\mathbf{E}$ is 1.68 times the norm of the second one. The SVD, in contrast, returns the same vectors every time, since it is a deterministic computation that fixes the basis. The columns of $\mathbf{U}_d$ are orthogonal and ordered by singular value, up to a sign. The loss of the predictor depends on the vectors only through the scores $\mathbf{E}\mathbf{V}^\top$, and these do not change if $\mathbf{E}$ is replaced by $\mathbf{E}\mathbf{A}$ and $\mathbf{V}$ by $\mathbf{V}\mathbf{A}^{-\top}$ for any invertible matrix $\mathbf{A}$. The data determine $\mathbf{E}$ only up to such an $\mathbf{A}$, and the random initialization decides which one gradient descent finds. In these runs $\mathbf{A}$ turns out to be close to a rotation. The best rotation brings the first $\mathbf{E}$ within 3% of the second (the script computes it with an orthogonal Procrustes problem). A rotation changes the coordinates of every word but keeps the angles between them, which is why the cosines of the pairs agree although the vectors do not. So the coordinates of a single run are not a property of the model, whereas the cosines are nearly so when the change of basis is close to a rotation, which we observed here and did not prove.
+
+4. The script `prediction_toy_pmi.py` trains the predictor with $d = 5$ for the five seeds (about a minute), computes the three matrices and saves @fig-pmi-compared in `figures/embedding_spaces`. Panels (a) and (c) are so similar because the predictor is trained to give the probabilities of the text. The cross-entropy is minimal at $Q = P(c \mid w)$, whose scores are the PMI plus $\ln P(c)$ plus a constant for each word (exercise 1), so $\log_2 \bigl(Q(c \mid w)/P(c)\bigr)$ is the PMI (the constant per word is absorbed by the softmax), and clipping it at 0 gives the PPMI. For $d = 5$ the loss is at its floor, and on the pairs that occur the predictor is at most 0.12 bits away from the PMI in every seed. The SVD, in panel (b), is far from the PPMI matrix, with a Frobenius error of 7.05 over the 256 cells against 0.16 for the predictor (on average over the five seeds).
+
+    The vectors differ for two reasons. First, the factors are only defined up to an invertible matrix $\mathbf{A}$, which replaces $\mathbf{E}$ and $\mathbf{V}$ by $\mathbf{E}\mathbf{A}$ and $\mathbf{V}\mathbf{A}^{-\top}$ and leaves $\mathbf{E}\mathbf{V}^\top$ unchanged. The SVD chooses one basis, with orthogonal columns ordered by singular value, while the basis of the predictor depends on the initialization (exercise 3). Second, and more important, the matrices differ in the cells of the pairs that never occur, and a change of basis cannot hide that. The SVD fills them in with values between $-0.26$ and 1.69 bits, among them `dusk`–`breaks` (1.69) and `dawn`–`falls` (1.49), because `breaks` and `falls` share `over`, and this is what puts `dawn` and `dusk` together (cosine 1.00). The predictor fits the pairs that occur and pushes the others to between $-7$ and $-131$ bits over the seeds, and they keep falling with more training, because a probability can tend to zero but never reach it. There the cross-entropy and the squared error of the SVD ask for different things, and the cosine of `dawn`–`dusk` in the predictor is $-0.45$, not 1.00.
+:::
 
 ::: {.test-answer #a-origin-2}
-**ANSWER QUESTION. Can the coordinates be learned by predicting language?** *To be answered.*
+**ANSWER QUESTION. Can the coordinates be learned by predicting the company, and do they differ from the counted ones?** *To be answered.*
 :::
+
 
 ## Giving a Word an Extent: Gaussian and Hyperbolic Embeddings {#sec-origin-extent .idea}
 
+Counting and predicting end in the same object, a matrix of scores that is low rank, and so in the same kind of answer: one point for each word. Points have a property that we have not yet used against them. The cosine of two vectors is the same in both directions, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so a space of points can say that `cat` and `animal` are near but not which one covers the other. A dictionary says it at once: every cat is an animal, and not every animal is a cat. The company says it too, in its own way, since `animal` appears in many more kinds of sentence than `cat` does, and a point that has to sit near all of them has no way to say that it is general.
+
+To see this on a toy corpus we need one in which the general word and its members keep different company. The thirteen sentences of the sky and the court have no hierarchy, so we add a second small world, with a few sentences about `cat`, `dog`, `bird` and `animal`, in which `animal` appears with everything that its members do. We keep it apart from the first one so that the tables of the first section stay as they are.
+
+Two ideas give a word more than a point. The first is to make each word a distribution [@vilnis2015word]. A word $i$ becomes a Gaussian $\mathcal{N}(\boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i)$, whose mean says where it is and whose covariance says how spread out its company is, so a general word should come out wide and a specific word narrow. Two scores compare Gaussians. The symmetric one is the logarithm of the expected likelihood kernel, which depends on the distance between the means and on both covariances. The asymmetric one is the Kullback–Leibler divergence $\mathrm{KL}(\mathcal{N}_j \,\|\, \mathcal{N}_i)$, small when the distribution of $j$ lies inside that of $i$, and it is not the same in both directions. The model is trained with a margin loss against noise contexts, as in the predictors of the previous section, but with these scores in place of the dot product.
+
+The second idea is to change the space and not the object [@tifrea2019poincare]. In a hyperbolic space, here the Poincaré ball, the distance grows without bound near the boundary, so there is room for many distant leaves around a general word near the centre, as in a tree. Poincaré GloVe fits the logarithm of the counts as GloVe does, with the dot product replaced by a function of the hyperbolic distance. The two ideas are not unrelated: Tifrea and colleagues show that hyperbolic embeddings are connected to Gaussian ones through the Fisher geometry of the distributions, which is what lets them propose a score for hypernymy.
+
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-3). Sub-questions: (a) cosine is symmetric, so what asymmetric relation is lost; (b) a word as a distribution, and what its width says; (c) a curved space with more room away from the centre; (d) are (b) and (c) related; (e) a judge of hypernymy and not only of likeness.
+**Question.** [](#q-origin-3). Sub-questions: (a) the symmetry of the cosine, shown on the second toy world; (b) a Gaussian word, its width and the two scores; (c) a curved space and its distance; (d) the bridge between the two; (e) does the width, or the norm, order `animal` above `cat` on the toy world.
 
-**Source models.** Word2Gauss [@vilnis2015word]; Poincaré GloVe [@tifrea2019poincare].
+**To compute.** Everything in this section must be shown on the toy world, with a script in `code/origin_of_interior/` and, as in the first sections, a table that the script asserts. Nothing has been run yet.
 
-**Ground truth.** Both papers start from the same limitation: point embeddings do not show asymmetric relations, inclusion or hierarchy (Vilnis p. 1; Tifrea p. 1-2). Word2Gauss: symmetric energy from the expected likelihood kernel, asymmetric energy from the KL divergence, max-margin loss $\max(0, m - E(w, c_p) + E(w, c_n))$ (Vilnis p. 3-5). Poincaré GloVe: the GloVe loss with the dot product replaced by $-h(d(\mathbf{w}_i, \tilde{\mathbf{w}}_j))$; $h(x) = x^2/2$ is the direct correspondence and a starting point, and the best results used another $h$ (Tifrea p. 3). Tifrea et al. connect hyperbolic embeddings to Gaussian ones through the Fisher geometry (p. 1): **this is the bridge between the two parts of the section.** The Euclidean limit as the curvature goes to zero is stated in the appendix for the Möbius operations (p. 18), not for the whole model.
+**Ground truth** (`tmp/ground_truth_origin_interior.md`). Both papers start from the same limitation (Vilnis p. 1; Tifrea p. 1-2). Word2Gauss: expected likelihood kernel, KL, margin loss (Vilnis p. 3-5). Poincaré GloVe: $-h(d(\mathbf{w}_i, \tilde{\mathbf{w}}_j))$, $h(x) = x^2/2$ the direct correspondence and a starting point, the best results with another $h$ (Tifrea p. 3). The link between hyperbolic and Gaussian embeddings is in the abstract (Tifrea p. 1). The Euclidean limit as the curvature goes to zero is stated for the Möbius operations only (p. 18).
 
-**Hook.** `animal` covers `cat`, not the reverse; the cosine of the two is the same in both directions.
-
-**Toy corpus.** The thirteen sentences have no hierarchy. This section needs a second toy world with a few classes and their members (for example `animal`, `cat`, `dog`, `bird`, and sentences in which the general word appears in more contexts than the specific ones). Keep it separate from the first world, so that the tables of @sec-origin-counting stay valid, and say so in the text.
-
-**Steps.** *First:* the symmetry of the cosine, shown on the second toy world. *Second:* a Gaussian word and the two energies. *Third:* the curved space and its distance. *Fourth:* the bridge between them. *Fifth:* a hypernymy check on the toy world (does the width or the norm order `animal` above `cat`).
-
-**Failure that opens the next section.** Both are still trained on the company of this text.
-
-**Open.** One section or two. Which of the two is the main case (leaning Word2Gauss, lighter maths and a clearer picture of an extent). Whether the real hypernymy judge (WordNet) is left to @sec-ch-one-space-or-many.
+**Open.** One section or two; which is the main case (leaning Word2Gauss, which is lighter and gives the clearer picture of an extent).
 :::
 
 *To be written.*
@@ -141,20 +521,20 @@ Put simply, we ask: *where can the interior of a symbol come from, and what does
 
 ## Borrowing the Company: Distilled Static Vectors {#sec-origin-source .idea}
 
+Everything so far has learned from the text it was given. That has a cost that the toy corpus hides: a model that has read thirteen sentences knows nothing about a word that is not in them, and a model that has read a million knows little about the rare words. Another model, trained on far more text, already has a vector for each of them. Could we borrow it?
+
+The simplest way to borrow is to copy. Model2Vec takes a trained sentence encoder, passes each word of a vocabulary through it alone, reduces the resulting vectors in dimension and weights them, and keeps the result as a table [@minishlab2024model2vec]. The encoder is not needed any more: a word is looked up, and a text is the mean of its words. Nothing in this procedure counts or predicts anything on our text. The company comes from the text that the encoder was trained on, and what we keep of it is what survives in a vector made without any context, which is exactly what a contextual encoder was built to avoid.
+
+The toy corpus shows what is lost if we give it a word with two senses. In a third small world, a word that appears in two kinds of sentence (a river and a bank of money, say) is one row of a table, and a table can only place it in one place, between the two groups or on one of them. The contextual encoders of @sec-ch-meaning-in-context are the answer to this, and the table is the point at which this chapter stops being able to follow them.
+
 ::: {.callout-note title="Plan: remove before publication"}
-**Question.** [](#q-origin-4). Sub-questions: (a) what is distilled and how; (b) how near the neighbours are to those of the spaces built on the toy text; (c) what is lost when the word is taken alone; (d) is this still company.
+**Question.** [](#q-origin-4). Sub-questions: (a) what is distilled and how; (b) how near the neighbours are to those of the spaces of the earlier sections; (c) what is lost when the word is taken alone; (d) is this still company.
 
-**Source model.** Model2Vec [@minishlab2024model2vec].
+**Ground truth.** **There is no paper.** The authors ask for a software citation (Tulkens and van Dongen 2024, Zenodo), which is in `references.bib` with no PDF to check. The method comes from the model cards of the `minishlab` models (Hugging Face): a vocabulary through a sentence transformer, PCA, Zipf weighting, a text as the mean of its token vectors; the vocabulary is that of the tokenizer of the teacher. Pure distillation (the `M2V_*` models) needs no data, while the `potion-*` models are further trained with Tokenlearn on text. Say which model is used.
 
-**Ground truth.** **There is no paper.** The authors ask for a software citation (Tulkens and van Dongen 2024, Zenodo); the entry is in `references.bib` and there is no PDF to check, so claims about the method are *unverifiable locally* and come from the model cards of the `minishlab` models on Hugging Face: a vocabulary is passed through a sentence transformer, the embeddings are reduced with PCA and weighted with Zipf weighting, and a text is the mean of the vectors of its tokens. The vocabulary is that of the tokenizer of the teacher (tokens, not words). Pure distillation (the `M2V_*` models) needs no data; the `potion-*` models are further trained with Tokenlearn on text (C4 for the multilingual one). **Say which model is used, and do not write that nothing is trained on text.**
+**Toy corpus.** The teacher is a real pretrained model, so this section cannot be fully toy: either distill the words of the toy vocabulary with a small public sentence transformer and compare their neighbours with those of the earlier sections (`xqzv` and `jwk` are not words of the teacher, which is a point in itself), or show only the recipe on the toy words. A third toy world with a word of two senses is needed for (c).
 
-**Hook.** Contextual encoders exist (@sec-ch-meaning-in-context). Their knowledge can be exported to a table, and the table is static again.
-
-**Toy corpus.** The teacher is a real pretrained model, so this section cannot be fully toy: either distill the words of the toy vocabulary with a small public sentence transformer and compare the neighbours with those of the earlier sections (`xqzv` and `jwk` are not words of the teacher, which is itself a point), or show only the distillation recipe and leave the comparison to @sec-ch-one-space-or-many. A word with two senses (a third toy world, for example `bank`) is needed for sub-question (c).
-
-**Steps.** *First:* what the teacher is and what a word alone means to it. *Second:* the reduction and the weighting. *Third:* the toy vocabulary through the teacher, and the overlap of its neighbours with the other spaces. *Fourth:* what a static table cannot hold (a word with two senses).
-
-**Open.** Which teacher; whether to run it in the book build (cost, reproducibility, download) or store the result.
+**Open.** Which teacher; whether to run it in the book build or to store the result.
 :::
 
 *To be written.*
@@ -165,16 +545,16 @@ Put simply, we ask: *where can the interior of a symbol come from, and what does
 
 ## What Each Source Assumed {#sec-origin-assumptions .idea}
 
+Four answers, then: the interior of a word can be counted from its company, predicted from it, given an extent, or borrowed. Each made an assumption that the others do not make, about the context that counts as company, about the association that is worth keeping, about what is compressed or predicted, about the shape of the space and about where the text comes from, and each threw something away. A table of the four against these choices closes the chapter, and the next one asks what the table cannot say: if the assumptions differ, do the spaces differ, or do the models, trained on the same text, end by building the same one? That is the question of @sec-ch-one-space-or-many.
+
 ::: {.callout-note title="Plan: remove before publication"}
-**Content.** A table of the four answers against what each assumed: the company, the association, the compression or the predictor, the geometry, the source, and what it throws away. Close with the question that the next chapter takes up: do these assumptions leave a trace in the space, so that models trained on the same text build different spaces, or do they agree? **Do not give the answer here.** Theory says some of the families meet at a limit (@sec-ch-one-space-or-many), and the experiment is in that chapter, on text8 and then on a larger text, to see the effect of the amount of text.
+**To write.** The table of the four answers against: company, association, compression or predictor, geometry, source, and what is thrown away. Do not give the answer to the next chapter's question.
 
-**Cross-chapter consequences.** `zoo_of_models.qmd` is retired once this chapter and the others no longer point to it: repoint `@sec-zoo-*` and `@sec-ch-zoo-of-models` in `meaning_as_likeness.qmd`, `one_space_or_many.qmd`, `meaning_as_region.qmd` and others (grep first), and decide where the zoo's other models go (GloVe, CBOW, fastText, random indexing, SBERT, SimCSE, TransE). The intro of `meaning_as_likeness.qmd` restates the distributional hypothesis and describes PPMI-SVD and SGNS: shorten it and point here. Random indexing is dropped from this chapter; decide later what happens to it in the family table of `one_space_or_many.qmd`. The experiments on text8 that this chapter no longer carries (the gallery, the neighbours of a probe word per model) belong to `one_space_or_many.qmd`.
+**Cross-chapter consequences.** `zoo_of_models.qmd` is retired once this chapter and the others no longer point to it: repoint `@sec-zoo-*` and `@sec-ch-zoo-of-models` in `meaning_as_likeness.qmd`, `one_space_or_many.qmd` and `meaning_as_region.qmd` (grep first), and decide where the zoo's other models go (GloVe, CBOW, fastText, random indexing, SBERT, SimCSE, TransE). The intro of `meaning_as_likeness.qmd` restates the distributional hypothesis and describes PPMI-SVD and SGNS: shorten it and point here. The experiments on real text (the gallery, the neighbours of a probe word per model) belong to `one_space_or_many.qmd`, on text8 and then on a larger text.
 :::
-
-*To be written.* The sections above end with the question that opens the next, and this one ends with the question of @sec-ch-one-space-or-many: four sources, four assumptions, and one text. Do they build one space or many?
 
 ## Further Reading {.unnumbered}
 
 ::: {.callout-note title="Plan: remove before publication"}
-The sources in `references.bib` are, in the order of the sections: @deerwester1990indexing and @landauer1997solution for latent semantic analysis; @church1990word, @levy2015improving and @eckart1936approximation for PMI and SVD; @levy2014neural for the link of SGNS to the shifted PMI matrix; @bengio2003neural and @collobert2008unified for the neural language models; @vilnis2015word and @tifrea2019poincare for the extent of a word; @minishlab2024model2vec for the distilled vectors; @sutton2019bitter if the bitter lesson stays in the hand-over from counting to prediction. Write each paragraph only after the claims that it makes have been checked against the PDF (see `tmp/ground_truth_origin_interior.md`).
+Sources in `references.bib`, in the order of the sections: @deerwester1990indexing and @landauer1997solution (LSA); @church1990word, @levy2015improving and @eckart1936approximation (PMI and SVD); @hinton1986learning, @bengio2003neural, @collobert2008unified, @mikolov2013efficient and @levy2014neural (prediction); @vilnis2015word and @tifrea2019poincare (extent); @minishlab2024model2vec (distilled vectors); @sutton2019bitter for the bitter lesson. Write each paragraph only after checking its claims against the PDF (see `tmp/ground_truth_origin_interior.md`); the Hinton 1986 PDF has no text layer and must be OCRed first.
 :::
