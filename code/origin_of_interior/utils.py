@@ -102,3 +102,17 @@ def cosine(u: np.ndarray, v: np.ndarray) -> float:
     """Cosine of the angle between u and v (0 if one of them is the zero vector)."""
     n = np.linalg.norm(u) * np.linalg.norm(v)
     return float(u @ v / n) if n else 0.0
+
+
+HIERARCHY_WORLD = """the cat eats
+the cat sleeps
+the dog eats
+the dog barks
+the bird sings
+the bird flies
+the bird eats
+the animal eats
+the animal sleeps
+the animal barks
+the animal sings
+the animal flies""".split("\n")

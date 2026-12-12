@@ -29,7 +29,7 @@ $(CODE_DEPS): $(wildcard code/*/*.py) $(REVIEW_CODE)/code_deps.py
 	@$(VENV_PYTHON) $(REVIEW_CODE)/code_deps.py make-deps > $@
 -include $(CODE_DEPS)
 
-.PHONY: help all book check-tree pdf check-overflow html epub diagrams sync-chapters sync-solutions test-code unit-tests-code check-code validate validate-citations status durability check preview clean
+.PHONY: help all book check-tree pdf check-overflow html epub diagrams sync-chapters sync-solutions test-code unit-tests-code check-code check-refs check-structure validate validate-citations status durability check preview clean
 
 # Default target
 all: book
@@ -41,6 +41,8 @@ help:
 	@echo " make book              - Run consistency checks and code tests, then build HTML and PDF book (O'Reilly 7in x 9.1875in)"
 	@echo " make diagrams          - Compile the TikZ diagrams in diagrams/*/*.tex to PDF (PDF book) and PNG (HTML, EPUB)"
 	@echo " make check-tree        - Check notes/question_tree.md (one question and one or two models per chapter) against the book"
+	@echo " make check-refs        - Check that every @sec-/@fig-/@tbl- reference resolves, chapter names exist and no label is defined twice"
+	@echo " make check-structure   - List chapters that are outliers in length, headings, exercises, figures or references (never fails)"
 	@echo " make check-code        - Unit tests of the shared code helpers, and the allowed-imports and chapter-to-script checks"
 	@echo " make test-code         - Run the solution scripts in code/ that changed since their last pass"
 	@echo " make pdf               - Build PDF book (O'Reilly 7in x 9.1875in); fails if a formula, table or line sticks out of the text block"
@@ -59,7 +61,7 @@ help:
 
 # Consistency checks come first: check-code (helper unit tests, allowed imports, chapter-to-script links, Makefile deps), then
 # validate (markdown, math, cross-references, citations) once sync-solutions has regenerated chapters/solutions.qmd.
-book: diagrams check-code check-tree test-code sync-chapters sync-solutions validate validate-citations html pdf
+book: diagrams check-code check-tree check-refs test-code sync-chapters sync-solutions validate validate-citations html pdf
 
 # TikZ diagrams: diagrams/<chapter>/<name>.tex -> .pdf (vector, for the PDF book) and .png (300 dpi, for HTML and EPUB)
 # Chapters reference the .pdf; filters/tikz-img.lua swaps it for the .png outside LaTeX.
@@ -89,6 +91,16 @@ check-code: unit-tests-code
 # The question tree (notes/question_tree.md) against the chapters, the zoo and _quarto.yml.
 check-tree:
 	@$(VENV_PYTHON) .github/skills/build-book/scripts/check_question_tree.py $(TREE_FLAGS)
+
+# Labels and cross-references that must resolve, chapter names that must exist, no label defined twice (book-consistency skill).
+# Quarto only warns about an unresolved @sec-/@fig-/@tbl- key. Part of `book`: any finding stops the build.
+check-refs:
+	@$(VENV_PYTHON) .github/skills/book-consistency/scripts/check_refs.py
+
+# Chapters that are outliers in length, headings, exercises, figures or references. Questions for the author, not errors:
+# never stops the build.
+check-structure:
+	@$(VENV_PYTHON) .github/skills/book-consistency/scripts/structure_check.py
 
 test-code: $(CODE_STAMPS)
 	@for f in $(CODE_SKELETONS); do echo "==> Skipped (skeleton, not implemented): $$f"; done
@@ -126,7 +138,7 @@ status:
 durability:
 	@$(VENV_PYTHON) .github/skills/review-doc/scripts/durability_metrics.py diff
 
-check: validate
+check: validate check-refs
 
 # Quarto only warns about a cross-reference it cannot resolve (exit status 0, "?@sec-..." in the text). A chapter that
 # was renamed or dropped must stop the build, so the log is kept in .quarto/ and searched. HTML also stops by itself

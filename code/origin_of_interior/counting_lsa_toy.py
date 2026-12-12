@@ -34,3 +34,18 @@ for name, row in rows.items():
     print(f"{str(name):8s}" + "".join(f"{v:14.2f}" for v in row))
     assert np.allclose(np.round(row, 2), EXPECTED[name], atol=0.011), (name, row)
 assert int((s > 1e-9).sum()) == 9
+
+# LSA does not see the order of the words: sorting the words of each sentence leaves the matrix, and so every cosine above, unchanged.
+x_sorted = np.zeros_like(x)
+for j, d in enumerate(docs):
+    for w in sorted(d):
+        x_sorted[index[w], j] += 1
+assert np.array_equal(x, x_sorted)
+# A window of one word does see it: the matrix of neighbours changes.
+from utils import cooccurrence
+
+_, c = cooccurrence(docs, window=1)
+_, c_sorted = cooccurrence([sorted(d) for d in docs], window=1)
+changed = int((c != c_sorted).sum())
+print(f"sorting the words of every sentence: matrix of documents changed in 0 cells, matrix of windows in {changed} of {c.size} cells")
+assert changed > 0

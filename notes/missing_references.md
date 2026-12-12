@@ -73,17 +73,14 @@ Entries with an empty `file` field that I did not try to fetch, because they are
 | `carnap1928aufbau` | Archive.org scan of the German original | Copyright status not checked |
 | `kant1781critique`, `frege1879begriffsschrift`, `carnap1928aufbau`, `bacon1620novum` | Scans OCRed with English-only Tesseract | German and Latin text is noisy; confirm quotations by rendering the page |
 
-## Cited by the NeoCognition post (2026-12-12), no open PDF found
+## Cited by the NeoCognition post (2026-12-12), still without a PDF
 
-Context in `notes/swm_continual_learning.md`. Five of its research references are now in `references/` (OSWorld 2.0, AutomationBench, ServeLearnBench, tau-bench, SkillWeaver).
+Context in `notes/swm_continual_learning.md`. Saved so far: OSWorld 2.0, AutomationBench, ServeLearnBench, tau-bench, SkillWeaver (arXiv), the Haiku 5.5 system card (PDF from anthropic.com), Tolman 1948 (print of the Classics in the History of Psychology page), and, as browser prints, the Alibaba Qwen 3.8 blog and the NeoCognition post (these two are web pages, not papers).
 
 | Author | Year | Title | Citekey | Note |
 |---|---|---|---|---|
-| Chi, Feltovich and Glaser | 1981 | Categorization and representation of physics problems by experts and novices (Cognitive Science 5) | `chi1981categorization` | doi 10.1207/s15516709cog0502_2 |
-| Anderson, John R. | 1982 | Acquisition of cognitive skill (Psychological Review 89) | `anderson1982acquisition` | doi 10.1037/0033-295X.89.4.369 |
+| Chi, Feltovich and Glaser | 1981 | Categorization and representation of physics problems by experts and novices (Cognitive Science 5, 121-152) | `chi1981categorization` | doi 10.1207/s15516709cog0502_2; Wiley returns 403, OpenAlex lists no open copy |
+| Anderson, John R. | 1982 | Acquisition of cognitive skill (Psychological Review 89, 369-406) | `anderson1982acquisition` | doi 10.1037/0033-295X.89.4.369; closed |
 | Kahneman, Daniel | 2011 | Thinking, Fast and Slow | `kahneman2011thinking` | A fetched match was a Spanish commentary, not the book; removed |
-| National Research Council | 2000 | How People Learn, expanded edition | `nrc2000howpeoplelearn` | Free reading copy at https://www.nationalacademies.org/publications/9853 (needs a manual download) |
-| Anthropic | 2026 | Claude Haiku 5.5 System Card | `anthropic2026haiku55card` | Web page |
-| Alibaba Cloud | 2026 | Alibaba Unveils Qwen3.8-27B | `alibaba2026qwen38` | Web page |
-| NeoCognition Team | 2026 | Continual learning is world modeling | `neocognition2026continual` | Blog post, page is a JavaScript app; save a print-to-PDF by hand |
-| Tolman 1948; O'Keefe and Dostrovsky 1971 | | already in the bib, cited by the post | `tolman1948cognitive`, `okeefe1971hippocampus` | No open PDF |
+| National Research Council | 2000 | How People Learn, expanded edition | `nrc2000howpeoplelearn` | Free reading copy at https://www.nationalacademies.org/publications/9853, PDF download needs a National Academies account |
+| O'Keefe and Dostrovsky | 1971 | The hippocampus as a spatial map (Brain Research 34, 171-175) | `okeefe1971hippocampus` | doi 10.1016/0006-8993(71)90358-1; closed |

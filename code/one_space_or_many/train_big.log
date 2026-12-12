@@ -1,2 +1,4 @@
 sgns_1of4_p0_s0 (31,075,000 words): 45980s
 ppmi_svd_1of4_p0_s1 (31,075,000 words): 49s
+sgns_1of4_p0_s1 (31,075,000 words): 5670s
+ppmi_svd_1of4_p1_s0 (31,075,000 words): 36s

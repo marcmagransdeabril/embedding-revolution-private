@@ -91,3 +91,7 @@ sgns_1of8_p0_s0 (15,537,000 words): 2935s
 ppmi_svd_1of8_p0_s1 (15,537,000 words): 28s
 sgns_1of8_p0_s1 (15,537,000 words): 43076s
 ppmi_svd_1of8_p1_s0 (15,537,000 words): 35s
+sgns_1of8_p1_s0 (15,537,000 words): 2780s
+ppmi_svd_1of8_p1_s1 (15,537,000 words): 25s
+sgns_1of8_p1_s1 (15,537,000 words): 2815s
+ppmi_svd_1of8_p2_s0 (15,537,000 words): 19s
