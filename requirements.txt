@@ -23,3 +23,8 @@ nbformat==5.11.1
 nbclient==0.11.0
 ipykernel==7.4.0
 pytest==9.1.1
+
+# distilled_toy.py, distilled_polysemy.py, distilled_speed.py (Model2Vec static vectors; [distill] extra adds skeletoken)
+model2vec==0.12.1
+skeletoken==0.6.1
+sentence-transformers==6.3.0

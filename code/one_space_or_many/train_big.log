@@ -4,3 +4,13 @@ sgns_1of4_p0_s1 (31,075,000 words): 5670s
 ppmi_svd_1of4_p1_s0 (31,075,000 words): 36s
 sgns_1of4_p1_s0 (31,075,000 words): 4939s
 ppmi_svd_1of4_p1_s1 (31,075,000 words): 15s
+sgns_1of4_p1_s1 (31,075,000 words): 5251s
+ppmi_svd_1of4_p2_s0 (31,075,000 words): 15s
+sgns_1of4_p2_s0 (31,075,000 words): 963s
+ppmi_svd_1of4_p2_s1 (31,075,000 words): 9s
+sgns_1of4_p2_s1 (31,075,000 words): 954s
+ppmi_svd_1of4_p3_s0 (31,075,000 words): 15s
+sgns_1of4_p3_s0 (31,075,000 words): 950s
+ppmi_svd_1of4_p3_s1 (31,075,000 words): 9s
+sgns_1of4_p3_s1 (31,075,000 words): 965s
+ppmi_svd_1of2_p0_s0 (62,150,000 words): 26s

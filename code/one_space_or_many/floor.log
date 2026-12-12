@@ -1,0 +1,18 @@
+GloVe check (text8):
+  ppmi_svd_s0  SimLex-999 rho = 0.266 on 960 pairs
+  sgns_s0      SimLex-999 rho = 0.273 on 960 pairs
+  glove_s0     SimLex-999 rho = 0.093 on 960 pairs
+3000 query words (300 per band) of the 4,953 words that every piece of 1/128 of the text holds at least 10 times; the rarest has 906 occurrences in the whole text. Sizes with all runs trained: 1/128, 1/64, 1/32, 1/16, 1/8, 1/4
+    ppmi_svd 1/128: 100/3000 queries
+    ppmi_svd 1/128: 200/3000 queries
+    ppmi_svd 1/128: 300/3000 queries
+    ppmi_svd 1/128: 400/3000 queries
+    ppmi_svd 1/128: 500/3000 queries
+    ppmi_svd 1/128: 600/3000 queries
+    ppmi_svd 1/128: 700/3000 queries
+    ppmi_svd 1/128: 800/3000 queries
+    ppmi_svd 1/128: 900/3000 queries
+    ppmi_svd 1/128: 1000/3000 queries
+    ppmi_svd 1/128: 1100/3000 queries
+    ppmi_svd 1/128: 1200/3000 queries
+    ppmi_svd 1/128: 1300/3000 queries

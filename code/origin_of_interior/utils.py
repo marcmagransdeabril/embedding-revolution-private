@@ -116,3 +116,31 @@ the animal sleeps
 the animal barks
 the animal sings
 the animal flies""".split("\n")
+
+
+# Larger world with three levels (animal > {mammal, bird} > leaves), generated from frames "the <noun> <verb>", deterministic.
+# Every verb is a frame of the noun levels it belongs to: a leaf takes the verbs of animals in general, of its group and its own; a group
+# takes its own verbs, the general ones and those of all its leaves; `animal` takes every verb. Each sentence of a leaf is written
+# LEAF_REPEAT times (the leaves are the most frequent nouns, the general words are not), each sentence of a group or of `animal` once.
+HIERARCHY_TREE = {"animal": {"mammal": ["cat", "dog", "horse", "cow"], "bird": ["sparrow", "eagle", "owl", "duck"]}}
+GENERAL_VERBS = ["eats", "sleeps"]
+GROUP_VERBS = {"mammal": ["nurses", "runs"], "bird": ["flies", "nests"]}
+LEAF_VERBS = {"cat": "purrs", "dog": "barks", "horse": "gallops", "cow": "moos",
+              "sparrow": "chirps", "eagle": "soars", "owl": "hoots", "duck": "quacks"}
+LEAF_REPEAT = 3
+
+
+def hierarchy_world_large(leaf_repeat: int = LEAF_REPEAT, general_repeat: int = 1) -> list[str]:
+    """Sentences of the larger hierarchy world. leaf_repeat / general_repeat: copies of each sentence of a leaf / of a general noun."""
+    out = []
+    for group, leaves in HIERARCHY_TREE["animal"].items():
+        group_all = GENERAL_VERBS + GROUP_VERBS[group] + [LEAF_VERBS[m] for m in leaves]
+        out += [f"the {group} {v}" for v in group_all] * general_repeat
+        for m in leaves:
+            out += [f"the {m} {v}" for v in GENERAL_VERBS + GROUP_VERBS[group] + [LEAF_VERBS[m]]] * leaf_repeat
+    every = GENERAL_VERBS + [v for g in GROUP_VERBS.values() for v in g] + list(LEAF_VERBS.values())
+    out += [f"the animal {v}" for v in every] * general_repeat
+    return out
+
+
+HIERARCHY_WORLD_LARGE = hierarchy_world_large()

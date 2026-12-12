@@ -2,6 +2,10 @@
 status: idea
 ---
 
+>*[d]ifference of meaning correlates with difference of distribution.*
+>
+>*Zellig Harris, Distributional Structure, 1954*
+
 # Where Does an Interior Come From? {#sec-ch-origin-of-interior}
 
 @sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information without asking what a message means, Chomsky ordered grammars by the memory they need without asking what their symbols mean, and the orthogonal catastrophe showed why: written as one-hot vectors, `dawn` is exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one tells us anything about the other. A table of dense vectors written by hand removed the problem, but someone who already knew what the words meant had to write it, and Rice's theorem warned us that exact meaning is out of reach even for programs. What remains is a graded nearness, and a graded nearness needs coordinates, an interior, that a symbol does not bring with it. This chapter asks where such an interior could come from, if nobody writes it.
@@ -148,7 +152,7 @@ But a sentence is a coarse company. It says that two words share a topic, not wh
 :::
 
 ::: {.test-answer #a-origin-1}
-**ANSWER QUESTION. Can counting the documents of a word give it an interior?** *To be answered.*
+**ANSWER QUESTION. Can counting the documents of a word give it an interior?** Only after compressing the counts. On the thirteen sentences of the toy corpus the rows of counts of words by sentences are orthogonal for every pair, `dawn` and `dusk` included, because they never stand in the same sentence. A rank-3 approximation of the same matrix brings them together (cosine 0.98, and 1.00 for `king` and `queen`) and keeps `dawn` away from `king` and from the meaningless `xqzv`, because the sentences in which they stand are alike. The rank is a dial and not a detail: with one or two patterns the sky and the court are still mixed, and with four or more the words are pulled apart again. The answer is for a toy corpus of thirteen sentences, where nothing is hidden, and it says that compression, not counting, is what creates the nearness.
 :::
 
 
@@ -348,7 +352,7 @@ Two well-known models belong to this family and are not built here. Skip-gram wi
 :::
 
 ::: {.test-answer #a-origin-2}
-**ANSWER QUESTION. What should be counted, and does it change the space?** *To be answered.*
+**ANSWER QUESTION. What should be counted, and does it change the space?** Counting the words around a word is finer than counting documents, but raw counts mostly measure how common a neighbour is. In the toy corpus `dawn` ends nearer to `king` (cosine 0.57) than to `dusk` (0.50) because of `the`, which stands next to everything. Keeping only the surprising company (PPMI) removes that pull (0.05) and leaves `dawn` and `dusk` unrelated (0.04), since one is followed by `breaks` and the other by `falls`. The same low-rank approximation as before then merges the two columns that play the same role, and with five patterns `dawn` and `dusk` have a cosine of 0.997 while `dawn` stays far from `king` (0.09) and from `xqzv` (0.00). What the matrix still loses is the order of the words, the direction of a relation and the possibility of learning before the whole text has been counted: a text generated from the symmetric counts of a novel steps backwards in more than a third of its moves. The choice of what to count changes the space, the factorization is what makes it useful, and both are tested here on one toy corpus and one novel.
 :::
 
 
