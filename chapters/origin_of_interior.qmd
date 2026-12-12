@@ -2,7 +2,7 @@
 status: idea
 ---
 
->*[d]ifference of meaning correlates with difference of distribution.*
+>*difference of meaning correlates with difference of distribution.*
 >
 >*Zellig Harris, Distributional Structure, 1954*
 
@@ -12,7 +12,7 @@ status: idea
 
 One of the exercises of the orthogonal catastrophe gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved: vectors could be arranged to reflect the similarity of meaning between words. 
 
-The oldest answer is that an interior comes from use. Words that mean different things tend to occur in different environments [@harris1954distributional], and a word is known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together."
+Perhaps, words that mean different things tend to occur in different contexts [@harris1954distributional], and a word can be known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together." This basic idea underlies what is know as the  distributional hypothesis.
 
 Company is something a machine can count in a large body of text, so the idea needs no annotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or something with an extent, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
 
@@ -32,7 +32,7 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 *See* @sec-origin-ppmi-svd.
 :::
 
-A count has to be finished before it can be factored, and it forgets order. A language model instead reads the words in order and predicts the next one using a neural network.
+But can we calculate the interior without counting? The text has to be fully read to count co-occurences. A language model instead could read the words in order and predict the next one using a neural network.
 
 ::: {.test #q-origin-3}
 **QUESTION. Can the coordinates be learned by predicting, and what does a non-linear model add?** 

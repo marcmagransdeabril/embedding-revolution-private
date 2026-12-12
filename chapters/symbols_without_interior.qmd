@@ -2,7 +2,7 @@
 status: provisional
 ---
 
->*[t]hese semantic aspects of communication are irrelevant to the engineering problem.*
+>*these semantic aspects of communication are irrelevant to the engineering problem.*
 >
 >*Claude Shannon,  A Mathematical Theory of Communication, 1948*
 
