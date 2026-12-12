@@ -16,6 +16,8 @@ Order of the book: symbols and one space or many (no Part), Part I, Part II, Par
 
 | Part | Chapter | Question | Models | Main text it reuses |
 |---|---|---|---|---|
+| I | origin_of_interior | where can the interior of a symbol come from, and what does each source assume? | PPMI-SVD:sec-zoo-ppmi-svd, NNLM:sec-zoo-nnlm | the counting, predicting, geometry and borrowing sections of the former embedding-spaces material |
+| I | one_space_or_many | do the families of static word embeddings build one space or many? | PPMI-SVD:sec-zoo-ppmi-svd, SGNS:sec-zoo-sgns | the family comparison and the noise floor of one model |
 | I | meaning_as_likeness | what can a distance between static vectors say about likeness? | PPMI-SVD:sec-zoo-ppmi-svd, SGNS:sec-zoo-sgns | the refactored likeness chapter |
 | I | meaning_as_difference | do the operations between embedding vectors also have meaning? | SGNS:sec-zoo-sgns | the difference stub; Tversky and "Near but Not Alike" from likeness |
 | I | meaning_as_direction | do directions in space carry certain semantic qualities? | SGNS:sec-zoo-sgns | the direction stub; steering and SAE kept as candidates |
@@ -36,5 +38,4 @@ Order of the book: symbols and one space or many (no Part), Part I, Part II, Par
 | Position | Chapter | Question |
 |---|---|---|
 | first | symbols_without_interior | what would we like to have from a technology of meaning, given that exact meaning is out of reach? |
-| second | one_space_or_many | do the families of static word embeddings build one space or many? |
 | last | epilogue | what do current spaces represent, and what is missing? |

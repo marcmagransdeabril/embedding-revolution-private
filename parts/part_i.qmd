@@ -10,6 +10,8 @@ Can a computer store and search knowledge by meaning? Are emedding vectors a goo
 
 | Chapter | Question |
 |:----------|:---------------------------------------|
+| @sec-ch-origin-of-interior | where can the interior of a symbol come from, and what does each source assume? |
+| @sec-ch-one-space-or-many | do the families of static word embeddings build one space or many? |
 | @sec-ch-meaning-as-likeness | what can a distance between static vectors say about likeness? |
 | @sec-ch-meaning-as-difference | do the operations between embedding vectors also have meaning? |
 | @sec-ch-meaning-as-direction | do directions in space carry certain semantic qualities? |

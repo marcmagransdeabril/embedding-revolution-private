@@ -551,7 +551,7 @@ Is this still company? It is, but it is someone else's, and we cannot count it. 
 :::
 
 ::: {.answers}
-1. The script `distilled_toy.py` prints the first three items and `distilled_polysemy.py` the last one, with the revision of the model pinned in `distilled_common.py`:
+1. The script `distilled_toy.py` prints the first three items. The script `distilled_polysemy.py` prints the last one, and the revision of the model is pinned in `distilled_common.py`:
 
     ```python
     from model2vec import StaticModel
