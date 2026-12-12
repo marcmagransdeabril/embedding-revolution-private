@@ -69,34 +69,35 @@ def energy(cfg, mw, vw, mc, vc):
     return -kl(mw, vw, mc, vc)
 
 
-def train(sentences, cfg: Config, seed: int):
-    """Returns the word Gaussians (mu, var) and the context ones (equal to the word ones if shared)."""
+def train(sentences, cfg: Config, seeds: int):
+    """Trains `seeds` independent runs at once (a leading axis of size `seeds` on every parameter; the runs share nothing but the code).
+    Returns the word Gaussians (mu, var), each of shape (seeds, V, d), the context ones, the vocabulary, its index and the frequencies."""
     vocab, idx, wi, ci, si, n_sent, freq = build(sentences, cfg.pairs)
-    V = len(vocab)
-    g = torch.Generator().manual_seed(seed)
-    mu = (0.5 * torch.randn(V, cfg.d, generator=g)).requires_grad_()
-    var = torch.full((V, cfg.d), cfg.init_var).requires_grad_()
+    V, S, P = len(vocab), seeds, len(wi)
+    g = torch.Generator().manual_seed(0)
+    mu = (0.5 * torch.randn(S, V, cfg.d, generator=g)).requires_grad_()
+    var = torch.full((S, V, cfg.d), cfg.init_var).requires_grad_()
     params = [mu, var]
     if not cfg.shared:
-        mu_c = (0.5 * torch.randn(V, cfg.d, generator=g)).requires_grad_()
-        var_c = torch.full((V, cfg.d), cfg.init_var).requires_grad_()
+        mu_c = (0.5 * torch.randn(S, V, cfg.d, generator=g)).requires_grad_()
+        var_c = torch.full((S, V, cfg.d), cfg.init_var).requires_grad_()
         params += [mu_c, var_c]
     else:
         mu_c, var_c = mu, var
-    opt = (torch.optim.Adam(params, lr=cfg.lr) if cfg.opt == "adam" else torch.optim.Adagrad(params, lr=cfg.lr))
+    opt = torch.optim.Adam(params, lr=cfg.lr) if cfg.opt == "adam" else torch.optim.Adagrad(params, lr=cfg.lr)
     p_neg = torch.tensor(freq ** (0.75 if cfg.negatives == "unigram" else 0.0), dtype=torch.float)
+    cdf = torch.cumsum(p_neg / p_neg.sum(), 0)
     for _ in range(cfg.steps):
         if cfg.batch is None:
-            w, c = wi, ci
-        else:
-            chosen = torch.randperm(n_sent, generator=g)[:cfg.batch]
-            keep = torch.isin(si, chosen)
-            w, c = wi[keep], ci[keep]
-        neg = torch.multinomial(p_neg, len(w), replacement=True, generator=g)
+            keep = torch.ones(S, P)
+        else:  # for every run, the pairs of `batch` sentences chosen at random
+            chosen = torch.rand(S, n_sent, generator=g).argsort(1)[:, :cfg.batch]
+            keep = torch.zeros(S, n_sent).scatter_(1, chosen, 1.0)[:, si]
+        neg = torch.searchsorted(cdf, torch.rand(S, P, generator=g)).clamp(max=V - 1)
         opt.zero_grad()
-        pos_e = energy(cfg, mu[w], var[w], mu_c[c], var_c[c])
-        neg_e = energy(cfg, mu[w], var[w], mu_c[neg], var_c[neg])
-        loss = torch.clamp(cfg.margin - pos_e + neg_e, min=0).mean()
+        pos_e = energy(cfg, mu[:, wi], var[:, wi], mu_c[:, ci], var_c[:, ci])
+        neg_e = energy(cfg, mu[:, wi], var[:, wi], torch.gather(mu_c, 1, neg[..., None].expand(-1, -1, cfg.d)), torch.gather(var_c, 1, neg[..., None].expand(-1, -1, cfg.d)))
+        loss = ((torch.clamp(cfg.margin - pos_e + neg_e, min=0) * keep).sum(1) / keep.sum(1)).sum()
         loss.backward()
         opt.step()
         with torch.no_grad():  # the hard constraints of the paper (Section 5.4): clip the diagonal, rescale the means
@@ -104,14 +105,15 @@ def train(sentences, cfg: Config, seed: int):
                 v.clamp_(cfg.lo, cfg.hi)
             if cfg.norm:
                 for m in ([mu] if cfg.shared else [mu, mu_c]):
-                    n = m.norm(dim=1, keepdim=True).clamp(min=1e-12)
+                    n = m.norm(dim=-1, keepdim=True).clamp(min=1e-12)
                     m.mul_(torch.clamp(cfg.norm / n, max=1.0))
     return (mu.detach(), var.detach()), (mu_c.detach(), var_c.detach()), vocab, idx, freq
 
 
-def evaluate(gauss, idx, freq, word_pairs):
-    """Per run: mean log-variance of every word, mean over (general, member) pairs of the difference of log-widths,
-    accuracy of the asymmetric score over the pairs (-KL(member || general) > -KL(general || member)), Spearman of log-variance with log-frequency."""
+def evaluate(gauss, idx, freq, word_pairs, types):
+    """Per run: mean log-variance of every word, mean over (general, member) pairs of the difference of log-widths, accuracy of the asymmetric score over the pairs
+    (-KL(member || general) > -KL(general || member)), Spearman correlation of the log-variance with the frequency over all words, and over the nouns (the words of the pairs)
+    with the frequency and with the number of distinct contexts."""
     mu, var = gauss
     logv = var.log().mean(1).numpy()
     gaps, acc = [], []
@@ -120,20 +122,20 @@ def evaluate(gauss, idx, freq, word_pairs):
         gaps.append(logv[a] - logv[b])
         acc.append(float(-kl(mu[b], var[b], mu[a], var[a]) > -kl(mu[a], var[a], mu[b], var[b])))
     ranks = lambda x: np.argsort(np.argsort(x))
-    rho = float(np.corrcoef(ranks(logv), ranks(freq))[0, 1])
-    return logv, float(np.mean(gaps)), float(np.mean(acc)), rho
+    rho = lambda x, y: float(np.corrcoef(ranks(x), ranks(y))[0, 1])
+    nouns = np.array(sorted({idx[w] for p in word_pairs for w in p}))
+    return logv, float(np.mean(gaps)), float(np.mean(acc)), rho(logv, freq), rho(logv[nouns], freq[nouns]), rho(logv[nouns], types[nouns])
 
 
 def run(world: str, cfg: Config, seeds: int, sentences=None):
     """Statistics over the seeds: (gap, accuracy, rho, logv per word) arrays of shape (seeds, ...)."""
     sents, word_pairs = WORLDS[world]
     sents = sentences or sents
-    out = []
-    for seed in range(seeds):
-        gauss, _, vocab, idx, freq = train(sents, cfg, seed)
-        out.append(evaluate(gauss, idx, freq, word_pairs))
-    logv = np.array([o[0] for o in out])
-    return vocab, idx, logv, np.array([o[1] for o in out]), np.array([o[2] for o in out]), np.array([o[3] for o in out])
+    (mu, var), _, vocab, idx, freq = train(sents, cfg, seeds)
+    _, counts = cooccurrence([s.split() for s in sents], window=1)
+    types = (counts > 0).sum(1).astype(float)
+    out = [evaluate((mu[s], var[s]), idx, freq, word_pairs, types) for s in range(seeds)]
+    return vocab, idx, np.array([o[0] for o in out]), *[np.array([o[k] for o in out]) for k in range(1, 6)]
 
 
 def fmt(x):
@@ -141,16 +143,44 @@ def fmt(x):
     return f"{float(m):+.2f} [{float(lo):+.2f},{float(hi):+.2f}]"
 
 
-def line(world, cfg, seeds):
-    vocab, idx, logv, gap, acc, rho = run(world, cfg, seeds)
-    return (f"{world:5s} {cfg.label()} | gap(general-member) {fmt(gap)}  acc {fmt(acc)}  rho(var,freq) {fmt(rho)}  "
-            f"animal>all-members in {int((gap > 0).sum())}/{seeds} seeds")
+def diversity_control(sentences: list[str]) -> list[str]:
+    """Same nouns, same number of sentences and of distinct verbs for each noun, but the verbs of a noun are drawn at random among all verbs (no inclusion between nouns)."""
+    rng = np.random.default_rng(0)
+    parsed = [s.split() for s in sentences]
+    verbs = sorted({s[2] for s in parsed})
+    out, by_noun = [], {}
+    for _, noun, v in parsed:
+        by_noun.setdefault(noun, []).append(v)
+    new_verb = {}
+    for noun, vs in by_noun.items():
+        distinct = list(dict.fromkeys(vs))
+        new_verb[noun] = dict(zip(distinct, rng.choice(verbs, size=len(distinct), replace=False)))
+    return [f"the {n} {new_verb[n][v]}" for _, n, v in parsed]
+
+
+def line(world, cfg, seeds, sentences=None, name=None):
+    vocab, idx, logv, gap, acc, rho, rho_nf, rho_nt = run(world, cfg, seeds, sentences)
+    return (f"{name or world:16s} {cfg.label()} | gap {fmt(gap)}  acc {fmt(acc)}  rho(all,freq) {fmt(rho)}  rho(nouns,freq) {fmt(rho_nf)}  rho(nouns,types) {fmt(rho_nt)}  "
+            f"gap>0 in {int((gap > 0).sum())}/{seeds}")
 
 
 if __name__ == "__main__":
     SEEDS = 5
-    print("log-variance gap = log-width of the general word minus that of its member, mean over (general, member) pairs; acc = share of pairs where the -KL score ranks")
-    print("'general covers member' above 'member covers general'; intervals: 95% bootstrap over seeds; rho = Spearman of the log-variance with the log-frequency of the word.")
+    print("gap = log-width of the general word minus that of its member, mean over (general, member) pairs (> 0: the general word is wider); acc = share of pairs where -KL ranks")
+    print("'general covers member' above 'member covers general'; intervals: 95% bootstrap over seeds; rho: Spearman of the log-variance with the frequency / the number of distinct contexts.")
+    shared = [Config(e, d=5) for e in ["el", "kl_in", "kl_out"]]
+    separate = Config("el", d=5, shared=False)
     for world in ["toy", "large"]:
-        for cfg in [Config("el"), Config("kl_in"), Config("kl_out")]:
+        for cfg in shared + [separate]:
             print(line(world, cfg, SEEDS))
+    print("controls with separate context Gaussians: general sentences copied 6 times (leaves once); verbs of every noun drawn at random, no inclusion between nouns")
+    print(line("large", separate, SEEDS, hierarchy_world_large(1, 6), "large leaf1 gen6"))
+    print(line("large", separate, SEEDS, diversity_control(HIERARCHY_WORLD_LARGE), "large div-control"))
+    print(line("toy", separate, SEEDS, diversity_control(HIERARCHY_WORLD), "toy div-control"))
+    # only what holds with margin: the first run does not reproduce, the separate-context variant widens the general words but also does so without any hierarchy
+    _, _, _, gap, acc, *_ = run("toy", shared[0], SEEDS)
+    assert (gap < 0).all(), "shared EL on the toy world: animal is narrower than its members"
+    _, _, _, gap, acc, *_ = run("large", separate, SEEDS)
+    assert (gap > 0).all() and acc.mean() > 0.9
+    _, _, _, gap_c, acc_c, *_ = run("large", separate, SEEDS, diversity_control(HIERARCHY_WORLD_LARGE))
+    assert (gap_c > 0).all(), "the widening does not need the hierarchy"

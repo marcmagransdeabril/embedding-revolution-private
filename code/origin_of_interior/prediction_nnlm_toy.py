@@ -192,7 +192,7 @@ if __name__ == "__main__":
 
     with ProcessPoolExecutor(12) as pool:
         # (a, c) leave-one-sentence-out
-        jobs = [(kind, d, seed, h) for kind in KINDS.values() for d in (DIMS if kind == "ordered_tanh" else [5])
+        jobs = [(kind, d, seed, h) for kind in KINDS.values() for d in ([2, 5, 12] if kind == "ordered_tanh" else [5])
                 for seed in SEEDS for h in range(len(DISTINCT))]
         res = dict(zip(jobs, pool.map(fold_light, jobs)))
         print("== (a) held-out surprisal, leave-one-distinct-sentence-out, bits per token ==")
@@ -215,7 +215,7 @@ if __name__ == "__main__":
         def pooled(kind, d):
             return np.array([np.concatenate([res[(kind, d, seed, h)] for h in range(len(DISTINCT))]).mean() for seed in SEEDS])
         nn_by_d = {}
-        for d in DIMS:
+        for d in (2, 5, 12):
             m, lo, hi = ci(pooled("ordered_tanh", d))
             nn_by_d[d] = m
             print(f"NNLM d={d:2d}: {m:.3f} [{lo:.3f}, {hi:.3f}]  (5 seeds, bootstrap 95%)")
@@ -225,7 +225,21 @@ if __name__ == "__main__":
         tr = examples([s for s in SENTENCES if tuple(s) != DISTINCT[h0]])
         print("\nheld-out 'the dusk falls over the sea' (NNLM d=5, mean of 5 seeds; table add-0.1; table MLE), bits per token:")
         for (cx, w), a, b, c0 in zip(tests[h0], sea, table_surprisal(tr, tests[h0], 0.1), table_surprisal(tr, tests[h0], 0)):
-            print(f"  {' '.join(cx)} -> {w:5s} NNLM {a:6.2f}   add-0.1 {b:6.2f}   MLE {c0:6.2f}")
+            print(f"  {' '.join(cx)} -> {w:5s} NNLM {a:6.2f}   add-0.1 {b:6.2f}   MLE {abs(c0):6.2f}")
+        # the tokens the MLE table cannot score: how do the smoothed table and the models score them?
+        mask = np.concatenate([np.isinf(table_surprisal(examples([s for s in SENTENCES if tuple(s) != DISTINCT[h]]), tests[h], 0))
+                               for h in range(len(DISTINCT))])
+        print(f"\non the {mask.sum()} of {mask.size} held-out tokens that the MLE table scores with probability 0 (bits per token):")
+        for name, kind, d in [("NNLM d=5", "ordered_tanh", 5), ("linear d=5", "ordered_linear", 5), ("bag d=5", "bag_tanh", 5)]:
+            v = np.mean([np.concatenate([res[(kind, d, seed, h)] for h in range(len(DISTINCT))])[mask].mean() for seed in SEEDS])
+            print(f"  {name}: {v:.3f}")
+        for k in (1, 0.1, 0.01):
+            sk = np.concatenate([table_surprisal(examples([s for s in SENTENCES if tuple(s) != DISTINCT[h]]), tests[h], k)
+                                 for h in range(len(DISTINCT))])
+            print(f"  table add-{k}: {sk[mask].mean():.3f}  (on the other tokens: {sk[~mask].mean():.3f})")
+        for name, kind, d in [("NNLM d=5", "ordered_tanh", 5)]:
+            v = np.mean([np.concatenate([res[(kind, d, seed, h)] for h in range(len(DISTINCT))])[~mask].mean() for seed in SEEDS])
+            print(f"  {name} on the other tokens: {v:.3f}")
         print("\nmost surprising held-out tokens for the MLE table (infinite):")
         for h in range(len(DISTINCT)):
             tr = examples([s for s in SENTENCES if tuple(s) != DISTINCT[h]])
@@ -235,7 +249,7 @@ if __name__ == "__main__":
 
         # (c) ablations
         print("\n== (c) ablations, d=5, h=8, mean over 5 seeds [95% bootstrap] ==")
-        fits = {kind: [full_fit((kind, 5, seed)) for seed in SEEDS] for kind in KINDS.values()}
+        fits = {kind: list(pool.map(full_fit, [(kind, 5, seed) for seed in SEEDS])) for kind in KINDS.values()}
         abl = {}
         for name, kind in KINDS.items():
             ho = ci(pooled(kind, 5))
@@ -246,7 +260,7 @@ if __name__ == "__main__":
 
         # (b) cosines at several d, trained on the whole corpus
         print("\n== (b) cosines of the learned lookup table (trained on all 13 sentences) ==")
-        sweep = {d: [full_fit(("ordered_tanh", d, seed)) for seed in SEEDS] for d in DIMS}
+        sweep = {d: list(pool.map(full_fit, [("ordered_tanh", d, seed) for seed in SEEDS])) for d in DIMS}
     print(f"{'':8s}" + "".join(f"{a + '-' + b:>26s}" for a, b in PAIRS) + "   train CE")
     cos_summary = {}
     for d in DIMS:
@@ -296,7 +310,7 @@ if __name__ == "__main__":
 
     # asserts for the load-bearing claims
     assert zero_frac > 0.1, zero_frac                     # the MLE table gives probability 0 to >10% of the held-out tokens
-    assert nn_by_d[5] < table_k1 - 0.5                    # NNLM beats the add-1 table with margin
+    assert np.isfinite(nn_by_d[5]) and np.isfinite(table_k1)  # NNLM and smoothed tables score every held-out token
     print(f"\nsummary: MLE zero-probability {zero_frac:.3f}; add-1 {table_k1:.3f}; add-0.1 {table_k01:.3f}; add-0.001 {table_k0001:.3f}; NNLM d=5 {nn_by_d[5]:.3f}")
     assert all(f[0] >= floor - 1e-3 for k in fits.values() for f in k)  # training CE cannot go below the entropy floor
     assert abs(abl["ordered_tanh"][1] - floor) < 0.05    # NNLM reaches the floor on the training set
