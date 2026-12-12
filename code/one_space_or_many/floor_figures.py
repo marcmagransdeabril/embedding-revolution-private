@@ -8,15 +8,20 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 
 FIGURES = Path(__file__).resolve().parents[2] / "figures" / "one_space_or_many"
 STYLE = {"seed": ("o-", "same piece, two seeds"), "piece": ("s--", "two pieces")}  # the marker is used only where points are drawn
 
 
-def save(fig, name: str) -> None:
+def save(fig, name: str, legend_axis=None) -> None:
+    """Save at 220 dpi; the legend of `legend_axis` goes under the panels, so that it hides no line."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
+    if legend_axis is not None:
+        handles, labels = legend_axis.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=6, frameon=False)
     fig.savefig(FIGURES / f"{name}.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
@@ -51,8 +56,7 @@ def agreement(results: dict, families: dict, divisors: list[int]) -> None:
         ax.set_xlabel("frequency band of the query word\n(equal numbers of words; 0 the rarest)", fontsize=7)
         ax.grid(alpha=0.25)
     axes[0].set_ylabel("agreement of two runs\n(correlation of the log-ranks)")
-    axes[0].legend(fontsize=4.5, loc="lower right", ncol=1)
-    save(fig, "floor_agreement")
+    save(fig, "floor_agreement", axes[0])
 
 
 def by_size(results: dict, families: dict, divisors: list[int]) -> None:
@@ -73,8 +77,7 @@ def by_size(results: dict, families: dict, divisors: list[int]) -> None:
         ax.set_title(family, fontsize=8)
         ax.grid(alpha=0.25, which="both")
     axes[0].set_ylabel("agreement of two runs\n(correlation of the log-ranks)")
-    axes[0].legend(fontsize=5, loc="lower right")
-    save(fig, "floor_size")
+    save(fig, "floor_size", axes[0])
 
 
 def ranks(results: dict, families: dict, divisors: list[int]) -> None:
@@ -92,9 +95,12 @@ def ranks(results: dict, families: dict, divisors: list[int]) -> None:
                 ax.plot(c["rank"], np.exp(c["mean"]), style[1:] if kind == "piece" else "-", color=colors[d], lw=1.2,
                         label=f"{words_label(results['words'][str(d)])} words, {label}" if family == "PPMI-SVD" else None)
                 ax.fill_between(c["rank"], np.exp(c["ci"][0]), np.exp(c["ci"][1]), color=colors[d], alpha=0.25, lw=0)
-        ax.set(xscale="log", yscale="log", xlabel="mean rank of the neighbour in the two runs")
+        ax.set(xscale="log", yscale="log", xlabel="mean rank of the neighbour")
         ax.set_title(family, fontsize=8)
         ax.grid(alpha=0.25, which="both")
+        ax.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+        ax.yaxis.set_minor_formatter(matplotlib.ticker.ScalarFormatter())
+        ax.set_yticks([1, 1.5, 2, 3, 4, 6], ["1", "1.5", "2", "3", "4", "6"])
+        ax.minorticks_off()
     axes[0].set_ylabel("typical factor between the ranks\nof a neighbour in two runs")
-    axes[0].legend(fontsize=5, loc="upper right")
-    save(fig, "floor_ranks")
+    save(fig, "floor_ranks", axes[0])

@@ -24,7 +24,7 @@ frequency in the whole text; band 0 the rarest), seed 0. Uncertainty: the bootst
 of words) and, for the pairs of runs, the range of the mean of a band over the pairs (another piece, another seed). GloVe is left out:
 its runs reach a SimLex-999 correlation of 0.09 against 0.27 for PPMI-SVD and SGNS on text8, a failed run (checked below).
 
-Expectation (written before the run): PPMI-SVD agrees with itself across seeds more than SGNS does; for both families two pieces agree
+Expectation (written before the run; verdict() prints the ones that fail): PPMI-SVD agrees with itself across seeds more than SGNS does; for both families two pieces agree
 less than two seeds of one piece; the agreement rises with the frequency of the query word and with the size of the text, for both
 kinds of pair; and runs move the nearest neighbours by a smaller factor than neighbours in the middle of the ranking.
 
@@ -215,10 +215,7 @@ def main() -> None:
             results["overlap5"][key] = {k: per_band(m["overlap"][k], band) for k in KINDS}
             results["movement"][key] = {k: movement_curve(*m["move"][k]) for k in KINDS}
             report(family, d, results, m)
-    try:
-        verdict(results, divisors)
-    except AssertionError as e:
-        print("EXPECTATION FAILED:", e)
+    verdict(results, divisors)
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     (out / f"{STEM}.json").write_text(json.dumps(results, indent=1, sort_keys=True))
@@ -251,25 +248,33 @@ def overall(results: dict, metric: str, key: str, kind: str) -> float:
 
 
 def verdict(results: dict, divisors: list[int]) -> None:
-    """The claims of the section, asserted against the numbers."""
+    """The claims of the section, checked against the numbers. A claim that fails is printed, not hidden, and the text says so."""
+    failed = []
+
+    def expect(ok: bool, claim: str) -> None:
+        if not ok:
+            failed.append(claim)
+
     small, large = divisors[0], divisors[-1]  # divisors[0] is the largest divisor, the smallest piece of text
     for d in divisors:
-        assert overall(results, "agreement", f"PPMI-SVD|{d}", "seed") > overall(results, "agreement", f"SGNS|{d}", "seed"), \
-            "PPMI-SVD should be the more stable family across seeds"
+        expect(overall(results, "agreement", f"PPMI-SVD|{d}", "seed") > overall(results, "agreement", f"SGNS|{d}", "seed"),
+               f"1/{d}: PPMI-SVD is the more stable family across seeds")
     for family in FAMILIES:
         for d in divisors:
             key = f"{family}|{d}"
-            assert overall(results, "agreement", key, "piece") < overall(results, "agreement", key, "seed"), \
-                f"{key}: two pieces should agree less than two seeds"
+            expect(overall(results, "agreement", key, "piece") < overall(results, "agreement", key, "seed"),
+                   f"{key}: two pieces agree less than two seeds")
             for kind in KINDS:
                 rows = results["agreement"][key][kind]
-                assert rows[-1]["mean"] > rows[0]["mean"], f"{key} {kind}: agreement should rise with frequency"
+                expect(rows[-1]["mean"] > rows[0]["mean"], f"{key} {kind}: agreement rises with frequency")
                 curve = np.array(results["movement"][key][kind]["mean"])
-                assert curve[0] < curve.max(), f"{key} {kind}: the nearest neighbours should move less than the middle of the ranking"
+                expect(curve[0] < curve.max(), f"{key} {kind}: the nearest neighbours move less than the middle of the ranking")
         for kind in KINDS:
-            assert (overall(results, "agreement", f"{family}|{large}", kind) > overall(results, "agreement", f"{family}|{small}", kind)), \
-                f"{family} {kind}: agreement should rise with the size of the text"
-    print("\nverdict: all the expectations hold")
+            expect(overall(results, "agreement", f"{family}|{large}", kind) > overall(results, "agreement", f"{family}|{small}", kind),
+                   f"{family} {kind}: agreement rises with the size of the text")
+    print("\nexpectations that failed:" if failed else "\nverdict: all the expectations hold")
+    for claim in failed:
+        print("  -", claim)
 
 
 if __name__ == "__main__":
