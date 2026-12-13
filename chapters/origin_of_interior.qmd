@@ -10,11 +10,11 @@ status: idea
 
 @sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. There must be a way that meaning emerges.
 
-One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved, vectors could be arranged to reflect the similarity of meaning between words. But how can we automatically assign these positions to vectors?
+One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved; vectors could be arranged to reflect the similarity of meaning between words. But how can we automatically assign these positions to vectors?
 
 Perhaps meaning comes from use. Words that mean different things tend to occur in different contexts [@harris1954distributional], and a word can be known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together." This basic idea is known as the distributional hypothesis.
 
-Company is something a machine can count in a large body of text, so the idea needs no humanannotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or a region with an extent, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
+Company is something a machine can count in a large body of text, so the idea needs no human annotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or a region with an extent, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
 
 In this chapter, we follow four families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest. Can counting neighbours alone give a symbol coordinates?
 
@@ -27,7 +27,7 @@ In this chapter, we follow four families of models, in the order in which they a
 Raw counts of co-occurrence mostly measure how common a word is. Can we use information-theoretic measures to focus on the surprisal of a word's company instead?
 
 ::: {.test #q-origin-2}
-**QUESTION. Does mutual information improves the representation of meaning in the space?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
+**QUESTION. Does mutual information improve the representation of meaning in the space?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
 
 *See* @sec-origin-ppmi-svd.
 :::
@@ -35,7 +35,7 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 But can we obtain the interior without counting? A count needs the whole text to be read before anything can be factored, and it forgets the order of the words. A language model instead could read the words in order and predict the next one using a neural network.
 
 ::: {.test #q-origin-3}
-**QUESTION. Can nonlinear prediction improve both computational efficiency and representational power?** If a network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? What can a non-linear network do that a table of counts cannot?
+**QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? What can a non-linear network do that a table of counts cannot?
 
 *See* @sec-origin-neural.
 :::
@@ -43,13 +43,12 @@ But can we obtain the interior without counting? A count needs the whole text to
 All these models give a word a point. It follows that nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. A word with an extent could better represent such hierarchical relations.
 
 ::: {.test #q-origin-4}
-**QUESTION. Can a region better represent the word's meaning that a point in space?** What would a word with an extent, such as a region around a centre, say that a point cannot? For example, `animal` could cover `cat` and `dog`, while `cat` and `dog` should not cover `animal`.
-
+**QUESTION. Can a region better represent the meaning of a word than a point in space?** What would a word with an extent, such as a region around a centre, say that a point cannot? For example, `animal` could cover `cat` and `dog`, while `cat` and `dog` should not cover `animal`.
 
 *See* @sec-origin-gaussian.
 :::
 
-Until now, we used an euclidian (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree which grow exponentially. Can we improve the representation by using a curved space? 
+Until now, we used an Euclidean (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree that grows exponentially. Can we improve the representation by using a curved space? 
 
 ::: {.test #q-origin-5}
 **QUESTION. Can a curved space hold a hierarchy better than a flat one?** Let `animal` have three children, `cat`, `dog` and `bird`, each one step from `animal` and two steps from the other two. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
@@ -337,7 +336,7 @@ This is the first embedding in this book computed from a real text rather than w
 :::
 
 ::: {.test-answer #a-origin-2}
-**ANSWER QUESTION. What should be counted, and does it change the space?** Counting the words around a word is finer than counting documents, but raw counts mostly measure how common a neighbour is. In the toy corpus `dawn` ends nearer to `king` (cosine 0.57) than to `dusk` (0.50) because of `the`, which stands next to everything. Keeping only the surprising company (PPMI) removes that pull (0.05) and leaves `dawn` and `dusk` unrelated (0.04), since one is followed by `breaks` and the other by `falls`. The same low-rank approximation as before then merges the two columns that play the same role, and with five patterns `dawn` and `dusk` have a cosine of 0.997 while `dawn` stays far from `king` (0.09) and from `xqzv` (0.00). What the matrix still loses is the order of the words, the direction of a relation and the possibility of learning before the whole text has been counted: a text generated from the symmetric counts of a novel steps backwards in more than a third of its moves. The choice of what to count changes the space, the factorization is what makes it useful, and both are tested here on one toy corpus and one novel.
+**ANSWER QUESTION. Does mutual information improve the representation of meaning in the space?** Counting the words around a word is finer than counting documents, but raw counts mostly measure how common a neighbour is. In the toy corpus `dawn` ends nearer to `king` (cosine 0.57) than to `dusk` (0.50) because of `the`, which stands next to everything. Keeping only the surprising company (PPMI) removes that pull (0.05) and leaves `dawn` and `dusk` unrelated (0.04), since one is followed by `breaks` and the other by `falls`. The same low-rank approximation as before then merges the two columns that play the same role, and with five patterns `dawn` and `dusk` have a cosine of 0.997 while `dawn` stays far from `king` (0.09) and from `xqzv` (0.00). What the matrix still loses is the order of the words, the direction of a relation and the possibility of learning before the whole text has been counted: a text generated from the symmetric counts of a novel steps backwards in more than a third of its moves. The choice of what to count changes the space, the factorization is what makes it useful, and both are tested here on one toy corpus and one novel.
 :::
 
 
@@ -408,7 +407,7 @@ So a model that predicts in order gives words vectors, respects the order and is
 :::
 
 ::: {.test-answer #a-origin-3}
-**ANSWER QUESTION. Can the coordinates be learned by predicting in order, and what does a non-linear model add?** Yes, but on the toy corpus what comes out is not what counting gave. The network reaches the entropy floor of the corpus with fewer numbers than the table (340 against 442), respects the order of the text in every pair of words that it generates and learns a lookup table of vectors as a by-product. It does not generalize better than a smoothed table to the sentences left out (about 3.0 bits per word against 2.0 to 2.2), it keeps `dawn` and `dusk` apart because it has to predict what follows each of them, and its vectors transfer to words not seen by the classifier no better than random ones, which those of the SVD did. The $\tanh$ layer adds what a linear model cannot hold, a conjunction of two context words, in a world built to need it. The 24% and 8% below the best $n$-gram that justified the model were measured on real text, which the toy corpus cannot reproduce, and the toy numbers come from one corpus of thirteen sentences and five seeds.
+**ANSWER QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** Yes, but on the toy corpus what comes out is not what counting gave. The network reaches the entropy floor of the corpus with fewer numbers than the table (340 against 442), respects the order of the text in every pair of words that it generates and learns a lookup table of vectors as a by-product. It does not generalize better than a smoothed table to the sentences left out (about 3.0 bits per word against 2.0 to 2.2), it keeps `dawn` and `dusk` apart because it has to predict what follows each of them, and its vectors transfer to words not seen by the classifier no better than random ones, which those of the SVD did. The $\tanh$ layer adds what a linear model cannot hold, a conjunction of two context words, in a world built to need it. The 24% and 8% below the best $n$-gram that justified the model were measured on real text, which the toy corpus cannot reproduce, and the toy numbers come from one corpus of thirteen sentences and five seeds.
 :::
 
 ## A Word as a Distribution: Gaussian Embeddings {#sec-origin-gaussian .idea}
@@ -454,7 +453,7 @@ The means of the Gaussians still live in a flat space, and a hierarchy is a tree
 :::
 
 ::: {.test-answer #a-origin-4}
-**ANSWER QUESTION. Can a point say what a word covers?** No, a cosine cannot, and a Gaussian can only on the condition that its width is not mistaken for coverage. In the second toy world every context of `cat` is a context of `animal` and only half of those of `animal` are contexts of `cat`, and the cosine of the two is 0.74 in both directions. A Gaussian per word, trained on the same company, gives `animal` the largest variance and the right direction of the asymmetric score only when the context has a Gaussian of its own. A control without inclusion gives the same width, so what the width measures in these worlds is the diversity and the frequency of the company. The answer is for two worlds that we made (12 and 150 sentences), five seeds and diagonal covariances, and the original paper trained on three billion words.
+**ANSWER QUESTION. Can a region better represent the meaning of a word than a point in space?** No, a cosine cannot, and a Gaussian can only on the condition that its width is not mistaken for coverage. In the second toy world every context of `cat` is a context of `animal` and only half of those of `animal` are contexts of `cat`, and the cosine of the two is 0.74 in both directions. A Gaussian per word, trained on the same company, gives `animal` the largest variance and the right direction of the asymmetric score only when the context has a Gaussian of its own. A control without inclusion gives the same width, so what the width measures in these worlds is the diversity and the frequency of the company. The answer is for two worlds that we made (12 and 150 sentences), five seeds and diagonal covariances, and the original paper trained on three billion words.
 :::
 
 ## A Curved Space: Hyperbolic Embeddings {#sec-origin-hyperbolic .idea}
@@ -501,7 +500,7 @@ A curved space buys a hierarchy with few dimensions, if something puts the words
 :::
 
 ::: {.test-answer #a-origin-5}
-**ANSWER QUESTION. Can a flat space hold a hierarchy, and does a curved one?** A flat space can, at the price of dimensions, and a curved one with far fewer. A complete tree with three children per node and depth four, whose distances we ask a flat space to keep, loses 24% of each distance on average in two dimensions (some pairs are 19 times too near or too far) and 7% in twenty, while the Poincaré disk with two keeps them to 4%, with a worst case of 1.5. Whether a model fitted to text puts a general word near the centre is a different question, and the two toy worlds gave no for Poincaré GloVe in every seed, with a Euclidean control that did the same. The answer for the tree is for one tree and one optimizer, and for the text it is for two worlds made by us, too small for the method.
+**ANSWER QUESTION. Can a curved space hold a hierarchy better than a flat one?** A flat space can, at the price of dimensions, and a curved one with far fewer. A complete tree with three children per node and depth four, whose distances we ask a flat space to keep, loses 24% of each distance on average in two dimensions (some pairs are 19 times too near or too far) and 7% in twenty, while the Poincaré disk with two keeps them to 4%, with a worst case of 1.5. Whether a model fitted to text puts a general word near the centre is a different question, and the two toy worlds gave no for Poincaré GloVe in every seed, with a Euclidean control that did the same. The answer for the tree is for one tree and one optimizer, and for the text it is for two worlds made by us, too small for the method.
 :::
 
 ## What Each Source Assumed {#sec-origin-assumptions .idea}
