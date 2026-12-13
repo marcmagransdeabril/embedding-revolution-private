@@ -10,13 +10,13 @@ status: idea
 
 @sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. There must be a way that meaning emerges.
 
-One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved, vectors could be arranged to reflect the similarity of meaning between words. 
+One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved, vectors could be arranged to reflect the similarity of meaning between words. But how can we automatically assign these positions to vectors?
 
-Perhaps it comes from use. Words that mean different things tend to occur in different contexts [@harris1954distributional], and a word can be known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together." This basic idea is known as the distributional hypothesis.
+Perhaps meaning comes from use. Words that mean different things tend to occur in different contexts [@harris1954distributional], and a word can be known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together." This basic idea is known as the distributional hypothesis.
 
-Company is something a machine can count in a large body of text, so the idea needs no annotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or something with an extent, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
+Company is something a machine can count in a large body of text, so the idea needs no humanannotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or a region with an extent, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
 
-In this chapter, we follow four families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest. Can counting alone give a symbol coordinates?
+In this chapter, we follow four families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest. Can counting neighbours alone give a symbol coordinates?
 
 ::: {.test #q-origin-1}
 **QUESTION. Can counting co-occurrence in documents give a word an interior?** If we count in which sentences each word appears, so that two words co-occur when they share a sentence, do the rows of counts bring `dawn` and `dusk` together, and if not, why not? 
@@ -24,10 +24,10 @@ In this chapter, we follow four families of models, in the order in which they a
 *See* @sec-origin-lsa.
 :::
 
-Raw counts of co-occurrence mostly measure how common a word is. Can we use information-theoretic measures to focus on the surprising company instead?
+Raw counts of co-occurrence mostly measure how common a word is. Can we use information-theoretic measures to focus on the surprisal of a word's company instead?
 
 ::: {.test #q-origin-2}
-**QUESTION. What should be counted, and does it change the space?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
+**QUESTION. Does mutual information improves the representation of meaning in the space?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
 
 *See* @sec-origin-ppmi-svd.
 :::
@@ -35,23 +35,24 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 But can we obtain the interior without counting? A count needs the whole text to be read before anything can be factored, and it forgets the order of the words. A language model instead could read the words in order and predict the next one using a neural network.
 
 ::: {.test #q-origin-3}
-**QUESTION. Can the coordinates be learned by predicting, and what does a non-linear model add?** If a network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? What can a non-linear network do that a table of counts cannot?
+**QUESTION. Can nonlinear prediction improve both computational efficiency and representational power?** If a network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? What can a non-linear network do that a table of counts cannot?
 
 *See* @sec-origin-neural.
 :::
 
-All these models give a word a point, and nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. A word with an extent could say it.
+All these models give a word a point. It follows that nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. A word with an extent could better represent such hierarchical relations.
 
 ::: {.test #q-origin-4}
-**QUESTION. Can a point say what a word covers?** If `animal` covers `cat` and `dog`, and `cat` and `dog` do not cover `animal`, can a single point per word record that, or only a symmetric nearness? What would a word with an extent, such as a region around a centre, say that a point cannot?
+**QUESTION. Can a region better represent the word's meaning that a point in space?** What would a word with an extent, such as a region around a centre, say that a point cannot? For example, `animal` could cover `cat` and `dog`, while `cat` and `dog` should not cover `animal`.
+
 
 *See* @sec-origin-gaussian.
 :::
 
-Until now, we used a flat space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree. Can we improve the representation by using a curved space? 
+Until now, we used an euclidian (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree which grow exponentially. Can we improve the representation by using a curved space? 
 
 ::: {.test #q-origin-5}
-**QUESTION. Can a flat space hold a hierarchy, and does a curved one?** Let `animal` have three children, `cat`, `dog` and `bird`, each one step from `animal` and two steps from the other two. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
+**QUESTION. Can a curved space hold a hierarchy better than a flat one?** Let `animal` have three children, `cat`, `dog` and `bird`, each one step from `animal` and two steps from the other two. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
 
 *See* @sec-origin-hyperbolic.
 :::
