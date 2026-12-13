@@ -8,9 +8,9 @@ status: idea
 
 # Where Does an Interior Come From? {#sec-ch-origin-of-interior}
 
-@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach in general. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us.
+@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. There must be a way that meaning emerges.
 
-One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved: vectors could be arranged to reflect the similarity of meaning between words. 
+One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved, vectors could be arranged to reflect the similarity of meaning between words. 
 
 Perhaps it comes from use. Words that mean different things tend to occur in different contexts [@harris1954distributional], and a word can be known by the company it keeps [@firth1957synopsis]. Or, as the saying goes: "Birds of a feather flock together." This basic idea is known as the distributional hypothesis.
 
