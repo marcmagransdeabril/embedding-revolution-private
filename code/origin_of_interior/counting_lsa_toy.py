@@ -11,16 +11,16 @@ for j, d in enumerate(docs):
     for w in d:
         x[index[w], j] += 1
 
-PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls")]
-# Cosine of five pairs for the raw rows and for the embeddings of the SVD with increasing d, in the order of PAIRS.
+PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls"), ("the", "dawn"), ("the", "xqzv")]
+# Cosine of seven pairs for the raw rows and for the embeddings of the SVD with increasing d, in the order of PAIRS.
 EXPECTED = {
-    "counts": [0.00, 0.00, 0.00, 0.00, 0.00],
-    1: [1.00, 1.00, 1.00, 1.00, 1.00],
-    2: [1.00, 1.00, 0.95, -0.14, 1.00],
-    3: [0.98, 1.00, -0.08, -0.01, 0.98],
-    4: [0.23, 0.91, 0.00, 0.00, 0.23],
-    5: [0.01, 0.82, -0.01, 0.00, 0.01],
-    6: [0.00, 0.34, -0.04, 0.00, 0.00],
+    "counts": [0.00, 0.00, 0.00, 0.00, 0.00, 0.53, 0.25],
+    1: [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00],
+    2: [1.00, 1.00, 0.95, -0.14, 1.00, 0.92, 0.27],
+    3: [0.98, 1.00, -0.08, -0.01, 0.98, 0.64, 0.25],
+    4: [0.23, 0.91, 0.00, 0.00, 0.23, 0.55, 0.25],
+    5: [0.01, 0.82, -0.01, 0.00, 0.01, 0.53, 0.25],
+    6: [0.00, 0.34, -0.04, 0.00, 0.00, 0.53, 0.25],
 }
 
 u, s, _ = np.linalg.svd(x, full_matrices=False)
