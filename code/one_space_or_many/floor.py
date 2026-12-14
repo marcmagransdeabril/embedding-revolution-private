@@ -137,17 +137,18 @@ def rank_movement(lr: dict, pairs: list, queries: np.ndarray, mean_lr: np.ndarra
 def measure(family: str, divisor: int, queries: np.ndarray) -> dict:
     """For one family and size: per pair of runs, the agreement and the top-K overlap on each query, and the movement of the ranks."""
     runs = load_runs(family, divisor)
-    pairs = pairs_of_runs(divisor)
-    agree = {k: [[] for _ in pairs[k]] for k in KINDS}
-    overlap = {k: [[] for _ in pairs[k]] for k in KINDS}
-    move = {k: [] for k in KINDS}
+    pairs = {k: v for k, v in pairs_of_runs(divisor).items() if v}  # the whole text is one piece: it has no pair of pieces
+    kinds = list(pairs)
+    agree = {k: [[] for _ in pairs[k]] for k in kinds}
+    overlap = {k: [[] for _ in pairs[k]] for k in kinds}
+    move = {k: [] for k in kinds}
     for start in range(0, len(queries), CHUNK):
         q = queries[start: start + CHUNK]
         lr, top = {}, {}
         for key, u in runs.items():
             lr[key], top[key] = log_ranks(u, q)
         mean_lr = np.mean(list(lr.values()), axis=0)
-        for k in KINDS:
+        for k in kinds:
             for i, (a, b) in enumerate(pairs[k]):
                 agree[k][i].append(row_correlation(lr[a], lr[b], q))
                 overlap[k][i].append(utils.neighbour_overlap(top[a], top[b]))
@@ -211,9 +212,9 @@ def main() -> None:
         for d in divisors:
             m = measure(stem, d, queries)
             key = f"{family}|{d}"
-            results["agreement"][key] = {k: per_band(m["agree"][k], band) for k in KINDS}
-            results["overlap5"][key] = {k: per_band(m["overlap"][k], band) for k in KINDS}
-            results["movement"][key] = {k: movement_curve(*m["move"][k]) for k in KINDS}
+            results["agreement"][key] = {k: per_band(v, band) for k, v in m["agree"].items()}
+            results["overlap5"][key] = {k: per_band(v, band) for k, v in m["overlap"].items()}
+            results["movement"][key] = {k: movement_curve(*v) for k, v in m["move"].items()}
             report(family, d, results, m)
     verdict(results, divisors)
     out = HERE / "results"
@@ -228,15 +229,17 @@ def report(family: str, divisor: int, results: dict, m: dict) -> None:
     key = f"{family}|{divisor}"
     print(f"\n{family}, pieces of 1/{divisor} of the text ({corpus.size_of(divisor):,} words): agreement (Pearson of log-ranks) by band [95% interval over words] and range over pairs")
     print("  band   seed: agreement            range over pairs    piece: agreement           range over pairs    top-5 overlap seed / piece")
-    for s, p, so, po in zip(results["agreement"][key]["seed"], results["agreement"][key]["piece"], results["overlap5"][key]["seed"],
-                            results["overlap5"][key]["piece"]):
-        print(f"  {s['band']:>4}   {s['mean']:.3f} [{s['ci'][0]:.3f}, {s['ci'][1]:.3f}]   {s['min']:.3f}-{s['max']:.3f}"
-              f"      {p['mean']:.3f} [{p['ci'][0]:.3f}, {p['ci'][1]:.3f}]   {p['min']:.3f}-{p['max']:.3f}"
-              f"      {100 * so['mean']:.1f}% / {100 * po['mean']:.1f}%")
-    print(f"  all queries: seed {m['agree']['seed'].mean():.3f}, piece {m['agree']['piece'].mean():.3f}; top-5 overlap "
-          f"{100 * m['overlap']['seed'].mean():.1f}% and {100 * m['overlap']['piece'].mean():.1f}%")
+    for i, s in enumerate(results["agreement"][key]["seed"]):
+        line = f"  {s['band']:>4}   {s['mean']:.3f} [{s['ci'][0]:.3f}, {s['ci'][1]:.3f}]   {s['min']:.3f}-{s['max']:.3f}"
+        so = results["overlap5"][key]["seed"][i]
+        if "piece" in m["agree"]:
+            p, po = results["agreement"][key]["piece"][i], results["overlap5"][key]["piece"][i]
+            line += (f"      {p['mean']:.3f} [{p['ci'][0]:.3f}, {p['ci'][1]:.3f}]   {p['min']:.3f}-{p['max']:.3f}"
+                     f"      {100 * so['mean']:.1f}% / {100 * po['mean']:.1f}%")
+        print(line)
+    print(f"  all queries: " + ", ".join(f"{k} {v.mean():.3f} (top-5 overlap {100 * m['overlap'][k].mean():.1f}%)" for k, v in m["agree"].items()))
     print("  factor between the ranks of one neighbour in two runs, by its mean rank [95% interval over words]:")
-    for k in KINDS:
+    for k in results["movement"][key]:
         c = results["movement"][key][k]
         cells = [f"rank {c['rank'][i]:>7,.0f}: x{np.exp(c['mean'][i]):.1f} [{np.exp(c['ci'][0][i]):.1f}, {np.exp(c['ci'][1][i]):.1f}]"
                  for i in (0, 4, 8, 12, 16, 20)]
@@ -247,6 +250,11 @@ def overall(results: dict, metric: str, key: str, kind: str) -> float:
     return float(np.mean([r["mean"] for r in results[metric][key][kind]]))
 
 
+def sizes_with(results: dict, family: str, kind: str, divisors: list[int]) -> list[int]:
+    """The sizes at which a kind of pair exists (the whole text has no pair of pieces)."""
+    return [d for d in divisors if kind in results["agreement"][f"{family}|{d}"]]
+
+
 def verdict(results: dict, divisors: list[int]) -> None:
     """The claims of the section, checked against the numbers. A claim that fails is printed, not hidden, and the text says so."""
     failed = []
@@ -255,23 +263,26 @@ def verdict(results: dict, divisors: list[int]) -> None:
         if not ok:
             failed.append(claim)
 
-    small, large = divisors[0], divisors[-1]  # divisors[0] is the largest divisor, the smallest piece of text
     for d in divisors:
         expect(overall(results, "agreement", f"PPMI-SVD|{d}", "seed") > overall(results, "agreement", f"SGNS|{d}", "seed"),
                f"1/{d}: PPMI-SVD is the more stable family across seeds")
     for family in FAMILIES:
         for d in divisors:
             key = f"{family}|{d}"
-            expect(overall(results, "agreement", key, "piece") < overall(results, "agreement", key, "seed"),
-                   f"{key}: two pieces agree less than two seeds")
-            for kind in KINDS:
+            if "piece" in results["agreement"][key]:
+                expect(overall(results, "agreement", key, "piece") < overall(results, "agreement", key, "seed"),
+                       f"{key}: two pieces agree less than two seeds")
+            for kind in results["agreement"][key]:
                 rows = results["agreement"][key][kind]
                 expect(rows[-1]["mean"] > rows[0]["mean"], f"{key} {kind}: agreement rises with frequency")
                 curve = np.array(results["movement"][key][kind]["mean"])
                 expect(curve[0] < curve.max(), f"{key} {kind}: the nearest neighbours move less than the middle of the ranking")
         for kind in KINDS:
-            expect(overall(results, "agreement", f"{family}|{large}", kind) > overall(results, "agreement", f"{family}|{small}", kind),
+            have = sizes_with(results, family, kind, divisors)  # from the smallest text to the largest
+            expect(overall(results, "agreement", f"{family}|{have[-1]}", kind) > overall(results, "agreement", f"{family}|{have[0]}", kind),
                    f"{family} {kind}: agreement rises with the size of the text")
+            values = [overall(results, "agreement", f"{family}|{d}", kind) for d in have]
+            expect(all(b > a for a, b in zip(values, values[1:])), f"{family} {kind}: agreement rises at every doubling of the text")
     print("\nexpectations that failed:" if failed else "\nverdict: all the expectations hold")
     for claim in failed:
         print("  -", claim)

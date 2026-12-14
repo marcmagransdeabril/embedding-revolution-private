@@ -47,6 +47,8 @@ def agreement(results: dict, families: dict, divisors: list[int]) -> None:
     for ax, family in zip(axes, families):
         for d in divisors:
             for kind, (style, label) in STYLE.items():
+                if kind not in results["agreement"][f"{family}|{d}"]:
+                    continue
                 rows = results["agreement"][f"{family}|{d}"][kind]
                 ax.plot(x, [r["mean"] for r in rows], style[1:] if kind == "piece" else "-", color=colors[d], lw=1.1,
                         label=f"{words_label(results['words'][str(d)])} words, {label}" if family == "PPMI-SVD" else None)
@@ -69,9 +71,10 @@ def by_size(results: dict, families: dict, divisors: list[int]) -> None:
     for ax, family in zip(axes, families):
         for band, color in tones.items():
             for kind, (style, label) in STYLE.items():
-                rows = [results["agreement"][f"{family}|{d}"][kind][band] for d in divisors]
+                have = [d for d in divisors if kind in results["agreement"][f"{family}|{d}"]]
+                rows = [results["agreement"][f"{family}|{d}"][kind][band] for d in have]
                 m, lo, hi = (np.array([r[k] for r in rows]) for k in ("mean", "min", "max"))
-                ax.errorbar(x, m, yerr=[m - lo, hi - m], fmt=style, ms=3, lw=1, capsize=2, color=color,
+                ax.errorbar([results["words"][str(d)] for d in have], m, yerr=[m - lo, hi - m], fmt=style, ms=3, lw=1, capsize=2, color=color,
                             label=f"band {band}, {label}" if family == "PPMI-SVD" else None)
         ax.set(xscale="log", xlabel="words of text of each run")
         ax.set_title(family, fontsize=8)
@@ -91,6 +94,8 @@ def ranks(results: dict, families: dict, divisors: list[int]) -> None:
     for ax, family in zip(axes, families):
         for d in shown:
             for kind, (style, label) in STYLE.items():
+                if kind not in results["movement"][f"{family}|{d}"]:
+                    continue
                 c = results["movement"][f"{family}|{d}"][kind]
                 ax.plot(c["rank"], np.exp(c["mean"]), style[1:] if kind == "piece" else "-", color=colors[d], lw=1.2,
                         label=f"{words_label(results['words'][str(d)])} words, {label}" if family == "PPMI-SVD" else None)
