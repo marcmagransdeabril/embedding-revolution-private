@@ -151,17 +151,18 @@ In this section we further refine the initial idea of the previous section, movi
 
 Let $C_{wc}$ be the number of times the word $c$ appears immediately before or immediately after the word $w$, counting both sides together. Since the window is symmetric, `the dawn` and `dawn the` add the same count, so the matrix ignores order and is symmetric too, $C_{wc} = C_{cw}$. In a real language the left and right neighbours play different roles (an article comes before its noun, a verb after its subject), so merging them loses the direction. That matters for syntax, but it is less of a concern for similarity, which is what we are after, and exercise 1 checks it on the toy corpus. 
 
-Given the set $\mathcal{V}$ of sixteen words, the result is a $|\mathcal{V}| \times |\mathcal{V}|$ matrix $\mathbf{C}$, of size $16 \times 16$, one row per word $w$. @tbl-cooc shows the rows of five words, restricted to the six columns where any of them has a non-zero count.
+Given the set $\mathcal{V}$ of sixteen words, the result is a $|\mathcal{V}| \times |\mathcal{V}|$ matrix $\mathbf{C}$, of size $16 \times 16$, one row per word $w$. @tbl-cooc shows the rows of six words, restricted to the seven columns where any of them has a non-zero count, and the caption gives the row of `the`.
 
-| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| `dawn` | 3 | 3 | 0 | 0 | 0 | 0 |
-| `dusk` | 2 | 0 | 2 | 0 | 0 | 0 |
-| `king` | 3 | 0 | 0 | 1 | 2 | 0 |
-| `queen` | 2 | 0 | 0 | 1 | 1 | 0 |
-| `xqzv` | 2 | 0 | 0 | 0 | 0 | 5 |
+| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` | `xqzv` |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| `dusk` | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| `king` | 3 | 0 | 0 | 1 | 2 | 0 | 0 |
+| `queen` | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
+| `jwk` | 1 | 0 | 0 | 0 | 0 | 2 | 5 |
+| `xqzv` | 2 | 0 | 0 | 0 | 0 | 5 | 0 |
 
-: Rows of the co-occurrence matrix $\mathbf{C}$ for five words of the toy corpus. {#tbl-cooc}
+: Rows of the co-occurrence matrix $\mathbf{C}$ for six words of the toy corpus. The row of `the` has 13 non-zero entries: `over` 5, `dawn`, `king`, `land`, `rules` and `sea` 3 each, `dusk`, `queen`, `wears`, `crown`, `hills` and `xqzv` 2 each, and `jwk` 1. {#tbl-cooc}
 
 The row of `dawn` has two non-zero entries, `breaks` (3 times) and `the` (3 times), and that of `dusk` has `falls` (2) and `the` (2). Their cosine similarity, the dot product of the `dawn` and `dusk` rows divided by the product of their lengths, is $6/(\sqrt{18}\sqrt{8}) = 0.50$ (never negative for counts), all of it contributed by `the`. Although the result looks promising, a similar result will be obtained computing the cosine similarity of `dawn`with `xqzv` (0.26), again driven by the ubiquitous `the`.
 
@@ -185,33 +186,35 @@ From here on, $\mathrm{PMI}(w,c)$ means the value obtained by plugging these est
 
 In the toy corpus `dawn` stands next to `breaks` nine times more often than chance, $\mathrm{PMI} = \log_2 9 = 3.17$ bits, but next to `the` only 1.64 times more often, 0.71 bits. A pair that never occurs has $\mathrm{PMI} = -\infty$, and a negative value estimated from a handful of counts is hardly more reliable, so the usual remedy is to keep only the positive evidence, the *positive PMI* (PPMI), $\mathrm{PPMI}(w,c) = \max(0, \mathrm{PMI}(w,c))$.
 
+| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` | `xqzv` | `dawn` | `dusk` | `over` |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `king` | 0.71 | 0 | 0 | 2.17 | 2.58 | 0 | 0 | 0 | 0 | 0 |
+| `queen` | 0.71 | 0 | 0 | 2.75 | 2.17 | 0 | 0 | 0 | 0 | 0 |
+| `jwk` | 0 | 0 | 0 | 0 | 0 | 1.75 | 3.27 | 0 | 0 | 0 |
+| `xqzv` | 0 | 0 | 0 | 0 | 0 | 3.27 | 0 | 0 | 0 | 0 |
+| `breaks` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
+| `falls` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
+
+: Rows of the PPMI matrix $\mathbf{M}$ for the six words of @tbl-cooc and for `breaks` and `falls`, in bits. Zeros are pairs that never occur, or that have a negative PMI. {#tbl-cooc-over}
+
+Comparing the cosine distances of counts and PPMI in @tbl-counting shows that PPMI reduces the influence of frequent words like `the`, but it still cannot capture the similarity between words like `dawn` and `dusk` that do not share the same informative context words.
+
 | Pair | Counts | PPMI |
 |:---|:---:|:---:|
 | `dawn`–`dusk` | 0.50 | 0.04 |
 | `king`–`queen` | 0.98 | 0.98 |
 | `dawn`–`king` | 0.57 | 0.05 |
 | `dawn`–`xqzv` | 0.26 | 0.00 |
+| `the`–`jwk` | 0.22 | 0.00 |
+| `the`–`xqzv` | 0.10 | 0.00 |
 
-: Cosine similarity of four pairs of words in the toy corpus, for raw counts and for PPMI. {#tbl-counting}
+: Cosine similarity of six pairs of words in the toy corpus, for raw counts and for PPMI. {#tbl-counting}
 
-As seen in @tbl-counting, PPMI reduces the influence of frequent words like `the`, but it still cannot capture the similarity between words like `dawn` and `dusk` that do not share the same informative context words.
+How can we uncover the similarity between words like `dawn` and `dusk` that do not share the same informative context words? Here we have two solutions to the problem. One is to enlarge the context window and try to capture more co-occurrences, but diluting the information per word, the other is reuse of the insigt of the previous section and look for patterns in the matrix that explain the rows, which is exactly what the SVD does.
 
-
-| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` | `dawn` | `dusk` | `over` |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `king` | 0.71 | 0 | 0 | 2.17 | 2.58 | 0 | 0 | 0 | 0 |
-| `queen` | 0.71 | 0 | 0 | 2.75 | 2.17 | 0 | 0 | 0 | 0 |
-| `xqzv` | 0 | 0 | 0 | 0 | 0 | 3.27 | 0 | 0 | 0 |
-| `breaks` | 0 | 0 | 0 | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
-| `falls` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
-
-: Rows of the PPMI matrix $\mathbf{M}$ for the five words of @tbl-cooc and for `breaks` and `falls`, in bits. Zeros are pairs that never occur, or that have a negative PMI. The cosines of the PPMI column of @tbl-counting follow from these rows. {#tbl-cooc-over}
-
-Here we have two solutions to the problem. One is to enlarge the context window and try to capture more co-occurrences, the other is reuse of the insigt of the previous section and look for patterns in the matrix that explain the rows, which is exactly what the SVD does.
-
-We have already met a method that finds this. The SVD of the previous section does not care what the matrix counts: it looks for the patterns of columns that explain the rows. Here the columns are the context words, and the patterns are combinations of context words in which `breaks` and `falls` count as the same thing, because both stand next to `over`. Factor the PPMI matrix as $\mathbf{M} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^\top$, with the same four properties as before (the patterns are ordered by importance, the solutions are nested, the squares $\sigma_k^2$ say how much each keeps, and the error of keeping $d$ is $\sum_{i>d}\sigma_i^2$), and keep the first $d$ patterns. As above, the coordinates of the words along them are the rows of $\mathbf{E} = \mathbf{M}\mathbf{V}_d = \mathbf{U}_d \mathbf{\Sigma}_d \in \mathbb{R}^{|\mathcal{V}| \times d}$, the embeddings, and $\mathbf{M}_d = \mathbf{U}_d \mathbf{\Sigma}_d \mathbf{V}_d^\top$ is the best rank-$d$ approximation of $\mathbf{M}$. The only new point is that zero already means something in $\mathbf{M}$, no association, and for that reason we do not centre the columns first, as standard principal component analysis would do: it would move the zero and fill the zeros of a sparse matrix with non-zero values.
+Fortunatly, the SVD of the previous section does not care what the matrix counts. It looks for the patterns of columns that explain the rows. We can use the same method and retrieve the vectors representing the words in the new coordinate of an arbitrary dimension $d$. 
 
 The row of a word in $\mathbf{E}$ lists its coordinates along the $d$ strongest SVD patterns. Going back, $\mathbf{M}_d = \mathbf{E}\mathbf{V}_d^\top$, so the rows of $\mathbf{M}_d$ are the same points written again in the $|\mathcal{V}|$ coordinates of the context words, and $\mathbf{E}$ keeps only the $d$ numbers that describe them. This is the matrix $\mathbf{E}$ of one of the questions in the Orthogonal Catastrophe, whose rows are the embeddings, except that nobody chose its values. Since $\mathbf{E}\mathbf{E}^\top = \mathbf{M}_d \mathbf{M}_d^\top$, the dot product of two embeddings is the dot product of the corresponding rows of the best rank-$d$ approximation of $\mathbf{M}$, so two words are close when the same $d$ patterns explain their neighbours. In the row $d = 5$ of @tbl-svd, `dawn` and `dusk` have a cosine of 0.997, `king` and `queen` 1.000, and `dawn` is far from `king` (0.090) and from the meaningless `xqzv`. The mechanism is the one we guessed, as `breaks` and `falls` also have a cosine of 0.999. These cosines are close to 1 without being 1. In the first five patterns `dusk` is almost, but not exactly, a multiple of `dawn`, and the same holds for `falls` and `breaks`.
 

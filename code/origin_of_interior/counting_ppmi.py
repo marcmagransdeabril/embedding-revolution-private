@@ -7,7 +7,7 @@ vocab, counts = cooccurrence([line.split() for line in TOY_CORPUS], window=1)
 index = {w: i for i, w in enumerate(vocab)}
 pmi = ppmi(counts)
 
-PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv")]
+PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("the", "jwk"), ("the", "xqzv")]
 reps = {"counts": counts, "PPMI": pmi}
 print(f"{'pair':14s}" + "".join(f"{name:>9s}" for name in reps))
 cos = {}
@@ -40,7 +40,7 @@ for line in TOY_CORPUS:
 assert (right.T + right == counts).all()                 # left + right = the symmetric matrix
 directed = ppmi(np.hstack([right.T, right]))
 print(f"{'pair':16s}{'symmetric':>10s}{'directed':>10s}")
-for a, b in PAIRS + [("breaks", "falls")]:
+for a, b in PAIRS[:4] + [("breaks", "falls")]:
     sym, dire = (cosine(m[index[a]], m[index[b]]) for m in (pmi, directed))
     print(f"{a + '-' + b:16s}{sym:10.2f}{dire:10.2f}")
     # The direction moves no cosine by more than 0.05, and does not bring dawn and dusk together.
