@@ -30,3 +30,19 @@ assert cos["dawn", "king"][0] > cos["dawn", "dusk"][0]
 assert cos["dawn", "king"][1] < 0.1
 # ... but now dawn and dusk, which never stand next to the same informative word, look unrelated.
 assert cos["dawn", "dusk"][1] < 0.1
+
+# Direction: count the left and right neighbours separately (row of 2|V| entries) and compare the cosines.
+right = np.zeros_like(counts)
+for line in TOY_CORPUS:
+    s = line.split()
+    for a, b in zip(s, s[1:]):
+        right[index[a], index[b]] += 1
+assert (right.T + right == counts).all()                 # left + right = the symmetric matrix
+directed = ppmi(np.hstack([right.T, right]))
+print(f"{'pair':16s}{'symmetric':>10s}{'directed':>10s}")
+for a, b in PAIRS + [("breaks", "falls")]:
+    sym, dire = (cosine(m[index[a]], m[index[b]]) for m in (pmi, directed))
+    print(f"{a + '-' + b:16s}{sym:10.2f}{dire:10.2f}")
+    # The direction moves no cosine by more than 0.05, and does not bring dawn and dusk together.
+    assert abs(sym - dire) < 0.05
+assert cosine(directed[index["dawn"]], directed[index["dusk"]]) < 0.1
