@@ -17,7 +17,6 @@ EXPECTED = {
     "counts": [0.00, 0.00, 0.00, 0.00, 0.00, 0.53, 0.25],
     1: [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00],
     2: [1.00, 1.00, 0.95, -0.14, 1.00, 0.92, 0.27],
-    3: [0.98, 1.00, -0.08, -0.01, 0.98, 0.64, 0.25],
     4: [0.23, 0.91, 0.00, 0.00, 0.23, 0.55, 0.25],
     8: [0.00, 0.00, 0.00, 0.00, 0.00, 0.53, 0.25],
     13: [0.00, 0.00, 0.00, 0.00, 0.00, 0.53, 0.25],
@@ -27,7 +26,7 @@ u, s, _ = np.linalg.svd(x, full_matrices=False)
 print("rank of the matrix of counts:", int((s > 1e-9).sum()), " singular values:", np.round(s[:9], 2))
 print(f"{'':8s}" + "".join(f"{a + '-' + b:>14s}" for a, b in PAIRS))
 rows = {"counts": [cosine(x[index[a]], x[index[b]]) for a, b in PAIRS]}
-for d in (1, 2, 3, 4, 8, 13):
+for d in (1, 2, 4, 8, 13):
     e = u[:, :d] * s[:d]
     rows[d] = [cosine(e[index[a]], e[index[b]]) for a, b in PAIRS]
 for name, row in rows.items():

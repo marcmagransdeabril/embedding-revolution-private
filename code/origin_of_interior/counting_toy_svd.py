@@ -7,20 +7,19 @@ vocab, counts = cooccurrence([line.split() for line in TOY_CORPUS], window=1)
 index = {w: i for i, w in enumerate(vocab)}
 pmi = ppmi(counts)
 
-PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls")]
-DIMS = [2, 4, 5, 6, 8, 12]
+PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls"), ("the", "dawn"), ("the", "xqzv")]
+DIMS = [1, 2, 4, 8, 13]
 # Rows of tbl-svd (PPMI, then SVD with each d), in the order of PAIRS.
 TBL_SVD = {
-    "PPMI": [0.041, 0.980, 0.045, 0.000, 0.331],
-    2: [0.999, 1.000, 0.585, 0.000, 1.000],
-    4: [0.997, 1.000, 0.090, 0.000, 0.999],
-    5: [0.997, 1.000, 0.090, 0.000, 0.999],
-    6: [0.478, 1.000, 0.094, 0.000, 0.681],
-    8: [0.041, 1.000, 0.034, 0.000, 0.326],
-    12: [0.041, 0.980, 0.045, 0.000, 0.331],
+    "PPMI": [0.041, 0.980, 0.045, 0.000, 0.331, 0.000, 0.000],
+    1: [1.000, 1.000, 1.000, 0.000, 1.000, 1.000, 0.000],
+    2: [0.999, 1.000, 0.585, 0.000, 1.000, -0.015, 0.000],
+    4: [0.997, 1.000, 0.090, 0.000, 0.999, -0.034, 0.000],
+    8: [0.041, 1.000, 0.034, 0.000, 0.326, 0.034, 0.000],
+    13: [0.041, 0.980, 0.045, 0.000, 0.331, 0.000, 0.000],
 }
 
-# tbl-svd: cosine of five pairs for the PPMI matrix and for the embeddings with increasing d.
+# tbl-svd: cosine of seven pairs for the PPMI matrix and for the embeddings with increasing d.
 print(f"{'':10s}" + "".join(f"{a + '-' + b:>14s}" for a, b in PAIRS))
 rows = {"PPMI": [cosine(pmi[index[a]], pmi[index[b]]) for a, b in PAIRS]}
 for d in DIMS:
@@ -33,12 +32,12 @@ for name, row in rows.items():
     assert np.allclose(row, TBL_SVD[name], atol=0.00051), (name, row)
 
 # `breaks` and `falls` share only the neighbour `over`: similar in the embeddings, not in the PPMI matrix.
-assert rows["PPMI"][4] < 0.4 and rows[5][4] > 0.99
+assert rows["PPMI"][4] < 0.4 and rows[4][4] > 0.99
 
-# tbl-patterns: coordinates of eleven words along the first seven patterns (columns of U Sigma), and singular values.
+# tbl-patterns: coordinates of twelve words along the first seven patterns (columns of U Sigma), and singular values.
 u, s, _ = np.linalg.svd(pmi)
 coords = u * s
-WORDS = ["dawn", "dusk", "breaks", "falls", "over", "king", "queen", "wears", "rules", "xqzv", "jwk"]
+WORDS = ["dawn", "dusk", "breaks", "falls", "over", "king", "queen", "wears", "rules", "the", "xqzv", "jwk"]
 print("\nword      " + "".join(f"{k:>7d}" for k in range(1, 8)))
 for w in WORDS:
     print(f"{w:10s}" + "".join(f"{c:7.2f}" for c in coords[index[w], :7]))
@@ -53,5 +52,8 @@ for k in (5, 6):  # dawn and dusk lean in opposite ways on the sixth and seventh
     assert coords[index["breaks"], k] * coords[index["falls"], k] < 0
 assert np.allclose(coords[index["xqzv"], :4], 0, atol=1e-8) and abs(abs(coords[index["xqzv"], 4]) - 2.59) < 0.005
 
+# `the` (signs as in the table, where columns 3, 6 and 7 are reversed with respect to numpy): small on the sky/court patterns.
+assert np.allclose(np.abs(coords[index["the"], :7]), [2.34, 1.55, 0.11, 0, 0, 1.34, 0.26], atol=0.005)
+
 # Why d is a dial: too few dimensions merge unrelated words (dawn with king), too many keep every distinction (dawn from dusk).
-assert rows[2][2] > 0.5 > rows[5][2] + 0.4 and rows[5][0] > 0.99 and rows[8][0] < 0.1
+assert rows[2][2] > 0.5 > rows[4][2] + 0.4 and rows[4][0] > 0.99 and rows[8][0] < 0.1
