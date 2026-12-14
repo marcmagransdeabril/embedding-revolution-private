@@ -171,7 +171,9 @@ $$
 \mathrm{PMI}(w,c) = -\log_2 P(w) - \log_2 P(c) + \log_2 P(w,c) = \log_2 \frac{P(w,c)}{P(w)\,P(c)}.
 $$
 
-It is zero if the pair appears exactly as often as independent words would produce it, positive if the words attract each other, and negative if they avoid each other. In the toy corpus, `dawn` and `breaks` have surprisals of 4.17 bits each, 8.34 bits in total, but the pair has only 5.17 bits: 3.17 bits less. `dawn` and `the` have 4.17 and 1.71 bits, 5.88 bits in total, and the pair the same 5.17 bits: 0.71 bits less. Averaged over all the pairs, weighted by $P(w,c)$, this difference is Shannon's *mutual information* between a word and its neighbour, $I(W;W') = H(W) + H(W') - H(W,W')$, which is zero exactly when the entropies add, that is, when neighbours are independent of words. We need only the value for a single pair, which Church and Hanks used to find word associations for lexicography [@church1990word].
+PMI is zero if the pair appears exactly as often as independent words would produce it, positive if the words attract each other, and negative if they avoid each other. In the toy corpus, `dawn` and `breaks` have individual surprisals of 4.17 bits each, 8.34 bits in total, but the pair has only 5.17 bits, 3.17 bits less. `dawn` and `the` have 4.17 and 1.71 bits, respectively, 5.88 bits in total, but the pair has the same 5.17 bits, 0.71 bits less. 
+
+Averaged over all the pairs, weighted by $P(w,c)$, this difference is Shannon's *mutual information* between a word and its neighbour, $I(W;W') = H(W) + H(W') - H(W,W')$, which is zero when the individual entropies are equal to the entropy of the combined words (i.e., when they are independent).
 
 The true probabilities are unknown, but we can estimate them by the relative frequencies in the corpus. Let $|\mathcal{D}| = \sum_{w,c} C_{wc}$ be the total number of pairs. The estimates are
 
@@ -179,7 +181,7 @@ $$
 \hat{P}(w,c) = \frac{C_{wc}}{|\mathcal{D}|}, \qquad \hat{P}(w) = \frac{\sum_c C_{wc}}{|\mathcal{D}|}, \qquad \hat{P}(c) = \frac{\sum_w C_{wc}}{|\mathcal{D}|},
 $$
 
-where the marginals are the sums of the rows and the columns of the matrix, divided by $|\mathcal{D}|$. From here on, $\mathrm{PMI}(w,c)$ means the value obtained by plugging these estimates into the formula. The estimates are reliable for frequent pairs and noisy for rare ones, which matters below.
+From here on, $\mathrm{PMI}(w,c)$ means the value obtained by plugging these estimates into the formula. The estimates are reliable for frequent pairs and noisy for rare ones, which matters below.
 
 In the toy corpus `dawn` stands next to `breaks` nine times more often than chance, $\mathrm{PMI} = \log_2 9 = 3.17$ bits, but next to `the` only 1.64 times more often, 0.71 bits. A pair that never occurs has $\mathrm{PMI} = -\infty$, and a negative value estimated from a handful of counts is hardly more reliable, so the usual remedy is to keep only the positive evidence, the *positive PMI* (PPMI), $\mathrm{PPMI}(w,c) = \max(0, \mathrm{PMI}(w,c))$.
 
@@ -192,19 +194,22 @@ In the toy corpus `dawn` stands next to `breaks` nine times more often than chan
 
 : Cosine similarity of four pairs of words in the toy corpus, for raw counts and for PPMI. {#tbl-counting}
 
-The second column of @tbl-counting shows the effect. The pull of `the` is gone, and `dawn` is no longer close to `king` (0.05). But `dawn` and `dusk` have also drifted apart (0.04), because they never stand next to the same informative word, with one followed by `breaks` and the other by `falls`. We have reweighted the counts and kept the coordinates of the one-hot vectors, rows that are long and sparse, and nearly orthogonal. Yet `dawn` and `dusk` should be alike, since both appear in the same kind of sentence. What can we do to fix this?
-The PPMI matrix keeps `dawn` and `dusk` apart because one is followed by `breaks` and the other by `falls`. @tbl-cooc-over shows the rows of that matrix for these two words and for `breaks` and `falls`, restricted to the six columns where any of them is non-zero:
+As seen in @tbl-counting, PPMI reduces the influence of frequent words like `the`, but it still cannot capture the similarity between words like `dawn` and `dusk` that do not share the same informative context words.
 
-| | `the` | `breaks` | `falls` | `dawn` | `dusk` | `over` |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 |
-| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 |
-| `breaks` | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
-| `falls` | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
 
-: Rows of the PPMI matrix $\mathbf{M}$ for `dawn`, `dusk`, `breaks` and `falls`, in bits. Zeros are pairs that never occur. {#tbl-cooc-over}
+| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` | `dawn` | `dusk` | `over` |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `king` | 0.71 | 0 | 0 | 2.17 | 2.58 | 0 | 0 | 0 | 0 |
+| `queen` | 0.71 | 0 | 0 | 2.75 | 2.17 | 0 | 0 | 0 | 0 |
+| `xqzv` | 0 | 0 | 0 | 0 | 0 | 3.27 | 0 | 0 | 0 |
+| `breaks` | 0 | 0 | 0 | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
+| `falls` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
 
-The rows of `dawn` and `dusk` share only `the`, which has a small value, and they are kept apart by two columns: `dawn` stands next to `breaks` and `dusk` next to `falls`. But those two columns are not completely unrelated. The rows of `breaks` and `falls` are different, because one word stands next to `dawn` and the other next to `dusk`, but both stand next to `over` (e.g., `the dawn breaks over the hills` and `the dusk falls over the hills`), so they play the same role, and their cosine is 0.331. If `breaks` and `falls` counted as the same coordinate, `dawn` and `dusk` would be alike. But whether they are alike depends on whether `breaks` and `falls` are, and the reverse.
+: Rows of the PPMI matrix $\mathbf{M}$ for the five words of @tbl-cooc and for `breaks` and `falls`, in bits. Zeros are pairs that never occur, or that have a negative PMI. The cosines of the PPMI column of @tbl-counting follow from these rows. {#tbl-cooc-over}
+
+Here we have two solutions to the problem. One is to enlarge the context window and try to capture more co-occurrences, the other is reuse of the insigt of the previous section and look for patterns in the matrix that explain the rows, which is exactly what the SVD does.
 
 We have already met a method that finds this. The SVD of the previous section does not care what the matrix counts: it looks for the patterns of columns that explain the rows. Here the columns are the context words, and the patterns are combinations of context words in which `breaks` and `falls` count as the same thing, because both stand next to `over`. Factor the PPMI matrix as $\mathbf{M} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^\top$, with the same four properties as before (the patterns are ordered by importance, the solutions are nested, the squares $\sigma_k^2$ say how much each keeps, and the error of keeping $d$ is $\sum_{i>d}\sigma_i^2$), and keep the first $d$ patterns. As above, the coordinates of the words along them are the rows of $\mathbf{E} = \mathbf{M}\mathbf{V}_d = \mathbf{U}_d \mathbf{\Sigma}_d \in \mathbb{R}^{|\mathcal{V}| \times d}$, the embeddings, and $\mathbf{M}_d = \mathbf{U}_d \mathbf{\Sigma}_d \mathbf{V}_d^\top$ is the best rank-$d$ approximation of $\mathbf{M}$. The only new point is that zero already means something in $\mathbf{M}$, no association, and for that reason we do not centre the columns first, as standard principal component analysis would do: it would move the zero and fill the zeros of a sparse matrix with non-zero values.
 
