@@ -24,6 +24,13 @@ PDFs that could not be found as open copies. Save each one in `references/` as `
 | Husserl, Edmund | 1900–1901 | Logische Untersuchungen | not yet in the bib | |
 | Hume, David | 1739 | A Treatise of Human Nature | not yet in the bib | Only the Enquiry (1748) is held |
 | Hobbes, Thomas | 1651 | Leviathan | not yet in the bib | Public domain; copies exist on Archive.org but were not fetched |
+| Rissanen, Jorma | 1978 | Modeling by shortest data description (Automatica 14) | not yet in the bib | Named from memory in `last_scientist`; to verify |
+| Grünwald, Peter D. | 2007 | The Minimum Description Length Principle | not yet in the bib | Named from memory in `last_scientist`; to verify |
+| Solomonoff, Ray J. | 1964 | A formal theory of inductive inference (Information and Control 7) | not yet in the bib | Named from memory in `last_scientist`; to verify |
+| Sperber, Dan and Wilson, Deirdre | 1986 | Relevance: Communication and Cognition | not yet in the bib | Relevance as effect over effort; named from memory in `last_scientist` |
+| Grice, H. P. | 1975 | Logic and Conversation | not yet in the bib | The maxims of quantity and manner; `grice1957meaning` is a different paper |
+| Mach, Ernst | 1883 | Die Mechanik in ihrer Entwickelung (economy of thought) | not yet in the bib | Named from memory in `last_scientist` |
+| Zipf, George K. | 1949 | Human Behavior and the Principle of Least Effort | not yet in the bib | Named from memory in `last_scientist` |
 
 ## Other bib entries without a PDF
 

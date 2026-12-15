@@ -1,0 +1,77 @@
+---
+status: idea
+---
+
+# The Last Scientist {#sec-ch-last-scientist}
+
+<!-- Task 6 template -->
+*Part III, a speculative test: there is no judge, and a failure is not informative.* This chapter follows @sec-ch-alien-technology. **Question: can the cost of a model and the worth of its answers be counted in the same unit?**
+
+<!-- OPEN (author, 2026-12-15): a stub. The idea is not formalized and nothing here is run. The premise of the last scientist (below) was proposed by the assistant and is to be confirmed or replaced by the author, and so is the third concept that the author mentioned and did not name. -->
+
+*Data, models and loss.* Data: the toy corpus of @sec-ch-origin-of-interior first, a real book later. There is no model of its own; the chapter compares models that the book already uses (the table of counts and the NNLM of @sec-origin-neural) by a criterion that none of their losses states. The models are in @sec-ch-zoo-of-models; the loss of each is stated there once.
+
+| Model | Zoo | Role in this chapter |
+|:--|:--|:--|
+| description-length accounting | none (a testbed) | not a method |
+
+<!-- Task 6 template -->
+
+## The Last Scientist {#sec-test-last-scientist .idea}
+*An agent with no successors and nobody to check it: what must it keep, and what must it say?*
+
+The premise, to be confirmed. The last scientist has no one after it to rebuild what it knows, so its knowledge must be carried in the shortest form that still answers questions, and each answer it gives must be worth the effort of reading it, since nobody will correct it afterwards. Both limits are a price: one on the model that holds what it knows, the other on what it says. It is the fifth thought experiment of the book, and the first about a cost: the librarian, the exam, the translator and the alien box ask whether meaning can be found, and this one asks what it is worth.
+
+Rungs (first draft):
+
+0. The toy corpus, with the table of counts and the NNLM of @sec-origin-neural: both reach the entropy floor of the corpus, with 442 and 340 numbers to describe. Which is the shorter description of the same text, once the numbers of the model are counted with those of the data?
+1. The same comparison with the cost of the model measured by an incremental code, as in the first reference below, on a small book.
+2. A comparison of answers by what they save the reader, which needs a reader and a task and is the part that is not formalized.
+
+Expected reach: this chapter reaches 0, as a toy and flagged as a smoke test.
+
+## Description Length Instead of Perplexity {#sec-last-mdl .idea}
+<!-- OPEN (author, 2026-12-15): idea, not run. Rissanen (1978), Grünwald (2007) and Solomonoff (1964) are named from memory and are not in the bib; the two cited papers had their abstracts read on 2026-12-15, not the full papers. -->
+*What if a model were chosen by the length of its description of the data, model included, and not by its perplexity?*
+
+The loss that every model of the book minimizes is a mean surprisal per word, which is the second half of a two-part code: the bits needed to write the data once the model is known. It leaves out the first half, the bits needed to write the model. The table of counts reaches the floor of a corpus by storing every context it has seen, and a model that is as large as its data compresses nothing, however low its loss. The principle that counts both parts is minimum description length, and Kolmogorov's definition of information as the length of the shortest program is its ideal form [@kolmogorov1965three]. A trained network does not have to be written down to be counted: coding the data in order, each part with the model learned from the earlier ones, gives a length that includes the cost of the model, and it is surprisingly small for deep networks [@blier2018description]. Prediction and compression are the same operation seen from two sides, so a language model is a compressor whose size must be counted to compare it with another [@deletang2023language].
+
+Two cautions. A per-word loss is comparable only between models that cut the text into the same words, and a bits-per-byte figure removes that dependence and not the dependence on the size of the model. A held-out test stops a model that stores its training text, but not one that stores a text that includes the test; with a store as large as the web, predicting and retrieving cannot be told apart by loss alone (@sec-ch-memory-retrieval).
+
+## An Output That Pays for Itself {#sec-last-relevance .idea}
+<!-- OPEN (author, 2026-12-15): idea, to be formalized. Sperber and Wilson (1986), Grice (1975), Mach and Zipf (1949) are named from memory and are not in the bib. -->
+*What if an answer were judged by the effect it has on the reader, per unit of effort that it takes to read?*
+
+Relevance theory defines the relevance of an utterance as its cognitive effects divided by the effort of processing it. Grice's maxims of quantity and manner say the same in rules: say as much as is needed and no more, and be brief. Mach called a law an economy of thought. None of them is a training objective, and the models of the book are trained to be probable, not to be useful. A first sketch, not a definition: an output $o$ pays for itself for a reader with context $c$ and a task if
+
+$$
+L(\text{task} \mid c) - L(\text{task} \mid c, o) > L(o),
+$$
+
+that is, if it shortens the reader's own description of the task by more than it costs to say. It needs a reader and a task, and defining those two is the open part.
+
+## What Joins the Two {#sec-last-unifier .idea}
+<!-- OPEN (author, 2026-12-15): the author wrote that it is unclear what concept unifies both. A candidate, not a claim. -->
+*Is there one quantity of which description length and relevance are two cases?*
+
+The information bottleneck is one candidate: it looks for a short code of a signal that keeps the most information about a target, one objective with a cost on the code and a gain on the relevance [@tishby1999information]. Read this way, the description length of a model is the cost term and the relevance of an answer is the gain term, and the last scientist trades one for the other. Whether the trade is one objective or two that only look alike is the question of the chapter.
+
+## Candidate Sections {#sec-last-scientist-candidates}
+
+Experiments that could go in this chapter, not run:
+
+- The table of counts and the NNLM of the toy corpus, compared by total description length.
+- The incremental code of a small model trained on a book.
+- A reader and a task for which the saving of an answer can be counted.
+
+## Question and Answer {#sec-last-scientist-answer}
+
+*Question:* can the cost of a model and the worth of its answers be counted in the same unit?
+
+*Answer:* to be written when the chapter is answered.
+
+*Next:* what do current spaces represent, and what is missing (the Epilogue)?
+
+## Exercises {#sec-last-scientist-exercises}
+
+At most ten: six or seven to think over or look up, two or three to reproduce a result or a figure. To be written with the chapter.

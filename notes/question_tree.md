@@ -10,7 +10,7 @@ Order of the book: symbols and one space or many (no Part), Part I, Part II, Par
 |---|---|---|
 | I | The Ultimate Librarian | can a computer store and search knowledge by meaning? |
 | II | The Last Exam | can a representation be read critically: scale, context, truth, structure and generation? |
-| III | The Universal Translator and Borg Cube Research Program | the universal translator and the Borg Cube: no judge exists, and a failure is not informative |
+| III | The Universal Translator and Borg Cube Research Program | the universal translator, the Borg Cube and the last scientist: no judge exists, and a failure is not informative |
 
 ## Chapters
 
@@ -32,6 +32,7 @@ Order of the book: symbols and one space or many (no Part), Part I, Part II, Par
 | II | meaning_as_generation | can a space be written to as well as read? | autoencoder:sec-zoo-autoencoder, VAE:sec-zoo-vae | the generation stub; path (straight line, decoder geometry) |
 | III | universal_translator | can two systems of communication be aligned from relations alone? | SGNS:sec-zoo-sgns | the ladder of alignments, the platonic-space idea and the FieldSHIFT idea of the former arrangement chapter; the state of the art without parallel data, from the literature |
 | III | alien_technology | can an unknown system's function be recovered from its behaviour? | Ashby oscillators:testbed | `notes/function_of_physical_systems.md` and the alien section of the tests chapter |
+| III | last_scientist | can the cost of a model and the worth of its answers be counted in the same unit? | description-length accounting:testbed | `notes/ideas.qmd` (idea 21) and the origin chapter's NNLM section |
 
 ## Chapters outside the Parts
 

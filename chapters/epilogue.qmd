@@ -7,7 +7,7 @@ The chapters before this one ask how far a vector with a distance can carry each
 
 ## The Question {#sec-epilogue-question .idea}
 
-*Question: what do current spaces represent, and what is missing?* The chapters answered one question each. This section will collect the answers by the four thought experiments (the Ultimate Librarian of Part I, the Last Exam of Part II, the universal translator and the Borg Cube Research Program of Part III), in the scorecard below, and ask what none of them could reach. No test has a verdict yet; the verdicts are dated when they come (@sec-symbols-no-inside).
+*Question: what do current spaces represent, and what is missing?* The chapters answered one question each. This section will collect the answers by the five thought experiments (the Ultimate Librarian of Part I, the Last Exam of Part II, the universal translator, the Borg Cube Research Program and the last scientist of Part III), in the scorecard below, and ask what none of them could reach. No test has a verdict yet; the verdicts are dated when they come (@sec-symbols-no-inside).
 
 | Test | Where it is asked | Verdict | Date, model |
 |:--|:--|:--|:--|
@@ -15,6 +15,7 @@ The chapters before this one ask how far a vector with a distance can carry each
 | Last Exam | @sec-ch-meaning-across-scales to @sec-ch-meaning-as-generation | untested | |
 | Universal translator | @sec-ch-universal-translator | untested | |
 | Alien technology | @sec-ch-alien-technology | untested | |
+| Last scientist | @sec-ch-last-scientist | untested | |
 The table has no total, because a profile across tests is not an average. The number that matters for a verdict is the literature number for the same approach; ours is a smoke test, run on a laptop, which can fail and cannot rank methods at scale. The probe and the literature row are fixed before a chapter is written, failures are recorded, and the sceptics are part of the row, with their sources (the per-chapter scorecard of the old chapter of tests is in the snapshot `embedding-technologies-stubs-v2/tests_of_meaning.qmd`).
 
 <!-- OPEN (author, 2026-11-28): the two chapters of Part III, the universal translator and alien technology, may make this Epilogue unnecessary. Consolidated for now into this question, the four-test table above and the idea boxes below; decide after the chapters are written whether it stays, shrinks to the table, or goes. -->

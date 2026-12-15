@@ -37,6 +37,7 @@ book:
     chapters:
     - chapters/universal_translator.qmd
     - chapters/alien_technology.qmd
+    - chapters/last_scientist.qmd
   - chapters/epilogue.qmd
   appendices:
   - chapters/zoo_of_models.qmd
