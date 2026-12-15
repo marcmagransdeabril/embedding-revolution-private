@@ -144,7 +144,7 @@ With the one exception of `the`, it seems we have captured some kind of relation
 
 
 
-## Counting Windows: Pointwise Mutual Information and SVD {#sec-origin-ppmi-svd .provisional}
+## Counting Neighbours and Pointwise Mutual Information {#sec-origin-ppmi-svd .provisional}
 
 In this section we further refine the initial idea of the previous section, moving from sentences to smaller contexts and instead of using the counts themselves we use the pointwise mutual information between a word and its neighbour, the surprisal of their co-occurrence relative to chance. While the first step narrows the context from sentences to word windows, the second step adjusts for the overall frequency of each word, giving more weight to informative co-occurrences and less to those of words like `the`.
 
