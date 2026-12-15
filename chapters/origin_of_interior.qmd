@@ -146,7 +146,7 @@ With the one exception of `the`, it seems we have captured some kind of relation
 
 ## Counting Windows: Pointwise Mutual Information and SVD {#sec-origin-ppmi-svd .provisional}
 
-In this section we further refine the initial idea of the previous section, moving from sentences to smaller contexts and instead of using the counts themselves we use the pointwise mutual information between a word and its neighbour, the surprisal of their co-occurrence relative to chance. While the first step narrows the context from sentences to word windows, the second step adjusts for the overall frequency of each word, giving more weight to informative co-occurrences.
+In this section we further refine the initial idea of the previous section, moving from sentences to smaller contexts and instead of using the counts themselves we use the pointwise mutual information between a word and its neighbour, the surprisal of their co-occurrence relative to chance. While the first step narrows the context from sentences to word windows, the second step adjusts for the overall frequency of each word, giving more weight to informative co-occurrences and less to those of words like `the`.
 
 Let $C_{wc}$ be the number of times the word $c$ appears immediately before or immediately after the word $w$, counting both sides together. Since the window is symmetric, `the dawn` and `dawn the` add the same count, so the matrix ignores order and is symmetric too, $C_{wc} = C_{cw}$. In a real language the left and right neighbours play different roles (an article comes before its noun, a verb after its subject), so merging them loses the direction. That matters for syntax, but it is less of a concern for similarity, which is what we are after, and exercise 1 checks it on the toy corpus. 
 
@@ -198,7 +198,7 @@ Comparing the cosine similarities of counts and PPMI in @tbl-counting shows that
 
 : Cosine similarity of six pairs of words in the toy corpus, for raw counts and for PPMI. {#tbl-counting}
 
-How can we uncover the similarity between words like `dawn` and `dusk` that do not share the same informative context words? Here we have two solutions to the problem. One is to enlarge the context window and try to capture more co-occurrences, but in the process we will dilute the information per word.  The other is reuse of the insight of the previous section and look for patterns in the matrix that explain the rows, which is exactly what the SVD does.
+How can we uncover the similarity between words like `dawn` and `dusk` that do not share the same informative context words? There are two ways out. One is to enlarge the context window and try to capture more co-occurrences, but in the process we will dilute the information per word.  The other is reuse of the insight of the previous section and look for patterns in the matrix that explain the rows, which is exactly what the SVD does.
 
 Fortunately, the SVD of the previous section does not care what the matrix counts. It looks for the patterns of columns that explain the rows. We can use the same method and retrieve the vectors representing the words in the new coordinate of an arbitrary dimension $d$. 
 
