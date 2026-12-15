@@ -1,0 +1,344 @@
+# Index terms of the whole book (see .github/skills/index-terms/SKILL.md). `auto: true` = added by --auto, not yet reviewed.
+accepted:
+  affine:
+    variants: [affine]
+  affine map:
+    variants: [affine map]
+  anisotropy:
+    variants: [anisotropy]
+    scope: section
+  antisymmetric:
+    variants: [antisymmetric]
+  antonym:
+    variants: [antonym, antonyms]
+    scope: section
+  autoencoder:
+    variants: [autoencoder, autoencoders]
+    scope: section
+  automatic differentiation:
+    variants: [automatic differentiation]
+  behavioural embedding:
+    variants: [behavioural embedding]
+  Belnap:
+    variants: [belnap]
+  bootstrap:
+    variants: [bootstrap, bootstrapping]
+    scope: section
+  CBOW:
+    variants: [CBOW]
+  circular convolution:
+    variants: [circular convolution]
+  co-hyponym:
+    variants: [co-hyponym, co-hyponyms]
+    scope: section
+  code2vec:
+    variants: [code2vec]
+  Collobert:
+    variants: [collobert]
+  composition:
+    variants: [compositional, composition, compositionality]
+  connectionist:
+    variants: [connectionist]
+  contextual vectors:
+    variants: [contextual vectors]
+  contrapositive:
+    variants: [contrapositive, contrapositives]
+  convex:
+    variants: [convex, convexity]
+    scope: section
+  cosine:
+    variants: [cosine, cosines]
+    scope: section
+  cosine similarity:
+    variants: [cosine similarity]
+  cspmi:
+    variants: [cspmi]
+  decode:
+    variants: [decoder, decoded, decode, decoding, decodes, decoders]
+    scope: section
+  decoder:
+    variants: [decoder, decoded, decoding, decodes]
+    scope: section
+  diagnosticity:
+    variants: [diagnosticity]
+  distributed:
+    variants: [distribution, distributional, distributed, distributions]
+    scope: section
+  distribution:
+    variants: [distributional, distribution, distributions, distributionally]
+  Drozd:
+    variants: [drozd]
+  embed:
+    variants: [embeds, embed]
+  embedded:
+    variants: [embeddings, embedding, embedded]
+    scope: section
+  embedding:
+    variants: [embedding, embeddings]
+    scope: section
+  encyclopedic:
+    variants: [encyclopedic]
+    scope: section
+  entailed:
+    variants: [entailed, entailment]
+  entails:
+    variants: [entailment, entails]
+  entropy:
+    variants: [entropy, entropies]
+    scope: section
+  enwik9:
+    variants: [enwik9]
+  equivariant:
+    variants: [equivariance, equivariant, equivariances]
+  Ethayarajh:
+    variants: [ethayarajh]
+  Euclidean distance:
+    variants: [euclidean distance]
+  factorise:
+    variants: [factorisation, factorised, factorise]
+  factorised:
+    variants: [factorisation, factorised]
+  Faruqui:
+    variants: [faruqui]
+  fastText:
+    variants: [fasttext]
+  fil9:
+    variants: [fil9]
+  finite automaton:
+    variants: [finite automaton]
+  Frege:
+    variants: [frege]
+  Gaussian:
+    variants: [gaussian, gaussians]
+    scope: section
+  generative grammar:
+    variants: [generative grammar]
+  geodesic:
+    variants: [geodesic, geodesics]
+    scope: section
+  graded membership:
+    variants: [graded membership]
+  gradient descent:
+    variants: [gradient descent]
+  Gärdenfors:
+    variants: [gärdenfors]
+  homonymy:
+    variants: [homonymy]
+  Hospedales:
+    variants: [hospedales]
+  hub:
+    variants: [hubness, hub, hubs]
+  hubness:
+    variants: [hubness]
+  hyperbolic space:
+    variants: [hyperbolic space]
+  hyperdimensional:
+    variants: [hyperdimensional]
+  hypernym:
+    variants: [hypernym, hypernyms]
+    scope: section
+  hypernymy:
+    variants: [hypernymy]
+  hyperparameter:
+    variants: [hyperparameters, hyperparameter]
+  hypervector:
+    variants: [hypervectors, hypervector]
+  indeterminacy:
+    variants: [indeterminacy]
+  infonce:
+    variants: [infonce]
+  insertion sort:
+    variants: [insertion sort]
+  interpolants:
+    variants: [interpolation, interpolating, interpolants]
+    scope: section
+  intrinsic dimension:
+    variants: [intrinsic dimension]
+  invariant:
+    variants: [invariance, invariant, invariances]
+    scope: section
+  invertible:
+    variants: [invertible]
+  isometry:
+    variants: [isometry, isometries]
+  Kripke:
+    variants: [kripke]
+  latent:
+    variants: [latent, latents]
+  latent semantic:
+    variants: [latent semantic]
+  latent space:
+    variants: [latent space]
+    scope: section
+  Linzen:
+    variants: [linzen]
+  Marjieh:
+    variants: [marjieh]
+  meronym:
+    variants: [meronym, meronyms]
+  Mikolov:
+    variants: [mikolov]
+  modality gap:
+    variants: [modality gap]
+    scope: section
+  model2vec:
+    variants: [model2vec]
+  multimodal:
+    variants: [multimodal]
+    scope: section
+  nearness:
+    variants: [nearness]
+    scope: section
+  NNLM:
+    variants: [NNLM]
+  one-hot vectors:
+    variants: [one-hot vectors]
+    scope: section
+  orthogonal:
+    variants: [orthogonal, orthogonality]
+  orthogonal catastrophe:
+    variants: [orthogonal catastrophe]
+  orthogonal Procrustes:
+    variants: [orthogonal procrustes]
+  overcomplete:
+    variants: [overcomplete]
+  partial pooling:
+    variants: [partial pooling]
+  PMI:
+    variants: [PMI]
+    scope: section
+  Poincaré:
+    variants: [poincaré]
+  pointwise mutual information:
+    variants: [pointwise mutual information]
+  polysemous:
+    variants: [polysemous]
+  pooled:
+    variants: [pooling, pooled, poolings]
+  PPMI:
+    variants: [PPMI]
+  PPMI-SVD:
+    variants: [PPMI-SVD]
+    scope: section
+  pretrained:
+    variants: [pretrained, pretrainings, pretraining]
+  Procrustes:
+    variants: [procrustes]
+  prototype:
+    variants: [prototype, prototypes, prototypical]
+    scope: section
+  pullback metric:
+    variants: [pullback metric]
+  pushdown:
+    variants: [pushdown]
+  pushdown automaton:
+    variants: [pushdown automaton]
+  Pylyshyn:
+    variants: [pylyshyn]
+  Quine:
+    variants: [quine]
+  random indexing:
+    variants: [random indexing]
+  relational similarity:
+    variants: [relational similarity]
+  reranker:
+    variants: [reranking, reranker]
+  residual stream:
+    variants: [residual stream]
+  retrieval:
+    variants: [retrieval, retrieves]
+  retrieval-augmented generation:
+    variants: [retrieval-augmented generation]
+  Rosch:
+    variants: [rosch]
+  SemEval-2017:
+    variants: [semeval-2017]
+  SGNS:
+    variants: [SGNS]
+    scope: section
+  shifted pmi:
+    variants: [shifted pmi]
+  SimCSE:
+    variants: [simcse]
+  SimLex-999:
+    variants: [simlex-999, simlex]
+  singular value decomposition:
+    variants: [singular value decomposition]
+  SNLI:
+    variants: [SNLI]
+  softmax:
+    variants: [softmax]
+  Spearman:
+    variants: [spearman]
+  Spearman correlation:
+    variants: [spearman correlation]
+  subquestion:
+    variants: [subquestion, subquestions]
+  subspace:
+    variants: [subspace, subspaces]
+    scope: section
+  superposition:
+    variants: [superposition]
+  surprisal:
+    variants: [surprisal, surprisals, surprising]
+    scope: section
+  surprise:
+    variants: [surprisal, surprise, surprisingly]
+    scope: section
+  SVD:
+    variants: [SVD]
+    scope: section
+  symmetry:
+    variants: [symmetry, symmetries]
+    scope: section
+  systematic:
+    variants: [systematicity, systematic]
+  tensor product:
+    variants: [tensor product]
+  text8:
+    variants: [text8]
+    scope: section
+  Tifrea:
+    variants: [tifrea]
+  token:
+    variants: [token, tokens, tokenization]
+    scope: section
+  Turing machine:
+    variants: [turing machine]
+  Tversky:
+    variants: [tversky]
+    scope: section
+  typical:
+    variants: [typicality, typical]
+    scope: section
+  undecidable:
+    variants: [undecidable, undecidability]
+  uniformity:
+    variants: [uniformity]
+  unigram:
+    variants: [unigram]
+  unigram distribution:
+    variants: [unigram distribution]
+  V-JEPA:
+    variants: [V-JEPA]
+  vec2vec:
+    variants: [vec2vec]
+  verifier:
+    variants: [verifier, verifiers]
+    scope: section
+  Vilnis:
+    variants: [vilnis]
+  Wikipedia:
+    variants: [wikipedia, wikipedias]
+  Winoground:
+    variants: [winoground]
+  word vectors:
+    variants: [word vectors]
+  Word2Gauss:
+    variants: [word2gauss]
+  WordNet:
+    variants: [wordnet]
+    scope: section
+  WordSim-353:
+    variants: [wordsim-353]
+rejected: []

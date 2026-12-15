@@ -16,6 +16,10 @@ pillow==10.4.0
 # ground-truth review: PDF index and page rendering
 pymupdf==1.28.2
 
+# index of terms (.github/skills/index-terms): corpus word frequencies and stemming
+wordfreq==3.1.1
+snowballstemmer==3.0.1
+
 # book build, validators and tests
 PyYAML==6.0.3
 jupyter==1.1.1

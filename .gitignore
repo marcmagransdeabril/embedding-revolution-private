@@ -22,3 +22,8 @@ diagrams/**/*.log
 /index.log
 /index.toc
 code/*/.cache/
+
+# index of terms (makeindex)
+*.idx
+*.ilg
+*.ind

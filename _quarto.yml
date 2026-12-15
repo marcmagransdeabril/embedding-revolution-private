@@ -92,10 +92,13 @@ format:
     citecolor: DarkRed
     include-in-header:
     - styles/oreilly-preamble.tex
+    include-after-body:
+    - styles/index-print.tex
     filters:
     - filters/book-questions.lua
     - filters/book-callouts.lua
     - filters/book-typography.lua
+    - filters/book-index.lua
   epub:
     output-file: The-Embedding-Revolution.epub
     toc: true
