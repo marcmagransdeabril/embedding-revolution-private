@@ -185,19 +185,6 @@ From here on, $\mathrm{PMI}(w,c)$ means the value obtained by plugging these est
 
 In the toy corpus `dawn` stands next to `breaks` nine times more often than chance, $\mathrm{PMI} = \log_2 9 = 3.17$ bits, but next to `the` only 1.64 times more often, 0.71 bits. A pair that never occurs has $\mathrm{PMI} = -\infty$, and a negative value estimated from a handful of counts is hardly more reliable, so the usual remedy is to keep only the positive evidence, the *positive PMI* (PPMI), $\mathrm{PPMI}(w,c) = \max(0, \mathrm{PMI}(w,c))$.
 
-| | `the` | `breaks` | `falls` | `wears` | `rules` | `jwk` | `xqzv` | `dawn` | `dusk` | `over` |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `dawn` | 0.71 | 3.17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `dusk` | 0.71 | 0 | 3.75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `king` | 0.71 | 0 | 0 | 2.17 | 2.58 | 0 | 0 | 0 | 0 | 0 |
-| `queen` | 0.71 | 0 | 0 | 2.75 | 2.17 | 0 | 0 | 0 | 0 | 0 |
-| `jwk` | 0 | 0 | 0 | 0 | 0 | 1.75 | 3.27 | 0 | 0 | 0 |
-| `xqzv` | 0 | 0 | 0 | 0 | 0 | 3.27 | 0 | 0 | 0 | 0 |
-| `breaks` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.17 | 0 | 2.43 |
-| `falls` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3.75 | 2.43 |
-
-: Rows of the PPMI matrix $\mathbf{M}$ for the six words of @tbl-cooc and for `breaks` and `falls`, in bits. Zeros are pairs that never occur, or that have a negative PMI. {#tbl-cooc-over}
-
 Comparing the cosine similarities of counts and PPMI in @tbl-counting shows that PPMI reduces the influence of frequent words like `the`, but it still cannot capture the similarity between words like `dawn` and `dusk` that do not share the same informative context words.
 
 | Pair | Counts | PPMI |
@@ -311,7 +298,7 @@ Two well-known models reach similar results with the same kind of matrix by othe
         return out
     ```
 
-    Dividing $\hat{P}(w,c) = C_{wc}/|\mathcal{D}|$ by $\hat{P}(w)$ cancels $|\mathcal{D}|$, so the chain needs only the row of the current word. With the symmetric counts, a run starting at `the` gives "the door it was attending of their sight of score the sir dear my comparative height comparative their indulged and it pleased with me showed me but bingley when she", and with the directed counts "the beautiful grounds of lamentations resounding perpetually talked to mr collins begins to know no opinion i am the old friends this she will carry everything worse timed there is". Neither is a meaningful sentence, but the second has stretches of plausible English ("talked to mr collins", "i am the old friends"), while the first has hardly any ("of score the sir", "comparative height comparative"). The reason is that the symmetric chain can step backwards as well as forwards. Over 2,000 generated words, only 63% of the pairs of consecutive words stand in that order in the book, against 100% for the directed chain, which can only follow transitions that occur. A symmetric matrix cannot tell "the king" from "king the", so it keeps which words are neighbours and loses the direction in which they are. That is enough to compare the contexts of words, which is why it works for embeddings, and not enough to produce sentences.
+    Dividing $\hat{P}(w,c) = C_{wc}/|\mathcal{D}|$ by $\hat{P}(w)$ cancels $|\mathcal{D}|$, so the chain needs only the row of the current word. With the symmetric counts, a run starting at `the` gives "the door it was attending of their sight of score the sir dear my comparative height comparative their indulged and it pleased with me showed me but bingley when she", and with the directed counts "the beautiful grounds of lamentations resounding perpetually talked to mr collins begins to know no opinion i am the old friends this she will carry everything worse timed there is". Neither is a meaningful sentence, but the second has stretches of plausible English ("talked to mr collins", "i am the old friends"), while the first has hardly any ("of score the sir", "comparative height comparative"). The reason is that the symmetric chain can step backwards as well as forwards. Over 2,000 generated words, only around 63% of the pairs of consecutive words stand in that order in the book, against 100% for the directed chain, which can only follow transitions that occur. A symmetric matrix cannot tell "the king" from "king the", so it keeps which words are neighbours and loses the direction in which they are. That is enough to compare the contexts of words, which is why it works for embeddings, and not enough to produce sentences.
 
 3. Take the `ppmi` matrix of the counting and PPMI exercise and truncate its SVD (script `counting_toy_svd.py`, which asserts every value of @tbl-svd and @tbl-patterns):
 
