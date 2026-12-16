@@ -24,7 +24,7 @@ from utils import TOY_CORPUS, bootstrap_interval, cooccurrence, cosine, ppmi, tr
 torch.set_num_threads(1)
 LN2 = float(np.log(2))
 SEEDS, DIMS, HIDDEN, STEPS, LR = range(5), [2, 4, 5, 8, 12], 8, 1000, 0.05
-PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls")]
+PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls"), ("the", "dawn"), ("the", "xqzv")]
 KINDS = {"ordered+tanh (NNLM)": "ordered_tanh", "ordered, linear": "ordered_linear", "bag of words+tanh": "bag_tanh"}
 SENTENCES = [["<s>", "<s>"] + line.split() + ["</s>"] for line in TOY_CORPUS]
 DISTINCT = list(dict.fromkeys(tuple(s) for s in SENTENCES))
