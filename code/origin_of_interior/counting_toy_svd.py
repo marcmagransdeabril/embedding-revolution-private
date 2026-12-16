@@ -1,4 +1,4 @@
-"""From Counting to Geometry, question 1: truncated SVD of the PPMI matrix of the toy corpus (tbl-svd and tbl-patterns)."""
+"""From Counting to Geometry, question 1: truncated SVD of the PPMI matrix of the toy corpus (tbl-svd and the coordinates along the patterns)."""
 import numpy as np
 
 from utils import TOY_CORPUS, cooccurrence, cosine, ppmi, truncated_svd
@@ -34,7 +34,7 @@ for name, row in rows.items():
 # `breaks` and `falls` share only the neighbour `over`: similar in the embeddings, not in the PPMI matrix.
 assert rows["PPMI"][4] < 0.4 and rows[4][4] > 0.99
 
-# tbl-patterns: coordinates of twelve words along the first seven patterns (columns of U Sigma), and singular values.
+# Coordinates of twelve words along the first seven patterns (columns of U Sigma), and singular values.
 u, s, _ = np.linalg.svd(pmi)
 coords = u * s
 WORDS = ["dawn", "dusk", "breaks", "falls", "over", "king", "queen", "wears", "rules", "the", "xqzv", "jwk"]
@@ -52,7 +52,7 @@ for k in (5, 6):  # dawn and dusk lean in opposite ways on the sixth and seventh
     assert coords[index["breaks"], k] * coords[index["falls"], k] < 0
 assert np.allclose(coords[index["xqzv"], :4], 0, atol=1e-8) and abs(abs(coords[index["xqzv"], 4]) - 2.59) < 0.005
 
-# `the` (signs as in the table, where columns 3, 6 and 7 are reversed with respect to numpy): small on the sky/court patterns.
+# `the` (up to the sign of each column): small on the sky/court patterns.
 assert np.allclose(np.abs(coords[index["the"], :7]), [2.34, 1.55, 0.11, 0, 0, 1.34, 0.26], atol=0.005)
 
 # Why d is a dial: too few dimensions merge unrelated words (dawn with king), too many keep every distinction (dawn from dusk).

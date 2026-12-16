@@ -1,6 +1,6 @@
 """Learning by Prediction, question 3: softmax predictor on the toy corpus, trained with plain stochastic gradient
 descent (numpy only) by sampling sentences with repetition, for several dimensions d and several seeds, with the
-analogues of tbl-svd and tbl-patterns."""
+analogue of tbl-svd and the coordinates of the words."""
 from concurrent.futures import ProcessPoolExecutor
 import os
 
@@ -99,7 +99,7 @@ def report_cosines(runs: dict[int, list]) -> dict[int, tuple]:
 
 
 def report_probabilities(trained: list) -> None:
-    """The learned coordinates of the words (tbl-patterns) of the first seed, and the observed probabilities."""
+    """The learned coordinates of the words of the first seed, and the observed probabilities."""
     print("\ncoordinates of E (d = 5, seed 0)")
     for w in WORDS:
         print(f"{w:8s}" + coordinates(trained[0][0], w))
