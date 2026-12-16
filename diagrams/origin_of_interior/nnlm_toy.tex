@@ -1,32 +1,43 @@
 \documentclass[border=4pt]{standalone}
 \input{../preamble.tex}
+\newcommand{\dimtick}[3]{% from, to, label: slash at the middle of the segment and the width below it
+  \path (#1) -- (#2) coordinate[pos=0.5] (m);
+  \draw[line width=0.6pt] ($(m)+(-0.07,-0.13)$) -- ($(m)+(0.07,0.13)$);
+  \node[annotation, below=4pt] at (m) {#3};}
 \begin{document}
 \begin{tikzpicture}[font=\small]
   % two context words, as one-hot vectors
   \node[draw=aux, rounded corners=3pt, minimum width=1.6cm, align=center] (w0) at (0,0.9) {$w_{t-2}$\\\emph{the}};
   \node[draw=aux, rounded corners=3pt, minimum width=1.6cm, align=center] (w1) at (0,-0.9) {$w_{t-1}$\\\emph{king}};
-  \node[annotation, above=3pt of w0] {one-hot, $|\mathcal{V}|=18$};
+  \node[annotation, above=3pt of w0] {one-hot};
   % shared table E
   \node[encoder, minimum width=1.6cm, align=center] (e0) at (3.2,0.9) {$\mathbf{E}$};
   \node[encoder, minimum width=1.6cm, align=center] (e1) at (3.2,-0.9) {$\mathbf{E}$};
   \draw[flow] (w0) -- (e0);
   \draw[flow] (w1) -- (e1);
+  \dimtick{w0.east}{e0.west}{$|\mathcal{V}|$}
+  \dimtick{w1.east}{e1.west}{$|\mathcal{V}|$}
   \draw[densely dashed, aux] (e0.east) -- ++(0.35,0) |- (e1.east);
   \node[annotation, above=3pt of e0] {same table};
   % concatenation
   \node[encoder, minimum width=0.9cm, minimum height=2.6cm, align=center] (x) at (5.7,0) {$\mathbf{x}$};
   \draw[flow] (e0) -- (x.west |- e0);
   \draw[flow] (e1) -- (x.west |- e1);
-  \node[annotation, above=3pt of x, align=center] {concatenated,\\$2d = 10$};
+  \dimtick{e0.east}{x.west |- e0}{$d$}
+  \dimtick{e1.east}{x.west |- e1}{$d$}
+  \node[annotation, above=3pt of x, align=center] {concatenated};
   % hidden layer
-  \node[encoder, minimum width=1.4cm, minimum height=2.0cm, align=center] (h) at (8.2,0) {$\tanh$\\$H=8$};
+  \node[encoder, minimum width=1.4cm, minimum height=2.0cm, align=center] (h) at (8.2,0) {$\tanh$\\$H$ units};
   \draw[flow] (x) -- node[annotation, above] {$\mathbf{W}_1$} (h);
+  \dimtick{x.east}{h.west}{$2d$}
   \node[annotation, above=3pt of h] {hidden};
   % softmax
   \node[draw=highlight, fill=highlight!20, rounded corners=3pt, align=center, minimum height=1.2cm] (o) at (11.0,0) {softmax\\over $\mathcal{V}$};
   \draw[flow] (h) -- node[annotation, above] {$\mathbf{W}_2$} (o);
+  \dimtick{h.east}{o.west}{$|\mathcal{V}|$}
   % output
-  \node[draw=aux, rounded corners=3pt, align=center] (y) at (14.0,0) {$P(w_t \mid \cdot)$\\\emph{rules} $0.67$, \emph{wears} $0.33$};
+  \node[draw=aux, rounded corners=3pt, align=center, anchor=west] (y) at (13.3,0) {$P(w_t \mid w_{t-2}, w_{t-1})$\\one probability per word};
   \draw[flow] (o) -- (y);
+  \dimtick{o.east}{y.west}{$|\mathcal{V}|$}
 \end{tikzpicture}
 \end{document}
