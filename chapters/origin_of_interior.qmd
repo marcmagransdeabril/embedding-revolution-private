@@ -337,7 +337,6 @@ The choice of $f_\theta$ is where the representation of words enters. In the neu
 
 Why this topology and not another is outside the scope of this section. More words of context, more or wider hidden layers, or a sum instead of a concatenation are all possible, and textbooks on neural networks cover how to choose among them [@bishop2024deep]. The structure is that of Bengio and colleagues [@bengio2003neural], a shared table, the concatenated vectors of the previous words, one hidden layer with a $\tanh$ and a softmax, scaled down to the toy corpus, with two words of context and without the optional direct connections from the input to the output that their model allows. It is also the smallest network that has a shared table $\mathbf{E}$ and a non-linearity.
 
-
 We train the network on the thirteen sentences of the toy corpus with five seeds, and compare its vectors with those of the two families of counting of the previous section, the SVD of the counts of words by sentences and the SVD of the PPMI matrix (exercise 2). @tbl-nnlm-cosines gives the seven pairs of @tbl-lsa and @tbl-svd. The network fits the corpus to within 0.001 bits of its entropy floor of 0.587 bits per word, the floor of any model that sees two words of context, so what differs between the columns is the geometry and not the fit.
 
 | Pair | counts, SVD $d=4$ | PPMI, SVD $d=4$ | NNLM, $d=4$ | NNLM, $d=12$ |
