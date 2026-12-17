@@ -304,7 +304,7 @@ Two well-known models work on the same kind of matrix with other algorithms but 
 
 
 
-## Learning by Predicting in Order: Neural Language Models {#sec-origin-neural .idea}
+## Learning by Predicting: Neural Language Models {#sec-origin-neural .idea}
 
 Counting and PMI have four limits, the first three of which the previous section has already met. First, the cost grows with the square of the vocabulary. The matrix has $|\mathcal{V}|^2$ entries and its SVD costs more, which is why exercise 4 keeps only the 2,000 most frequent words of a novel. Second, nothing can be computed before the whole text has been counted, so when the text grows the counts and the factorization must be redone. Third, rare counts give a false signal. A pair seen once has a tiny probability and an inflated PMI (`reception` and `led` in the same exercise). Fourth, to use more context the counts must be indexed by the sequence of the words before, and both the number of contexts and the text needed to see each of them often enough grow exponentially with the length of the context. The symmetry of the window is not one of them, since counting the left and right neighbours apart could fix it and changes the results little (exercise 1). 
 
