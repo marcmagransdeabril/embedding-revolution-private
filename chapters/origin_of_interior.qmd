@@ -416,6 +416,8 @@ the bird flies
 the bird eats
 ```
 
+`cat`, `dog` and `bird` each appear only in frames that suit them, and `animal` appears in all of them. We call the *contexts* of a noun the words that stand next to it, here `the` and its verb, so `cat` has the contexts `the`, `eats` and `sleeps`, and `animal` has `the`, `eats`, `sleeps`, `barks`, `sings` and `flies`. For a pair of words, @tbl-hierarchy-world gives the share of the contexts of each that are also contexts of the other (see exercise 1), and the cosine of their PPMI-SVD embeddings with $d = 3$ (a window of one word on each side, as in @sec-origin-ppmi-svd).
+
 
 | Pair | share of the contexts of the first that are contexts of the second | share of the contexts of the second that are contexts of the first | cosine |
 |:---|:---:|:---:|:---:|
@@ -425,7 +427,9 @@ the bird eats
 
 : In the second toy world, the share of the words that stand next to a member that also stand next to `animal`, and the reverse, and the cosine of the PPMI-SVD embeddings with $d = 3$. {#tbl-hierarchy-world}
 
-@tbl-hierarchy-world shows that the company has the asymmetry and the cosine does not. Everything that stands next to `cat` also stands next to `animal`, but only half of what stands next to `animal` stands next to `cat`, which is the picture of a general word that covers a specific one, the distributional inclusion hypothesis that Vilnis and McCallum mention [@vilnis2015word]. The cosine of the pair is 0.74 whichever word is taken first. Nor does the length of the vector help: the norm of `animal` is 2.55, smaller than that of `cat` and `dog` (2.61) and of `bird` (3.11). The numbers come from the PPMI-SVD embeddings, but the symmetry of a cosine does not depend on how the vectors were made, and the same test must be repeated with the vectors of the neural model once it is trained.
+@tbl-hierarchy-world shows that the company has the asymmetry and the cosine does not. The cosine of the pair `cat`–`animal` is 0.74 whichever word is taken first. While everything that stands next to `cat` also stands next to `animal`, only half of what stands next to `animal` stands next to `cat`. This asymetry cannot be represented by a symetric distance measure. 
+
+This asymetrical picture where a more general word covers a specific one is the idea behind the distributional inclusion hypothesis that Geffet and Dagan proposed for lexical entailment [@geffet2005distributional]. How could we represent and estimate these relationships?
 
 What would keep the inclusion is a word with an extent, and that is what Word2Gauss proposes: each word is a Gaussian $\mathcal{N}(\boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i)$, whose mean says where the word is and whose covariance says how spread out its company is, so a general word should come out wide and a specific word narrow [@vilnis2015word]. Two scores compare Gaussians. The symmetric one is the logarithm of the expected likelihood kernel, a function of the distance between the means and of both covariances. The asymmetric one is a Kullback–Leibler divergence: $D_{\mathrm{KL}}(\mathcal{N}_{\texttt{cat}} \,\|\, \mathcal{N}_{\texttt{animal}})$ is small when the mass of `cat` lies where `animal` has mass, and it differs from the divergence in the other direction, so `animal` can contain `cat` and not the reverse. Unlike the softmax of the neural models, the training uses a margin (ranking) loss that asks observed word–context pairs to score higher than pairs with a noise context, with these scores in place of the dot product.
 
