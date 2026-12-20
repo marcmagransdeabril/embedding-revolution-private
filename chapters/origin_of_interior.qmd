@@ -366,11 +366,13 @@ We train the network on the thirteen sentences of the toy corpus with five seeds
 1. *The expression.* Let $\mathbf{o}_a$ and $\mathbf{o}_b$ be the one-hot vectors of the two context words and $y$ the target. The parameters and their shapes are $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$, $\mathbf{W}_1 \in \mathbb{R}^{H \times 2d}$, $\mathbf{b}_1 \in \mathbb{R}^{H}$, $\mathbf{W}_2 \in \mathbb{R}^{|\mathcal{V}| \times H}$ and $\mathbf{b}_2 \in \mathbb{R}^{|\mathcal{V}|}$, which add up to $|\mathcal{V}|d + 2dH + H + |\mathcal{V}|H + |\mathcal{V}| = 340$ for $|\mathcal{V}| = 18$, $d = 5$, $H = 8$. The forward pass is a chain of five steps,
 
     $$
+    \begin{aligned}
     \mathbf{x} = \begin{bmatrix} \mathbf{E}^\top \mathbf{o}_a \\ \mathbf{E}^\top \mathbf{o}_b \end{bmatrix}
-    \;\to\; \mathbf{p}_1 = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1
-    \;\to\; \mathbf{a}_1 = \tanh(\mathbf{p}_1)
-    \;\to\; \mathbf{p}_2 = \mathbf{W}_2\mathbf{a}_1 + \mathbf{b}_2
+    &\;\to\; \mathbf{p}_1 = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1
+    \;\to\; \mathbf{a}_1 = \tanh(\mathbf{p}_1) \\
+    &\;\to\; \mathbf{p}_2 = \mathbf{W}_2\mathbf{a}_1 + \mathbf{b}_2
     \;\to\; \mathbf{q} = \mathrm{softmax}(\mathbf{p}_2),
+    \end{aligned}
     $$
 
     where $q_v = e^{p_{2,v}} / \sum_u e^{p_{2,u}}$ is the probability $P_\theta(v \mid a, b)$ of the symbol $v$. The lookup $\mathbf{E}^\top\mathbf{o}_a$ is the row $\mathbf{e}_a$ of the table, so $\mathbf{x}$ stacks the two rows. The loss of the triplet is
@@ -435,15 +437,20 @@ What would keep the inclusion is a word with an extent, and that is what Word2Ga
 
 Two scores, called energies, compare the Gaussian of a word $w$ with that of a context $c$. The symmetric one is the logarithm of the expected likelihood kernel, the overlap of the two densities,
 $$
-E_{\mathrm{EL}}(w, c) = \log \int \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w)\, \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c)\, d\mathbf{x}
-= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{(\mu_{wk} - \mu'_{ck})^2}{s_k} + \log s_k \right] + \text{const},
+\begin{aligned}
+E_{\mathrm{EL}}(w, c) &= \log \int \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w)\, \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c)\, d\mathbf{x} \\
+&= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{(\mu_{wk} - \mu'_{ck})^2}{s_k} + \log s_k \right] + \text{const},
 \qquad s_k = \sigma_{wk}^2 + \sigma'^2_{ck},
+\end{aligned}
 $$
 where the constant, $-\tfrac{d}{2}\log 2\pi$, does not depend on the parameters (exercise 2 derives it). It is high when the means are close compared with the sum of the variances, and the term $\log s_k$ charges for width: two wide Gaussians overlap everywhere but with a low density. The asymmetric one is minus a Kullback–Leibler divergence,
 $$
-E_{\mathrm{KL}}(w, c) = -D_{\mathrm{KL}}(\mathcal{N}'_c \,\|\, \mathcal{N}_w) = -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{\sigma'^2_{ck}}{\sigma_{wk}^2} + \frac{(\mu_{wk} - \mu'_{ck})^2}{\sigma_{wk}^2} - 1 + \log \frac{\sigma_{wk}^2}{\sigma'^2_{ck}} \right],
+\begin{aligned}
+E_{\mathrm{KL}}(w, c) &= -D_{\mathrm{KL}}(\mathcal{N}'_c \,\|\, \mathcal{N}_w) \\
+&= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{\sigma'^2_{ck}}{\sigma_{wk}^2} + \frac{(\mu_{wk} - \mu'_{ck})^2}{\sigma_{wk}^2} - 1 + \log \frac{\sigma_{wk}^2}{\sigma'^2_{ck}} \right],
+\end{aligned}
 $$
-which is high when the mass of the context lies where the word has mass. $D_{\mathrm{KL}}(\mathcal{N}_{\texttt{cat}} \,\|\, \mathcal{N}_{\texttt{animal}})$ is small when `cat` lies inside `animal`, and it differs from the divergence in the other direction, so `animal` can contain `cat` and not the reverse. Since $\texttt{animal}$ appears next to every verb that $\texttt{cat}$ does, the model should find it cheaper to widen `animal` over the contexts than the other way round.
+which is high when the mass of the context lies where the word has mass. $D_{\mathrm{KL}}(\texttt{cat} \,\|\, \texttt{animal})$ is small when `cat` lies inside `animal`, and it differs from the divergence in the other direction, so `animal` can contain `cat` and not the reverse. Since $\texttt{animal}$ appears next to every verb that $\texttt{cat}$ does, the model should find it cheaper to widen `animal` over the contexts than the other way round.
 
 The training is that of skip-gram with negative sampling, with a different loss. For each pair $(w, c)$ observed in the corpus, within one word of each other, we draw a noise context $c'$, and we ask the observed pair to have an energy higher than the noise pair by at least a margin $\delta$ (1 in our runs). The loss is the hinge,
 $$

@@ -328,11 +328,13 @@ solutions there; `make validate` fails if this file is out of date.
 6. *The expression.* Let $\mathbf{o}_a$ and $\mathbf{o}_b$ be the one-hot vectors of the two context words and $y$ the target. The parameters and their shapes are $\mathbf{E} \in \mathbb{R}^{|\mathcal{V}| \times d}$, $\mathbf{W}_1 \in \mathbb{R}^{H \times 2d}$, $\mathbf{b}_1 \in \mathbb{R}^{H}$, $\mathbf{W}_2 \in \mathbb{R}^{|\mathcal{V}| \times H}$ and $\mathbf{b}_2 \in \mathbb{R}^{|\mathcal{V}|}$, which add up to $|\mathcal{V}|d + 2dH + H + |\mathcal{V}|H + |\mathcal{V}| = 340$ for $|\mathcal{V}| = 18$, $d = 5$, $H = 8$. The forward pass is a chain of five steps,
 
     $$
+    \begin{aligned}
     \mathbf{x} = \begin{bmatrix} \mathbf{E}^\top \mathbf{o}_a \\ \mathbf{E}^\top \mathbf{o}_b \end{bmatrix}
-    \;\to\; \mathbf{p}_1 = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1
-    \;\to\; \mathbf{a}_1 = \tanh(\mathbf{p}_1)
-    \;\to\; \mathbf{p}_2 = \mathbf{W}_2\mathbf{a}_1 + \mathbf{b}_2
+    &\;\to\; \mathbf{p}_1 = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1
+    \;\to\; \mathbf{a}_1 = \tanh(\mathbf{p}_1) \\
+    &\;\to\; \mathbf{p}_2 = \mathbf{W}_2\mathbf{a}_1 + \mathbf{b}_2
     \;\to\; \mathbf{q} = \mathrm{softmax}(\mathbf{p}_2),
+    \end{aligned}
     $$
 
     where $q_v = e^{p_{2,v}} / \sum_u e^{p_{2,u}}$ is the probability $P_\theta(v \mid a, b)$ of the symbol $v$. The lookup $\mathbf{E}^\top\mathbf{o}_a$ is the row $\mathbf{e}_a$ of the table, so $\mathbf{x}$ stacks the two rows. The loss of the triplet is
@@ -375,7 +377,20 @@ solutions there; `make validate` fails if this file is out of date.
 
     The share of `cat`, `dog` and `bird` that is in `animal` is 1.00 for all three, and the share of `animal` in each is 0.50, 0.50 and 0.67. Between members the shares are 0.67 for `cat` and `dog` in both directions and 0.67 and 0.50 for `cat` and `bird`. The cosine is a function of the pair taken as a set, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so whatever it says about `cat` and `animal` it says about `animal` and `cat` (0.74 both ways). The rule "all the contexts of the first word are contexts of the second" holds for the three members and `animal` and for no pair of members, and it is not symmetric. It works because the toy corpus gives every member only frames that suit `animal`, which is the distributional inclusion hypothesis. In real text the hypernym appears in fewer contexts than its members (one sees "look at that eagle", and rarely "look at that mammal" [@vilnis2015word]), and the rule fails for it.
 
-9. The script `tree_distortion.py` fits each space starting from a radial layout of the tree and from a random point, and keeps the better of the two. The loss compares the embedded distance $d_{ij}$ with the tree distance $t_{ij}$:
+9. *The kernel.* The integral of the product of two Gaussian densities is a Gaussian density in the difference of the means with the sum of the covariances, $\int \mathcal{N}(\mathbf{x}; \mathbf{a}, \mathbf{A})\, \mathcal{N}(\mathbf{x}; \mathbf{b}, \mathbf{B})\, d\mathbf{x} = \mathcal{N}(\mathbf{a}; \mathbf{b}, \mathbf{A} + \mathbf{B})$, because it is the density at $\mathbf{a}$ of the sum of two independent Gaussian vectors, one of mean $\mathbf{b}$ and covariance $\mathbf{B}$ and the other centred with covariance $\mathbf{A}$. With diagonal covariances the density factorizes over the coordinates, and its logarithm is $\sum_k -\tfrac{1}{2}\big[(a_k - b_k)^2/s_k + \log s_k + \log 2\pi\big]$ with $s_k = A_k + B_k$, which is $E_{\mathrm{EL}}$.
+
+    *The divergence.* For $d$-dimensional Gaussians, $D_{\mathrm{KL}}(\mathcal{N}_p \,\|\, \mathcal{N}_q) = \tfrac{1}{2}\big[\operatorname{tr}(\boldsymbol{\Sigma}_q^{-1}\boldsymbol{\Sigma}_p) + (\boldsymbol{\mu}_q - \boldsymbol{\mu}_p)^\top \boldsymbol{\Sigma}_q^{-1} (\boldsymbol{\mu}_q - \boldsymbol{\mu}_p) - d + \log(\det\boldsymbol{\Sigma}_q / \det\boldsymbol{\Sigma}_p)\big]$, which for diagonal covariances is the sum over the coordinates of $\tfrac{1}{2}\big[\sigma_{pk}^2/\sigma_{qk}^2 + (\mu_{qk} - \mu_{pk})^2/\sigma_{qk}^2 - 1 + \log(\sigma_{qk}^2/\sigma_{pk}^2)\big]$, the formula of `kl` in `gaussian_world_large.py`. It is not symmetric: the terms $\sigma_{pk}^2/\sigma_{qk}^2$ and $\log(\sigma_{qk}^2/\sigma_{pk}^2)$ change when $p$ and $q$ are swapped, and so does the division of the distance of the means by $\sigma_{qk}^2$.
+
+    *The gradient.* Write $\Delta_k = \mu_{wk} - \mu'_{ck}$ and $s_k = \sigma_{wk}^2 + \sigma'^2_{ck}$. From $E_{\mathrm{EL}} = -\tfrac{1}{2}\sum_k [\Delta_k^2/s_k + \log s_k]$ we get $\partial E_{\mathrm{EL}}/\partial \mu_{wk} = -\Delta_k/s_k$, and, since $s_k$ depends on $\sigma_{wk}^2$ with derivative 1, $\partial E_{\mathrm{EL}}/\partial \sigma_{wk}^2 = \tfrac{1}{2}\Delta_k^2/s_k^2 - \tfrac{1}{2}/s_k = (\Delta_k^2 - s_k)/(2 s_k^2)$. Call $\Delta'_k$ and $s'_k$ the same quantities for the noise context $c'$. The loss of the triple is $\delta - E(w, c) + E(w, c')$, so
+    $$
+    \frac{\partial}{\partial \mu_{wk}} = \frac{\Delta_k}{s_k} - \frac{\Delta'_k}{s'_k}, \qquad
+    \frac{\partial}{\partial \sigma_{wk}^2} = -\frac{\Delta_k^2 - s_k}{2 s_k^2} + \frac{\Delta'^2_k - s'_k}{2 s'^2_k}.
+    $$
+    A step against the gradient moves $\mu_{wk}$ toward $\mu'_{ck}$ and away from $\mu'_{c'k}$. For the observed pair, it increases $\sigma_{wk}^2$ when $\Delta_k^2 > s_k$, the context is farther than the spread, and decreases it when $\Delta_k^2 < s_k$. The noise pair has the opposite sign, so a noise context that is far ($\Delta'^2_k > s'_k$) lowers the width. When the hinge is inactive the gradient is zero.
+
+10. The script `gaussian_toy.py` reuses the training of `gaussian_world_large.py` (Adam, learning rate 0.01, 3000 full-corpus steps, margin 1, variances initialized to 1 and clipped to $[0.1, 5]$, means initialized with a standard deviation of 0.5) and prints the variance of every word, its frequency and its number of different contexts, and the two divergences of chosen pairs. The widest word of the sky and the court is `the` (1.59), which stands next to 13 different words, and in the animals it is `animal` (1.46), with 6 contexts against 4 for the next ones. In the animals `the` is the most frequent word (12) and has a variance of 1.11, so what the width follows is the variety of the company. The Spearman correlations of the log-width with the number of contexts and with the frequency are 0.22 and 0.16 for the sky and the court and 0.79 and 0.69 for the animals. With sixteen words and five seeds the correlations of the first corpus are weak. `dawn` and `dusk` have divergences 5.99 and 4.39 in the two directions, but `dawn` is also the wider (0.85 against 0.71), and the contexts of the two, `the` and `breaks` for `dawn`, `the` and `falls` for `dusk`, do not include one another. The asymmetry reflects the difference of widths and not an inclusion, which is the same confusion that the controls below find in the animals.
+
+11. The script `tree_distortion.py` fits each space starting from a radial layout of the tree and from a random point, and keeps the better of the two. The loss compares the embedded distance $d_{ij}$ with the tree distance $t_{ij}$:
 
     ```python
     loss = (((d / torch.exp(log_s) - t) / t.clamp(min=1))[mask] ** 2).mean()   # relative error, free global scale
