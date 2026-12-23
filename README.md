@@ -14,6 +14,11 @@ For centuries, human engineering and scientific modeling relied on explicit symb
 
 Written in the personal, candid, and intellectually curious spirit of *Through the Geek's Lens*—but with a sharper technical edge for engineers, computer scientists, mathematicians, and physicists—this book explores how high-dimensional embedding spaces work, how they are generated, how they tame the bizarre geometry of high dimensions, and how they bridge classical computer science, deep learning, quantum logic, topological data analysis, and neurosymbolic architectures.
 
+### Read the book
+
+- [EPUB](_book/The-Embedding-Revolution.epub)
+- [PDF](_book/The-Embedding-Revolution.pdf)
+
 ---
 
 ## 📚 Book Architecture & Single Source of Truth

@@ -6,8 +6,10 @@ references/
 tmp/
 .vscode/settings.json
 /.quarto/
-_book/
 _freeze/
+_book/*
+!_book/*.pdf
+!_book/*.epub
 *.tex
 !diagrams/**/*.tex
 diagrams/**/*.aux
