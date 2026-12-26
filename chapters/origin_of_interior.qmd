@@ -35,12 +35,12 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 But can we obtain the interior without counting? A count needs the whole text to be read before anything can be factored, its cost grows with the vocabulary, and its rare counts are noisy. A language model instead could read the words in order and predict the next one using a neural network.
 
 ::: {.test #q-origin-3}
-**QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? What can a non-linear network do that a table of counts cannot?
+**QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a non-linearnetwork reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? 
 
 *See* @sec-origin-neural.
 :::
 
-All these models give a word a point. It follows that nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. A word with an extent could better represent such hierarchical relations.
+All these models represent a word by a vector, a point in space. It follows that nearness between points is symmetric: `cat` is as near to `animal` as `animal` is to `cat`, although `animal` covers `cat` and not the reverse. A word with an extent could better represent such hierarchical and/or inclusion relations.
 
 ::: {.test #q-origin-4}
 **QUESTION. Can a region better represent the meaning of a word than a point in space?** What would a word with an extent, such as a region around a centre, say that a point cannot? For example, `animal` could cover `cat` and `dog`, while `cat` and `dog` should not cover `animal`.
