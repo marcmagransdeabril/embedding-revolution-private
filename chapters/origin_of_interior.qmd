@@ -2,7 +2,7 @@
 status: idea
 ---
 
->*difference of meaning correlates with difference of distribution.*
+>*Difference of meaning correlates with difference of distribution.*
 >
 >*Zellig Harris, Distributional Structure, 1954*
 
