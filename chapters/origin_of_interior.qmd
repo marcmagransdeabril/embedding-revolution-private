@@ -51,12 +51,12 @@ All these models represent a word by a vector, a point in space. It follows that
 Until now, we used a Euclidean (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree that grows exponentially. Can we improve the representation by using a curved space? 
 
 ::: {.test #q-origin-5}
-**QUESTION. Can a curved space hold a hierarchy better than a flat one?** Let `animal` have three children, `cat`, `dog` and `bird`, each one step from `animal` and two steps from the other two. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
+**QUESTION. Can a curved space hold a hierarchy better than a flat space?** For example, `cat`, `dog` and `bird` are instances of `animal`, and each one is a step away from `animal`, but two steps away from the other following the hierarchy. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
 
 *See* @sec-origin-hyperbolic.
 :::
 
-Put simply, this chapter asks: *Can the interior of a symbol be known from its company?*
+Put simply, *Can the interior of a symbol be known from its company?*
 
 ## Counting Documents: Latent Semantic Analysis {#sec-origin-lsa .provisional}
 
