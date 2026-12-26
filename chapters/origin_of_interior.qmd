@@ -8,7 +8,7 @@ status: idea
 
 # Where Does an Interior Come From? {#sec-ch-origin-of-interior}
 
-@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. There must be a way that meaning emerges.
+@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. 
 
 One of the exercises of @sec-orthogonal-catastrophe-why-symbolic gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved; vectors could be arranged to reflect the similarity of meaning between words. But how can we automatically assign these positions to vectors?
 
@@ -19,7 +19,7 @@ Company is something a machine can count in a large body of text, so the idea ne
 In this chapter, we follow five families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest. Can counting the documents in which a word appears give a symbol coordinates?
 
 ::: {.test #q-origin-1}
-**QUESTION. Can counting co-occurrence in documents give a word an interior?** If we count in which sentences each word appears, so that two words co-occur when they share a sentence, do the rows of counts bring `dawn` and `dusk` together, and if not, why not? 
+**QUESTION. Can counting co-occurrence in documents give a word an interior?** If we count the number of times a word appears in each document, can we use the information to keep alike words together (e.g., `dawn` and `dusk`)?
 
 *See* @sec-origin-lsa.
 :::
