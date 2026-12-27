@@ -86,6 +86,7 @@ Sections present, ordered, and labelled per the book's skeleton. Flag deviations
   - open a short, deliberate announcement where the payoff is the point ("The answer is simple: …"), at most once or twice per page.
   Text the reviewer writes (proposed edits, report, applied-fix notes) follows the same rule: no colon-as-joint.
 - Do not propose rewrites merely to make prose more engaging; that is taste, not a defect.
+- **Spelling variant (author's decision).** The book is written in American English ("neighbor", "center", "centering", "behavior"). Fix British spellings in the unit under review as grammar; the `{#...}` labels, file names, code identifiers and quoted text stay as they are.
 
 ### 4. Cross-references
 - Every section/figure/table reference resolves to an existing target.
