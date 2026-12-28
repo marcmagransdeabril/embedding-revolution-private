@@ -51,7 +51,7 @@ All these models represent a word by a vector, a point in space. It follows that
 Until now, we used a Euclidean (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree that grows exponentially. Can we improve the representation by using a curved space? 
 
 ::: {.test #q-origin-5}
-**QUESTION. Can a curved space hold a hierarchy better than a flat space?** For example, in a tree in which `cat`, `dog` and `bird` are instances of `animal`, each one is a step away from `animal`, but two steps away from the other following the hierarchy. Can points in a flat space reproduce these distances exactly, and does a curved space do better?
+**QUESTION. Can a curved space hold a hierarchy better than a flat space?** For example, `king` and `queen` are instances of `regent`, and each one is a step away from `regent`, but two steps away from the other following the hierarchy. Can points in a flat space reproduce these distances exactly when `regent` has two instances, three or many more, and does a curved space do better?
 
 *See* @sec-origin-hyperbolic.
 :::
@@ -116,7 +116,7 @@ As the rank grows, the low-rank approximation starts to capture the idiosyncrasi
 | SVD, $d=8$ | −0.01 | −0.04 | 0.01 | 0.00 | −0.01 | 0.47 | 0.22 |
 | SVD, $d=16$ | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.47 | 0.22 |
 
-: Cosine similarity of seven pairs of words, for the rows of counts of words by sentences and for the embeddings of its SVD with increasing $d$. {#tbl-lsa}
+: Cosine similarity of seven pairs of words, for the rows of counts of words by sentences and for the embeddings of its SVD with increasing $d$. The table leaves aside the pairs of `regent`, which we explore in @sec-origin-gaussian. {#tbl-lsa}
 
 The number of patterns is a dial here, a hyperparameter. With $d = 1$ every word is described by one position along the dominant pattern and every pair has a cosine of 1. At $d = 2$ `dawn` and `king` are still alike (0.97). At $d = 4$ the sky and the court are separated and `dawn` and `dusk` are together (0.99), and at $d = 8$ their cosine is back to −0.01, where every pair of content words is back at about the raw cosine of 0, as in the full matrix at $d = 16$. Low rank is not a compromise that we accept to save memory. Compression forces the method to find what the rows have in common, and what they have in common is what generalizes, the relations between words, a glimpse of meaning.
 
@@ -214,7 +214,7 @@ Fortunately, the SVD of the previous section does not care what the matrix count
 | SVD, $d=8$ | −0.013 | 1.000 | −0.077 | 0.000 | 0.280 | 0.014 | 0.000 |
 | SVD, $d=16$ | 0.031 | 0.976 | 0.040 | 0.000 | 0.302 | 0.000 | 0.000 |
 
-: Cosine similarity of seven pairs of words, for the PPMI matrix and for its SVD embeddings with increasing $d$ (the same values of $d$ as @tbl-lsa). The PPMI row is also what the SVD gives with $d = 14$ or more, the rank of the matrix, so the last row only repeats the first one. For $d \le 4$ the vector of `xqzv` is zero, since it has no coordinate on the first four patterns, so its cosine is undefined and the table shows a dash. The value 1.000 for `king`–`queen` is rounded from values above 0.9999. {#tbl-svd}
+: Cosine similarity of seven pairs of words, for the PPMI matrix and for its SVD embeddings with increasing $d$ (the same values of $d$ as @tbl-lsa). The PPMI row is also what the SVD gives with $d = 14$ or more, the rank of the matrix, so the last row only repeats the first one. For $d \le 4$ the vector of `xqzv` is zero, since it has no coordinate on the first four patterns, so its cosine is undefined and the table shows a dash. The value 1.000 for `king`–`queen` is rounded from values above 0.9999. The table leaves aside the pairs of `regent`, which we explore in @sec-origin-gaussian. {#tbl-svd}
 
 Compared with the results of the previous section (@tbl-lsa), the SVD of the PPMI matrix improves where the counts failed. At $d = 4$, `king` and `queen` rise from 0.88 to 1.000 and `the` and `dawn` fall from 0.57 to −0.086, while `dawn` stays away from `king` (−0.048). `dawn` and `dusk` (0.99 to 0.995) and `breaks` and `falls` (0.99 to 0.997) were already together at this rank in the SVD of the counts and stay together. However, two things still do not work well. The first is that the rank-$d$ truncation can leave a word with a zero, or almost zero, vector, like `xqzv` for $d \le 4$. Its cosine with any other word is then undefined or, with rounding errors of $10^{-16}$, a random number, so the cosine is unstable for the words that the patterns do not describe. The second is $d$ itself. The cosine of `dawn` and `dusk` falls from 0.995 at $d = 4$ to −0.013 at $d = 8$, and nothing in the data says which is right, so $d$ is again a hyperparameter, chosen by how the embeddings perform on data they were not fitted to ([](#q-origin_of_interior-4) asks you to read the patterns and to choose $d$).
 
