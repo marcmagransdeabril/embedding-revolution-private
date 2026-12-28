@@ -4,8 +4,8 @@ and text generated from the model.
 
 Setup. Each sentence of utils.TOY_CORPUS gets two start tokens <s> <s> in front and one end token </s> behind, so that every word,
 including the first, is predicted from the two previous tokens (n = 3). The training examples are the (context, next word) pairs of
-all the 13 sentences, duplicates included (so the empirical distribution is the one of the corpus).
-Held-out design: leave one *distinct* sentence out (11 distinct sentences; the two repeated ones are removed with all their copies),
+all the 16 sentences, duplicates included (so the empirical distribution is the one of the corpus).
+Held-out design: leave one *distinct* sentence out (14 distinct sentences; the two repeated ones are removed with all their copies),
 train on the rest, and measure the surprisal in bits of the tokens of the held-out sentence; the numbers pool all the held-out tokens."""
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -28,7 +28,7 @@ PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv")
 KINDS = {"ordered+tanh (NNLM)": "ordered_tanh", "ordered, linear": "ordered_linear", "bag of words+tanh": "bag_tanh"}
 SENTENCES = [["<s>", "<s>"] + line.split() + ["</s>"] for line in TOY_CORPUS]
 DISTINCT = list(dict.fromkeys(tuple(s) for s in SENTENCES))
-VOCAB = sorted({w for s in SENTENCES for w in s})  # inputs: 17 symbols including <s>; outputs: all but <s>
+VOCAB = sorted({w for s in SENTENCES for w in s})  # inputs: 19 symbols including <s>; outputs: all but <s>
 INDEX = {w: i for i, w in enumerate(VOCAB)}
 V = len(VOCAB)
 N_OUT = V - 1  # <s> is never predicted; it stays in the output layer with probability pushed to ~0 (counted in the parameters)
@@ -186,8 +186,8 @@ if __name__ == "__main__":
           f"(all {V}^2 = {V ** 2} possible contexts: {V ** 2 * N_OUT} cells)")
     for d in DIMS:
         print(f"NNLM d={d}, h={HIDDEN}: {n_params('ordered_tanh', d)} parameters")
-    assert V == 18 and N_OUT == 17 and table_params == 26 * 17 == 442
-    assert n_params("ordered_tanh", 5) == 18 * 5 + (10 * 8 + 8) + (8 * 18 + 18)
+    assert V == 20 and N_OUT == 19 and table_params == 31 * 19 == 589
+    assert n_params("ordered_tanh", 5) == 20 * 5 + (10 * 8 + 8) + (8 * 20 + 20)
     print(f"entropy floor H(next | 2 previous tokens) = {floor:.4f} bits/token\n")
 
     with ProcessPoolExecutor(12) as pool:

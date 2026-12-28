@@ -1,16 +1,16 @@
-"""A word as a distribution, the same Word2Gauss on the two toy corpora: the thirteen sentences of the sky and the court (no hierarchy) and the twelve of the animals (a hierarchy).
+"""A word as a distribution, Word2Gauss on the toy corpus: the sixteen sentences of the sky, the court and the regent, whose contexts include those of the king and the queen (a hierarchy),
+and the sky words and the nonsense words, which have none.
 
-Prints, for each corpus, the width of every word, its frequency and its number of distinct contexts, the Spearman correlation of the width with each of the two, and the two KL divergences
+Prints, for the corpus, the width of every word, its frequency and its number of distinct contexts, the Spearman correlation of the width with each of the two, and the two KL divergences
 of chosen pairs. Reuses the training of `gaussian_world_large.py` (hinge loss, expected likelihood kernel, separate context Gaussians, window of one word on each side)."""
 import numpy as np
 
 from gaussian_world_large import Config, kl, train
-from utils import HIERARCHY_WORLD, TOY_CORPUS, bootstrap_interval, cooccurrence
+from utils import TOY_CORPUS, bootstrap_interval, cooccurrence
 
 SEEDS = 5
 CFG = Config("el", d=5, shared=False)
-PAIRS = {"sky and court": [("dawn", "dusk"), ("king", "queen"), ("the", "dawn"), ("breaks", "falls")],
-         "animals": [("animal", "cat"), ("animal", "dog"), ("animal", "bird"), ("cat", "dog")]}
+PAIRS = [("regent", "king"), ("regent", "queen"), ("king", "queen"), ("dawn", "dusk"), ("regent", "dawn")]
 
 
 def spearman(x, y):
@@ -42,5 +42,4 @@ def report(name: str, sents: list[str], pairs):
 
 
 if __name__ == "__main__":
-    report("sky and court", TOY_CORPUS, PAIRS["sky and court"])
-    report("animals", HIERARCHY_WORLD, PAIRS["animals"])
+    report("toy corpus", TOY_CORPUS, PAIRS)

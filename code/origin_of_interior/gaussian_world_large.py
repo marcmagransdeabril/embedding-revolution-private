@@ -5,15 +5,15 @@ import sys
 import numpy as np
 import torch
 
-from utils import HIERARCHY_TREE, HIERARCHY_WORLD, HIERARCHY_WORLD_LARGE, bootstrap_interval, cooccurrence, hierarchy_world_large
+from utils import HIERARCHY_TREE, HIERARCHY_WORLD_LARGE, TOY_CORPUS, bootstrap_interval, cooccurrence, hierarchy_world_large
 
 torch.set_num_threads(1)
 
-TOY_PAIRS = [("animal", m) for m in ["cat", "dog", "bird"]]  # (general, member)
+TOY_PAIRS = [("regent", m) for m in ["king", "queen"]]  # (general, member)
 LARGE_PAIRS = ([("animal", g) for g in HIERARCHY_TREE["animal"]]
                + [("animal", m) for ms in HIERARCHY_TREE["animal"].values() for m in ms]
                + [(g, m) for g, ms in HIERARCHY_TREE["animal"].items() for m in ms])
-WORLDS = {"toy": (HIERARCHY_WORLD, TOY_PAIRS), "large": (HIERARCHY_WORLD_LARGE, LARGE_PAIRS)}
+WORLDS = {"toy": (TOY_CORPUS, TOY_PAIRS), "large": (HIERARCHY_WORLD_LARGE, LARGE_PAIRS)}
 
 
 def log_kernel(mu_a, var_a, mu_b, var_b):
@@ -143,19 +143,22 @@ def fmt(x):
     return f"{float(m):+.2f} [{float(lo):+.2f},{float(hi):+.2f}]"
 
 
-def diversity_control(sentences: list[str]) -> list[str]:
-    """Same nouns, same number of sentences and of distinct verbs for each noun, but the verbs of a noun are drawn at random among all verbs (no inclusion between nouns)."""
+def diversity_control(sentences: list[str], nouns: set[str] | None = None) -> list[str]:
+    """Same nouns, same number of sentences and of distinct verbs for each noun, but the verbs of a noun are drawn at random among all verbs (no inclusion between nouns).
+    Sentences are `the <noun> <verb> ...`; with `nouns`, only the sentences of those nouns change (the verb is the third word, the rest of the sentence stays)."""
     rng = np.random.default_rng(0)
     parsed = [s.split() for s in sentences]
-    verbs = sorted({s[2] for s in parsed})
-    out, by_noun = [], {}
-    for _, noun, v in parsed:
-        by_noun.setdefault(noun, []).append(v)
+    keep = [nouns is not None and p[1] not in nouns for p in parsed]
+    verbs = sorted({p[2] for p, k in zip(parsed, keep) if not k})
+    by_noun = {}
+    for p, k in zip(parsed, keep):
+        if not k:
+            by_noun.setdefault(p[1], []).append(p[2])
     new_verb = {}
     for noun, vs in by_noun.items():
         distinct = list(dict.fromkeys(vs))
         new_verb[noun] = dict(zip(distinct, rng.choice(verbs, size=len(distinct), replace=False)))
-    return [f"the {n} {new_verb[n][v]}" for _, n, v in parsed]
+    return [s if k else " ".join(p[:2] + [new_verb[p[1]][p[2]]] + p[3:]) for s, p, k in zip(sentences, parsed, keep)]
 
 
 def line(world, cfg, seeds, sentences=None, name=None):
@@ -176,7 +179,7 @@ if __name__ == "__main__":
     print("controls with separate context Gaussians: general sentences copied 6 times (leaves once); verbs of every noun drawn at random, no inclusion between nouns")
     print(line("large", separate, SEEDS, hierarchy_world_large(1, 6), "large leaf1 gen6"))
     print(line("large", separate, SEEDS, diversity_control(HIERARCHY_WORLD_LARGE), "large div-control"))
-    print(line("toy", separate, SEEDS, diversity_control(HIERARCHY_WORLD), "toy div-control"))
+    print(line("toy", separate, SEEDS, diversity_control(TOY_CORPUS, {"king", "queen", "regent"}), "toy div-control"))
     # only what holds with margin: the first run does not reproduce, the separate-context variant widens the general words but also does so without any hierarchy
     _, _, _, gap, acc, *_ = run("toy", shared[0], SEEDS)
     assert (gap < 0).all(), "shared EL on the toy world: animal is narrower than its members"

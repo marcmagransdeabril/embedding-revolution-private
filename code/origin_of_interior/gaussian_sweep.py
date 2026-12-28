@@ -57,10 +57,10 @@ def stage_d():  # optimizer of the paper (AdaGrad) and a longer run
 def stage_e():
     """Frequency and context-diversity controls for the configurations that gave the expected sign: separate context Gaussians (EL, -KL(context || word), also with forward pairs) and the shared EL at d = 2 with sampled sentences."""
     from gaussian_world_large import diversity_control
-    from utils import HIERARCHY_WORLD, HIERARCHY_WORLD_LARGE
+    from utils import HIERARCHY_WORLD_LARGE, TOY_CORPUS
     cfgs = [Config("el", d=5, shared=False), Config("kl_in", d=5, shared=False), Config("kl_in", d=5, shared=False, pairs="fwd"), Config("el", d=2, batch=20)]
     worlds = [(f"large leaf{lr} gen{gr}", hierarchy_world_large(lr, gr)) for lr in [1, 3] for gr in [1, 3, 6]]
-    worlds += [("large div-control", diversity_control(HIERARCHY_WORLD_LARGE)), ("toy div-control", diversity_control(HIERARCHY_WORLD))]
+    worlds += [("large div-control", diversity_control(HIERARCHY_WORLD_LARGE)), ("toy div-control", diversity_control(TOY_CORPUS, {"king", "queen", "regent"}))]
     for cfg in cfgs:
         for name, sents in worlds:
             c = cfg
