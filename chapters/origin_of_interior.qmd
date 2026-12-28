@@ -409,7 +409,9 @@ Although more computationally friendly, the NNLM does not always improve the rep
 
 ## A Word as a Distribution: Gaussian Embeddings {#sec-origin-gaussian .idea}
 
-The neural models read the words in order and are not linear, and yet they hand us the same kind of object as the counts did: one vector for each word, compared by a cosine. A cosine is the same in both directions, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so a space of points can say that `cat` and `animal` are near but not that every cat is an animal and not the reverse. Is that a real loss, or only a matter of taste? The thirteen sentences of the sky and the court have no hierarchy, so we need a second toy corpus to play with the idea:
+The neural models read the words in order and are not linear, and yet they hand us the same kind of object as the counts did: one vector for each word, compared by a cosine. A cosine is the same in both directions, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so a space of points can say that `cat` and `animal` are near but it can not express at the same time that every cat is an animal but that every animal is not a cat. Is that a real loss in terms of semantic representation, or only a matter of taste?
+
+The thirteen sentences of the sky and the court have no hierarchy, so we need a second toy corpus to play with the idea:
 
 ```
 the cat eats        the animal eats
@@ -429,12 +431,33 @@ the bird eats
 | `cat`–`animal` | 1.00 | 0.50 | 0.74 |
 | `dog`–`animal` | 1.00 | 0.50 | 0.74 |
 | `bird`–`animal` | 1.00 | 0.67 | 0.86 |
+| `the`–`animal` | 0.00 | 0.00 | 0.00 |
+| `eats`–`animal` | 0.00 | 0.00 | 0.00 |
 
 : In the second toy world, the share of the words that stand next to a member that also stand next to `animal`, and the reverse, and the cosine of the PPMI-SVD embeddings with $d = 3$. {#tbl-hierarchy-world}
 
-@tbl-hierarchy-world shows that the company has the asymmetry and the cosine does not. The cosine of the pair `cat`–`animal` is 0.74 whichever word is taken first. While everything that stands next to `cat` also stands next to `animal`, only half of what stands next to `animal` stands next to `cat`. This asymetry cannot be represented by a symetric distance measure. 
+The last two rows are a control. The contexts of `the` and `eats` are the nouns, while those of `animal` are `the` and the verbs, so the two words share no context with `animal` and the shares and the cosine are zero. @tbl-hierarchy-world shows that the company has the asymmetry and the cosine does not. The cosine of the pair `cat`–`animal` is 0.74 whichever word is taken first. While everything that stands next to `cat` also stands next to `animal`, only half of what stands next to `animal` stands next to `cat`. This asymmetry cannot be represented by a symmetric distance measure. 
 
-This asymetrical picture where a more general word covers a specific one is the idea behind the distributional inclusion hypothesis that Geffet and Dagan proposed for lexical entailment [@geffet2005distributional]. How could we represent and estimate these relationships?
+@tbl-hierarchy-overlap lists the contexts that each combination of the three members shares. `cat`, `dog` and `bird` overlap, and in the same way: each pair has the same two contexts in common, `the` and `eats`, and these two are the contexts of the three at once.
+
+| Combination | contexts in common | number |
+|:---|:---|:---:|
+| `cat` | `the`, `eats`, `sleeps` | 3 |
+| `dog` | `the`, `eats`, `barks` | 3 |
+| `bird` | `the`, `eats`, `sings`, `flies` | 4 |
+| `cat` and `dog` | `the`, `eats` | 2 |
+| `cat` and `bird` | `the`, `eats` | 2 |
+| `dog` and `bird` | `the`, `eats` | 2 |
+| `cat`, `dog` and `bird` | `the`, `eats` | 2 |
+| `animal` | all the above and none other | 6 |
+
+: Contexts shared by each combination of the members in the second toy world. {#tbl-hierarchy-overlap}
+
+@fig-origin-hierarchy draws the contexts of @tbl-hierarchy-overlap as regions. Every context of `cat`, `dog` and `bird` lies inside the region of `animal`, while the region of `animal` is larger than each of its members. But, how it will look the diagram when we add `the`, `eats`, or `sleeps`?
+
+![The contexts of the second toy world as regions. Each member (blue) is the region of its contexts, and all of them lie inside the region of `animal` (orange). The areas of the three circles are proportional to their number of contexts and the overlaps are fitted to the table, with an error of about 0.4 contexts, because three circles cannot reproduce exactly three overlaps that coincide; the region of `animal` is not to scale. The dashed circle holds the contexts of the two control words `the` and `eats`, which are the same four nouns, and it does not touch the region of `animal`. The picture illustrates the two share columns of @tbl-hierarchy-world and not the cosine.](../diagrams/origin_of_interior/hierarchy_world.pdf){#fig-origin-hierarchy width=80%}
+
+This asymmetrical picture, where a more general word covers a specific one, is the idea behind the *distributional inclusion hypotheses* that Geffet and Dagan proposed for lexical entailment, the relation that holds when the meaning of one word can be inferred from another, as with `cat` and `animal` [@geffet2005distributional]. The first hypothesis states that if a word $v$ entails a word $w$, then all the characteristic contexts of $v$ are expected to appear also with $w$. The second states the converse: if all the characteristic contexts of $v$ appear with $w$, then $v$ is expected to entail $w$. In their experiment, 86% of the entailing pairs (97 of 113) satisfied the inclusion, so the first hypothesis largely holds, while the converse held for about 70% of the pairs with inclusion (97 of 139). Inclusion is therefore a good test for ruling out entailment and a weaker one for confirming it. How could we represent and estimate these relationships beyond counting shared contexts? A region with an extent, as in @fig-origin-hierarchy, is a natural candidate.
 
 What would keep the inclusion is a word with an extent, and that is what Word2Gauss proposes [@vilnis2015word]. Each word $i$ has two parameters, a mean $\boldsymbol{\mu}_i \in \mathbb{R}^d$ that says where the word is, and a covariance $\boldsymbol{\Sigma}_i$ that says how spread out its company is, so that a general word should come out wide and a specific word narrow. We take $\boldsymbol{\Sigma}_i = \mathrm{diag}(\sigma_{i1}^2, \dots, \sigma_{id}^2)$, one variance for each coordinate, as in the paper, and we keep every variance between two bounds, $m \le \sigma_{ik}^2 \le M$, so that no Gaussian collapses to a point or spreads over the whole space. Each word has a second Gaussian $\mathcal{N}(\boldsymbol{\mu}'_j, \boldsymbol{\Sigma}'_j)$ for its role as a context, as the second table of the skip-gram of the previous section does. The parameters are the $4|\mathcal{V}|d$ numbers of the means and the variances of the two roles.
 
@@ -518,7 +541,7 @@ The means of the Gaussians still live in a flat space, and a hierarchy is a tree
     share = lambda a, b: len(contexts[a] & contexts[b]) / len(contexts[a])
     ```
 
-    The share of `cat`, `dog` and `bird` that is in `animal` is 1.00 for all three, and the share of `animal` in each is 0.50, 0.50 and 0.67. Between members the shares are 0.67 for `cat` and `dog` in both directions and 0.67 and 0.50 for `cat` and `bird`. The cosine is a function of the pair taken as a set, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so whatever it says about `cat` and `animal` it says about `animal` and `cat` (0.74 both ways). The rule "all the contexts of the first word are contexts of the second" holds for the three members and `animal` and for no pair of members, and it is not symmetric. It works because the toy corpus gives every member only frames that suit `animal`, which is the distributional inclusion hypothesis. In real text the hypernym appears in fewer contexts than its members (one sees "look at that eagle", and rarely "look at that mammal" [@vilnis2015word]), and the rule fails for it.
+    The share of `cat`, `dog` and `bird` that is in `animal` is 1.00 for all three, and the share of `animal` in each is 0.50, 0.50 and 0.67. For the control words `the` and `eats` the shares and the cosine with `animal` are 0.00, since their contexts are the nouns. Between members the shares are 0.67 for `cat` and `dog` in both directions and 0.67 and 0.50 for `cat` and `bird`. The cosine is a function of the pair taken as a set, $\cos(\mathbf{a}, \mathbf{b}) = \cos(\mathbf{b}, \mathbf{a})$, so whatever it says about `cat` and `animal` it says about `animal` and `cat` (0.74 both ways). The rule "all the contexts of the first word are contexts of the second" holds for the three members and `animal` and for no pair of members, and it is not symmetric. It works because the toy corpus gives every member only frames that suit `animal`, which is the distributional inclusion hypothesis. In real text the hypernym appears in fewer contexts than its members (one sees "look at that eagle", and rarely "look at that mammal" [@vilnis2015word]), and the rule fails for it.
 
 2. *The kernel.* The integral of the product of two Gaussian densities is a Gaussian density in the difference of the means with the sum of the covariances, $\int \mathcal{N}(\mathbf{x}; \mathbf{a}, \mathbf{A})\, \mathcal{N}(\mathbf{x}; \mathbf{b}, \mathbf{B})\, d\mathbf{x} = \mathcal{N}(\mathbf{a}; \mathbf{b}, \mathbf{A} + \mathbf{B})$, because it is the density at $\mathbf{a}$ of the sum of two independent Gaussian vectors, one of mean $\mathbf{b}$ and covariance $\mathbf{B}$ and the other centred with covariance $\mathbf{A}$. With diagonal covariances the density factorizes over the coordinates, and its logarithm is $\sum_k -\tfrac{1}{2}\big[(a_k - b_k)^2/s_k + \log s_k + \log 2\pi\big]$ with $s_k = A_k + B_k$, which is $E_{\mathrm{EL}}$.
 

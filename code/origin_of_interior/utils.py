@@ -117,6 +117,9 @@ the animal barks
 the animal sings
 the animal flies""".split("\n")
 
+# The same world with three noise sentences: `xqzv` is no animal, but all its contexts are contexts of `animal` (used only by hierarchy_world.py).
+HIERARCHY_WORLD_NOISY = HIERARCHY_WORLD + ["the xqzv eats", "the xqzv sleeps", "the xqzv sings"]
+
 
 # Larger world with three levels (animal > {mammal, bird} > leaves), generated from frames "the <noun> <verb>", deterministic.
 # Every verb is a frame of the noun levels it belongs to: a leaf takes the verbs of animals in general, of its group and its own; a group
