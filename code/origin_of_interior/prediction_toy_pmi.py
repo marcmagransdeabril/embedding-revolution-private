@@ -1,5 +1,5 @@
 """Learning by Prediction, question 4: the PMI matrix seen by counting (PPMI), by the SVD (rank 5) and by the softmax
-predictor (d = 5), as 16 x 16 heatmaps with the words grouped by theme. Saves the figure used in the chapter to
+predictor (d = 5), as 18 x 18 heatmaps with the words grouped by theme. Saves the figure used in the chapter to
 ../../figures/origin_of_interior/prediction_toy_pmi.png."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -17,9 +17,9 @@ from utils import ppmi
 D = 5
 FIGURE = Path("../../figures/origin_of_interior/prediction_toy_pmi.png")
 ORDER = ["dawn", "dusk", "breaks", "falls", "over", "hills", "sea",  # the sky
-         "king", "queen", "wears", "rules", "crown", "land",  # the court
+         "king", "queen", "regent", "wears", "rules", "reigns", "crown", "land",  # the court
          "the", "xqzv", "jwk"]
-GROUP_ENDS = [7, 13, 14]  # the figure separates the sky, the court, `the` and the nonsense pair
+GROUP_ENDS = [7, 15, 16]  # the figure separates the sky, the court, `the` and the nonsense pair
 assert sorted(ORDER) == sorted(vocab)
 perm = [index[w] for w in ORDER]
 

@@ -1,22 +1,16 @@
 \documentclass[border=4pt]{standalone}
 \input{../preamble.tex}
 \begin{document}
-% Areas of the three member circles are proportional to the number of contexts (3, 3, 4), and the positions
-% are fitted so that every overlap approaches 2 contexts (see tbl-hierarchy-overlap). The region of animal is not to scale.
-\begin{tikzpicture}[x=2.2cm, y=2.2cm, font=\small, member/.style={draw=basis1, fill=basis1!12, fill opacity=0.6, line width=0.9pt}]
-  \draw[highlight, fill=highlight!8, line width=1.2pt] (0,0) circle (1.75);
-  \node[text=highlight!80!black, font=\small\bfseries\ttfamily] at (0,1.55) {animal};
-  \draw[member] (-0.261,-0.146) circle (0.977);   % cat, 3 contexts
-  \draw[member] (-0.127, 0.272) circle (0.977);   % dog, 3 contexts
-  \draw[member] ( 0.387,-0.126) circle (1.128);   % bird, 4 contexts
-  \node[text=basis1, font=\small\bfseries\ttfamily] at (-1.25,-0.75) {cat};
-  \node[text=basis1, font=\small\bfseries\ttfamily] at (-0.75, 1.15) {dog};
-  \node[text=basis1, font=\small\bfseries\ttfamily] at ( 1.2,-1.05) {bird};
-  % control: the contexts of `the` and `eats` are the same four nouns, and none is a context of animal (4 contexts, drawn to scale)
-  \draw[aux, dashed, fill=aux!8, line width=0.9pt] (3.5,0) circle (1.128);
-  \node[text=aux!80!black, font=\small\bfseries\ttfamily] at (3.5,0) {the, eats};
-  \node[annotation, align=center] at (3.5,-1.55) {no context in common\\with \texttt{animal} (share 0.00)};
-  \node[annotation, anchor=west] at (-1.75,-2.05) {all the contexts of \texttt{cat} lie inside \texttt{animal} (share 1.00)};
-  \node[annotation, anchor=west] at (-1.75,-2.4) {only half of the contexts of \texttt{animal} lie inside \texttt{cat} (share 0.50)};
+% Areas of the circles are proportional to the number of contexts (regent 4, king and queen 3, dawn 2); the positions are fitted
+% to the overlaps of tbl-hierarchy-overlap (king and queen in regent 3, dawn with each of them 1, error of at most 0.02 contexts).
+\begin{tikzpicture}[x=2.4cm, y=2.4cm, font=\small]
+  \draw[highlight, fill=highlight!8, line width=1.2pt] (0,0) circle (1.128);                          % regent, 4 contexts
+  \draw[basis1, fill=basis1!15, fill opacity=0.7, line width=0.9pt] (-0.159,-0.042) circle (0.977);   % king and queen, 3 contexts
+  \draw[aux, dashed, fill=aux!15, fill opacity=0.6, line width=0.9pt] (-0.978,-0.303) circle (0.798); % dawn, 2 contexts
+  \node[text=highlight!80!black, font=\small\bfseries\ttfamily] at (0.3,1.42) {regent};
+  \node[text=basis1, font=\small\bfseries\ttfamily, align=center] at (0.28,-0.08) {king,\\queen};
+  \node[text=aux!80!black, font=\small\bfseries\ttfamily] at (-1.25,-1.3) {dawn};
+  \node[annotation, align=left, anchor=west] at (1.5,0.45) {all the contexts of \texttt{king}\\lie inside \texttt{regent}\\(share 1.00)};
+  \node[annotation, align=left, anchor=west] at (1.5,-0.35) {three quarters of the contexts of\\\texttt{regent} lie inside \texttt{king}\\(share 0.75)};
 \end{tikzpicture}
 \end{document}

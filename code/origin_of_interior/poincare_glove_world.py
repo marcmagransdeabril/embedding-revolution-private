@@ -2,12 +2,12 @@
 import numpy as np
 import torch
 
-from utils import HIERARCHY_WORLD, cooccurrence
+from utils import TOY_CORPUS, cooccurrence
 
 torch.set_num_threads(1)
 D, STEPS, SEEDS, X_MAX, ALPHA = 2, 4000, 5, 5.0, 0.75
 
-vocab, counts = cooccurrence([line.split() for line in HIERARCHY_WORLD], window=1)
+vocab, counts = cooccurrence([line.split() for line in TOY_CORPUS], window=1)
 index = {w: i for i, w in enumerate(vocab)}
 V = len(vocab)
 X = torch.tensor(counts, dtype=torch.float64)
@@ -53,7 +53,7 @@ def train(seed: int, hyperbolic: bool) -> torch.Tensor:
 
 
 if __name__ == "__main__":
-    words = ["animal", "cat", "dog", "bird"]
+    words = ["regent", "king", "queen"]
     for name, hyp in [("Poincare", True), ("Euclidean", False)]:
         norms = {w: [] for w in words}
         for seed in range(SEEDS):

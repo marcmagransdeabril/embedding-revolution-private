@@ -1,14 +1,14 @@
-"""A curved space, second run: Poincare GloVe (Tifrea et al. 2019) on the two hierarchy worlds, trained with Riemannian optimizers on the ball (rescaled gradient with a retraction or the exponential map, RAdagrad),
+"""A curved space, second run: Poincare GloVe (Tifrea et al. 2019) on the toy corpus (`regent` covers `king` and `queen`) and on the large hierarchy world, trained with Riemannian optimizers on the ball (rescaled gradient with a retraction or the exponential map, RAdagrad),
 with h(x) = x^2/2 or cosh^2, several dimensions and initialisations, and the same loss with the Euclidean distance as a control. The old script `poincare_glove_world.py` is the first run."""
 import numpy as np
 import torch
 
-from utils import HIERARCHY_WORLD, HIERARCHY_WORLD_LARGE, bootstrap_interval, cooccurrence
+from utils import HIERARCHY_WORLD_LARGE, TOY_CORPUS, bootstrap_interval, cooccurrence
 from gaussian_world_large import LARGE_PAIRS, TOY_PAIRS
 
 torch.set_num_threads(1)
 X_MAX, ALPHA, EPS = 5.0, 0.75, 1e-5
-WORLDS = {"toy": (HIERARCHY_WORLD, TOY_PAIRS), "large": (HIERARCHY_WORLD_LARGE, LARGE_PAIRS)}
+WORLDS = {"toy": (TOY_CORPUS, TOY_PAIRS), "large": (HIERARCHY_WORLD_LARGE, LARGE_PAIRS)}
 
 
 def poincare(x, y):
@@ -168,5 +168,7 @@ if __name__ == "__main__":
     for world in ["toy", "large"]:
         for cfg in cfgs:
             print(line(world, cfg, SEEDS))
-    for world in ["toy", "large"]:  # only what holds: with the retraction optimizer the general word is never nearer the centre
-        assert all(r["near_cen"] == 0 for r in run(world, cfgs[0], SEEDS)[2])
+    # only what holds: in the large world the general word is never nearer the centre with the retraction optimizer; in the toy corpus it is farther on average over the seeds
+    # (with two members the pairs are few, and in 30% of the pairs and seeds the general word is nearer)
+    assert all(r["near_cen"] == 0 for r in run("large", cfgs[0], SEEDS)[2])
+    assert np.mean([r["gap_cen"] for r in run("toy", cfgs[0], SEEDS)[2]]) > 0

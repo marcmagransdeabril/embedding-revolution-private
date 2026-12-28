@@ -1,9 +1,10 @@
-"""A curved space, question 1: a toy world with a hierarchy. The company of `animal` contains that of each member, and a symmetric score cannot say so."""
+"""A curved space, question 1: the toy corpus has a hierarchy. The company of `regent` contains that of `king` and `queen`, and a symmetric score cannot say so."""
 import numpy as np
 
-from utils import HIERARCHY_WORLD_NOISY, cooccurrence, cosine, ppmi, truncated_svd
+from utils import TOY_CORPUS, cooccurrence, cosine, ppmi, truncated_svd
 
-vocab, counts = cooccurrence([line.split() for line in HIERARCHY_WORLD_NOISY], window=1)
+D = 4  # dimension of the PPMI-SVD embeddings (the singular values 5.19 and 5.18 of the third and fourth patterns are not split by this cut)
+vocab, counts = cooccurrence([line.split() for line in TOY_CORPUS], window=1)
 index = {w: i for i, w in enumerate(vocab)}
 contexts = {w: {vocab[j] for j in np.nonzero(counts[index[w]])[0]} for w in vocab}  # the words that stand next to w
 
@@ -13,17 +14,25 @@ def included(a: str, b: str) -> float:
     return len(contexts[a] & contexts[b]) / len(contexts[a])
 
 
-MEMBERS = ["cat", "dog", "bird", "xqzv"]   # xqzv: the noise word, which is not an animal
-print("contexts of animal:", sorted(contexts["animal"]))
-for m in MEMBERS:
-    print(f"{m:5s} contexts {sorted(contexts[m])}   share of {m} in animal = {included(m, 'animal'):.2f}   share of animal in {m} = {included('animal', m):.2f}")
+e = truncated_svd(ppmi(counts), D)
+PAIRS = [("king", "regent"), ("queen", "regent"), ("king", "queen"), ("dawn", "regent"), ("xqzv", "regent")]
+for w in ("king", "queen", "regent", "dawn", "dusk", "xqzv"):
+    print(f"{w:7s} contexts {sorted(contexts[w])}")
+print(f"\n{'pair':16s}{'share of first in second':>26s}{'share of second in first':>26s}{'cosine (d = ' + str(D) + ')':>16s}")
+for a, b in PAIRS:
+    print(f"{a + '-' + b:16s}{included(a, b):26.2f}{included(b, a):26.2f}{cosine(e[index[a]], e[index[b]]):16.2f}")
 
-e = truncated_svd(ppmi(counts), 4)
-print("cosine of the embeddings (PPMI-SVD, d = 4), identical in both directions:")
-for m in MEMBERS:
-    print(f"  cos({m}, animal) = {cosine(e[index[m]], e[index['animal']]):.2f}   cos(animal, {m}) = {cosine(e[index['animal']], e[index[m]]):.2f}")
-print(f"  cos(cat, dog) = {cosine(e[index['cat']], e[index['dog']]):.2f}   cos(cat, bird) = {cosine(e[index['cat']], e[index['bird']]):.2f}")
-for w in ["the", "eats"]:                       # control: words that stand next to the nouns, not next to what stands next to `animal`
-    print(f"  {w}: share of {w} in animal = {included(w, 'animal'):.2f}   share of animal in {w} = {included('animal', w):.2f}   cos({w}, animal) = {cosine(e[index[w]], e[index['animal']]):.2f}")
-norms = {w: float(np.linalg.norm(e[index[w]])) for w in ["animal"] + MEMBERS}
-print("norms:", {k: round(v, 2) for k, v in norms.items()})
+# Contexts shared by every combination of king, queen and regent (tbl-hierarchy-overlap), and by the control word dawn.
+print()
+for group in (("king",), ("queen",), ("regent",), ("king", "queen"), ("king", "regent"), ("queen", "regent"), ("king", "queen", "regent"),
+              ("dawn",), ("dawn", "regent"), ("dawn", "king"), ("dawn", "king", "regent")):
+    shared = set.intersection(*(contexts[w] for w in group))
+    print(f"{' & '.join(group):26s}{len(shared)}  {sorted(shared)}")
+
+# The rule of the text: all the contexts of the first word are contexts of the second, and not the reverse.
+assert included("king", "regent") == included("queen", "regent") == 1.0 and included("regent", "king") == 0.75
+assert included("king", "queen") == included("queen", "king") == 1.0
+for control in ("dawn", "dusk", "xqzv"):
+    assert included(control, "regent") == 0.5 and included("regent", control) == 0.25
+# The cosine is symmetric and cannot say which of the two words covers the other.
+assert cosine(e[index["king"]], e[index["regent"]]) == cosine(e[index["regent"]], e[index["king"]])

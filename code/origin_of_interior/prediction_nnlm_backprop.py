@@ -1,10 +1,10 @@
 """Learning by Predicting in Order, question 1: the gradient of the loss of one triplet with respect to every parameter of the NNLM, by backpropagation.
 
-The network is the one of the section: a table E (18 x 5), the concatenation of the rows of the two context words, a hidden layer of 8 tanh units
-(W1 8 x 10, b1) and a softmax over the 18 symbols (W2 18 x 8, b2), 340 numbers in all. The triplet is (the, king) -> rules. The loss is the surprisal
+The network is the one of the section: a table E (20 x 5), the concatenation of the rows of the two context words, a hidden layer of 8 tanh units
+(W1 8 x 10, b1) and a softmax over the 20 symbols (W2 20 x 8, b2), 368 numbers in all. The triplet is (the, king) -> rules. The loss is the surprisal
 in bits, l = -log2 p[rules]. The script runs the forward pass, the backward pass one layer at a time (each line is one rule of the chain rule), and
-checks every one of the 340 gradients against a central finite difference. It asserts the properties that the answer states: the gradient of the
-scores sums to zero, only two rows of E receive a gradient, and 260 of the 340 parameters have a non-zero gradient."""
+checks every one of the 368 gradients against a central finite difference. It asserts the properties that the answer states: the gradient of the
+scores sums to zero, only two rows of E receive a gradient, and 278 of the 368 parameters have a non-zero gradient."""
 import numpy as np
 
 from utils import TOY_CORPUS
@@ -77,8 +77,8 @@ if __name__ == "__main__":
         nonzero += nz
         print(f"{name:3s} shape {str(g[name].shape):8s} non-zero {nz:3d}/{g[name].size:3d}  norm {np.linalg.norm(g[name]):.4f}  max |backprop - numeric| {err:.1e}")
     rows = [VOCAB[i] for i in range(V) if np.any(g["E"][i] != 0)]
-    print(f"rows of E with a gradient: {rows}; parameters with a gradient: {nonzero}/340")
-    assert abs(dz.sum()) < 1e-12 and worst < 1e-7 and rows == sorted(CONTEXT) and nonzero == 260
+    print(f"rows of E with a gradient: {rows}; parameters with a gradient: {nonzero}/368")
+    assert abs(dz.sum()) < 1e-12 and worst < 1e-7 and rows == sorted(CONTEXT) and nonzero == 278
     # one step of gradient descent lowers the loss of the triplet
     step = {k: P[k] - 0.5 * g[k] for k in P}
     print(f"after one step with learning rate 0.5: loss {forward(step)[3]:.3f} bits")
