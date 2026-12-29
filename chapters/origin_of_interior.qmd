@@ -8,7 +8,7 @@ status: idea
 
 # Where Does an Interior Come From? {#sec-ch-origin-of-interior}
 
-@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the symbols around us. 
+@sec-ch-symbols-without-interior left us with a puzzle. Shannon measured information and Chomsky ordered grammars, but meaning was absent from their theories. Rice went even further, showing that even for programs exact meaning is out of reach. Yet here we are, humans with imperfect minds, grasping meaning from the world around us and in many cases just from the words other people use. 
 
 The dense vectors of [](#q-symbols_without_interior-10) (@sec-orthogonal-catastrophe-why-symbolic) gave a glimpse of hope. When we used one-hot vectors, `dawn` was exactly as far from `dusk` as from the meaningless `xqzv`, and nothing learned about one told us anything about the other. However, when we moved to hand-written dense vectors the situation improved; vectors could be arranged to reflect the similarity of meaning between words. But how can we automatically assign these positions to vectors?
 
