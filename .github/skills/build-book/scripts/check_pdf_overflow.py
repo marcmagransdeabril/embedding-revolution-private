@@ -77,6 +77,19 @@ def overflows(log: Path):
         i += 1
 
 
+def missing_characters(log: Path):
+    """Yields (character, font) for every glyph that XeLaTeX/LuaLaTeX could not find in the font and left out of the PDF.
+
+    The log only says `Missing character: There is no X (U+....) in font ...`; the build goes on and the symbol is blank in the PDF
+    (for example a bold capital Sigma written `\\mathbf{\\Sigma}`, or a Greek letter typed in the text).
+    """
+    pattern = re.compile(r"^Missing character: There is no (.+?) \((U\+[0-9A-F]+)\) in font (.*?):")
+    for line in log.read_text(errors="replace").splitlines():
+        match = pattern.match(line)
+        if match:
+            yield match.group(1), match.group(2), match.group(3)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--log", type=Path, help="LaTeX log (default: the latest *.log of the project root)")
@@ -85,6 +98,15 @@ def main() -> int:
     parser.add_argument("--list-all", action="store_true", help="also list the overflows below the limit")
     args = parser.parse_args()
     log = args.log or find_log()
+
+    glyphs = list(missing_characters(log))
+    if glyphs:
+        counts = {}
+        for char, code, font in glyphs:
+            counts[(char, code, font)] = counts.get((char, code, font), 0) + 1
+        for (char, code, font), n in counts.items():
+            print(f"ERROR: {n}x missing glyph {char} ({code}) in font {font}: it is blank in the PDF", file=sys.stderr)
+        print("       Use \\boldsymbol{...} for a bold Greek letter in a formula, and $\\kappa$ for a Greek letter in the text.", file=sys.stderr)
 
     found = list(overflows(log))
     bad = [f for f in found if f[0] > args.max_pt]
@@ -100,6 +122,8 @@ def main() -> int:
         for page, gap in covered:
             print(f"ERROR: the Review Questions box on PDF page {page} starts {gap:.1f}pt below the text above it "
                   f"(at least {MIN_GAP_PT:g}pt expected): it covers the end of the box above", file=sys.stderr)
+    if glyphs and not (bad or covered):
+        return 1
     if bad or covered:
         if not bad:
             return 1

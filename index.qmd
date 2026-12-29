@@ -78,7 +78,7 @@ Throughout this book, we adopt standard mathematical notation:
 
 * **Scalars**: Lowercase italic letters ($x, y, \alpha, \lambda, \tau$).
 * **Vectors**: Lowercase bold letters ($\mathbf{x}, \mathbf{z}, \mathbf{v}, \boldsymbol{\mu}$). Vectors are column vectors in Euclidean space $\mathbb{R}^D$ unless specified otherwise. A row of a matrix is written as a column vector when it is used alone: $\mathbf{e}_w$ is the $w$-th row of the embedding matrix $\mathbf{E}$. The one-hot vector of the $j$-th symbol is $\mathbf{o}_j$, so the lookup of a table is $\mathbf{E}^\top \mathbf{o}_j = \mathbf{e}_j$.
-* **Matrices**: Uppercase bold letters ($\mathbf{W}, \mathbf{X}, \mathbf{\Sigma}, \mathbf{U}$).
+* **Matrices**: Uppercase bold letters ($\mathbf{W}, \mathbf{X}, \boldsymbol{\Sigma}, \mathbf{U}$).
 * **Manifolds & Sets**: Calligraphic letters ($\mathcal{M}, \mathcal{X}, \mathcal{S}, \mathbb{S}^{D-1}$). A vocabulary is $\mathcal{V}$, with $|\mathcal{V}|$ symbols.
 * **Dimensions**: $D$ is the dimension of the ambient space, of the data or of a space considered on its own (for a vocabulary, $D = |\mathcal{V}|$ for one-hot vectors). $d$ is the dimension of a learned or reduced representation (an embedding, a rank, a subspace), with $d \le D$, and $d_{\text{int}}$ is the intrinsic dimension of the data.
 * **Information**: $P$ and $Q$ are probability distributions, $H$ is entropy, $I$ is mutual information and $\mathrm{PMI}$ is pointwise mutual information. Logarithms are base 2 (bits), except where training uses $\ln$ (nats), which is stated.
