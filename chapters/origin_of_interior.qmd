@@ -42,7 +42,7 @@ But can we obtain the interior without counting? A count needs the whole text to
 *See* @sec-origin-neural.
 :::
 
-All these models represent a word by a vector, a point in space. It follows that nearness between points is symmetric: `king` is as near to `regent` as `regent` is to `king`, although `regent` covers `king` and not the reverse. A word with an extent could better represent such hierarchical and/or inclusion relations.
+All these models represent a word by a vector, a point in space. It follows that nearness between points is symmetric. `king` is as near to `regent` as `regent` is to `king`, although `regent`, in fact, covers `king` and not the reverse. A region of space could better represent such hierarchical and/or inclusion relations.
 
 ::: {.test #q-origin-4}
 **QUESTION. Can a region better represent the meaning of a word than a point in space?** What would a word with an extent, such as a region around a center, say that a point cannot? For example, `regent` could cover `king` and `queen`, while `king` and `queen` should not cover `regent`.
