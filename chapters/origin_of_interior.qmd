@@ -466,7 +466,7 @@ E_{\mathrm{KL}}(w, c) &= -D_{\mathrm{KL}}(\mathcal{N}'_c \,\|\, \mathcal{N}_w) \
 &= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{\sigma'^2_{ck}}{\sigma_{wk}^2} + \frac{(\mu_{wk} - \mu'_{ck})^2}{\sigma_{wk}^2} - 1 + \log \frac{\sigma_{wk}^2}{\sigma'^2_{ck}} \right],
 \end{aligned}
 $$
-which is high when the mass of the context lies where the word has mass. $D_{\mathrm{KL}}(\texttt{king} \,\|\, \texttt{regent})$ is small when `king` lies inside `regent`, and it differs from the divergence in the other direction, so `regent` can contain `king` and not the reverse. Since $\texttt{regent}$ appears next to every word that $\texttt{king}$ does, the model should find it cheaper to widen `regent` over the contexts than the other way round.
+which is high when the mass of the context lies where the word has mass. $D_{\mathrm{KL}}(\text{king} \,\|\, \text{regent})$ is small when `king` lies inside `regent`, and it differs from the divergence in the other direction, so `regent` can contain `king` and not the reverse. Since $\texttt{regent}$ appears next to every word that $\texttt{king}$ does, the model should find it cheaper to widen `regent` over the contexts than the other way round.
 
 The training is that of skip-gram with negative sampling, with a different loss. For each pair $(w, c)$ observed in the corpus, within one word of each other, we draw a noise context $c'$, and we ask the observed pair to have an energy higher than the noise pair by at least a margin $\delta$ (1 in our runs). The loss is the hinge,
 $$
