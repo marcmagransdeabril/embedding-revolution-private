@@ -472,6 +472,15 @@ local function Link(el)
   if #el.content == 0 then
     el.content = { pandoc.Str("Exercise\u{00A0}" .. chapter_num[stem] .. "." .. num) }
   end
+  -- Pandoc writes internal links as \hyperref[id]{..}, which needs a \label.
+  -- The targets here are \hypertarget, so emit \hyperlink instead.
+  if is_latex() and el.target:sub(1, 1) == "#" then
+    local out = pandoc.List({ pandoc.RawInline("latex",
+      "\\hyperlink{" .. el.target:sub(2) .. "}{") })
+    out:extend(el.content)
+    out:insert(pandoc.RawInline("latex", "}"))
+    return out
+  end
   return el
 end
 
