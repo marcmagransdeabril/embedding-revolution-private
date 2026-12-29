@@ -29,7 +29,7 @@ In this chapter, we follow five families of models, in the order in which they a
 Raw counts of co-occurrence mostly measure how common a word is. Can we use information-theoretic measures to focus on the surprisal of a word's company instead?
 
 ::: {.test #q-origin-2}
-**QUESTION. Does mutual information improve the representation of meaning in the space?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
+**QUESTION. Does mutual information improve the representation of meaning?** How should we count co-occurrence to capture meaningful company? How can we prevent the most common words like `the` or `and` from polluting the space? What effect do these choices have on the resulting vector space?
 
 *See* @sec-origin-ppmi-svd.
 :::
@@ -37,7 +37,7 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 But can we obtain the interior without counting? A count needs the whole text to be read before anything can be factored, its cost grows with the vocabulary, and its rare counts are noisy. A language model instead could read the words in order and predict the next one using a neural network.
 
 ::: {.test #q-origin-3}
-**QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a non-linear network reads `the dawn` and must guess the next word, do `dawn` and `dusk` end up with nearby coordinates because they are followed by similar words? 
+**QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a non-linear network reads `the dawn` and must guess the next word, does the space induced by the network better captures the relation between words?
 
 *See* @sec-origin-neural.
 :::
