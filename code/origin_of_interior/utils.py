@@ -47,9 +47,9 @@ the queen wears the crown
 the king rules the land
 the queen rules the land
 the king rules the land
-the regent wears the crown
-the regent rules the land
-the regent reigns over the land
+the sovereign wears the crown
+the sovereign rules the land
+the sovereign reigns over the land
 the xqzv jwk
 the jwk xqzv jwk
 the xqzv jwk jwk xqzv""".split("\n")

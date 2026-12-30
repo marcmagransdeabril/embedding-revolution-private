@@ -1,4 +1,4 @@
-"""A curved space, question 1: the toy corpus has a hierarchy. The company of `regent` contains that of `king` and `queen`, and a symmetric score cannot say so."""
+"""A curved space, question 1: the toy corpus has a hierarchy. The company of `sovereign` contains that of `king` and `queen`, and a symmetric score cannot say so."""
 import numpy as np
 
 from utils import TOY_CORPUS, cooccurrence, cosine, ppmi, truncated_svd
@@ -15,24 +15,24 @@ def included(a: str, b: str) -> float:
 
 
 e = truncated_svd(ppmi(counts), D)
-PAIRS = [("king", "regent"), ("queen", "regent"), ("king", "queen"), ("dawn", "regent"), ("xqzv", "regent")]
-for w in ("king", "queen", "regent", "dawn", "dusk", "xqzv"):
+PAIRS = [("king", "sovereign"), ("queen", "sovereign"), ("king", "queen"), ("dawn", "sovereign"), ("xqzv", "sovereign")]
+for w in ("king", "queen", "sovereign", "dawn", "dusk", "xqzv"):
     print(f"{w:7s} contexts {sorted(contexts[w])}")
 print(f"\n{'pair':16s}{'share of first in second':>26s}{'share of second in first':>26s}{'cosine (d = ' + str(D) + ')':>16s}")
 for a, b in PAIRS:
     print(f"{a + '-' + b:16s}{included(a, b):26.2f}{included(b, a):26.2f}{cosine(e[index[a]], e[index[b]]):16.2f}")
 
-# Contexts shared by every combination of king, queen and regent (tbl-hierarchy-overlap), and by the control word dawn.
+# Contexts shared by every combination of king, queen and sovereign (tbl-hierarchy-overlap), and by the control word dawn.
 print()
-for group in (("king",), ("queen",), ("regent",), ("king", "queen"), ("king", "regent"), ("queen", "regent"), ("king", "queen", "regent"),
-              ("dawn",), ("dawn", "regent"), ("dawn", "king"), ("dawn", "king", "regent")):
+for group in (("king",), ("queen",), ("sovereign",), ("king", "queen"), ("king", "sovereign"), ("queen", "sovereign"), ("king", "queen", "sovereign"),
+              ("dawn",), ("dawn", "sovereign"), ("dawn", "king"), ("dawn", "king", "sovereign")):
     shared = set.intersection(*(contexts[w] for w in group))
     print(f"{' & '.join(group):26s}{len(shared)}  {sorted(shared)}")
 
 # The rule of the text: all the contexts of the first word are contexts of the second, and not the reverse.
-assert included("king", "regent") == included("queen", "regent") == 1.0 and included("regent", "king") == 0.75
+assert included("king", "sovereign") == included("queen", "sovereign") == 1.0 and included("sovereign", "king") == 0.75
 assert included("king", "queen") == included("queen", "king") == 1.0
 for control in ("dawn", "dusk", "xqzv"):
-    assert included(control, "regent") == 0.5 and included("regent", control) == 0.25
+    assert included(control, "sovereign") == 0.5 and included("sovereign", control) == 0.25
 # The cosine is symmetric and cannot say which of the two words covers the other.
-assert cosine(e[index["king"]], e[index["regent"]]) == cosine(e[index["regent"]], e[index["king"]])
+assert cosine(e[index["king"]], e[index["sovereign"]]) == cosine(e[index["sovereign"]], e[index["king"]])

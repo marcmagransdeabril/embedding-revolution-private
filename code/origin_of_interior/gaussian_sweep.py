@@ -60,7 +60,7 @@ def stage_e():
     from utils import HIERARCHY_WORLD_LARGE, TOY_CORPUS
     cfgs = [Config("el", d=5, shared=False), Config("kl_in", d=5, shared=False), Config("kl_in", d=5, shared=False, pairs="fwd"), Config("el", d=2, batch=20)]
     worlds = [(f"large leaf{lr} gen{gr}", hierarchy_world_large(lr, gr)) for lr in [1, 3] for gr in [1, 3, 6]]
-    worlds += [("large div-control", diversity_control(HIERARCHY_WORLD_LARGE)), ("toy div-control", diversity_control(TOY_CORPUS, {"king", "queen", "regent"}))]
+    worlds += [("large div-control", diversity_control(HIERARCHY_WORLD_LARGE)), ("toy div-control", diversity_control(TOY_CORPUS, {"king", "queen", "sovereign"}))]
     for cfg in cfgs:
         for name, sents in worlds:
             c = cfg

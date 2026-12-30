@@ -9,7 +9,7 @@ from utils import HIERARCHY_TREE, HIERARCHY_WORLD_LARGE, TOY_CORPUS, bootstrap_i
 
 torch.set_num_threads(1)
 
-TOY_PAIRS = [("regent", m) for m in ["king", "queen"]]  # (general, member)
+TOY_PAIRS = [("sovereign", m) for m in ["king", "queen"]]  # (general, member)
 LARGE_PAIRS = ([("animal", g) for g in HIERARCHY_TREE["animal"]]
                + [("animal", m) for ms in HIERARCHY_TREE["animal"].values() for m in ms]
                + [(g, m) for g, ms in HIERARCHY_TREE["animal"].items() for m in ms])
@@ -179,7 +179,7 @@ if __name__ == "__main__":
     print("controls with separate context Gaussians: general sentences copied 6 times (leaves once); verbs of every noun drawn at random, no inclusion between nouns")
     print(line("large", separate, SEEDS, hierarchy_world_large(1, 6), "large leaf1 gen6"))
     print(line("large", separate, SEEDS, diversity_control(HIERARCHY_WORLD_LARGE), "large div-control"))
-    print(line("toy", separate, SEEDS, diversity_control(TOY_CORPUS, {"king", "queen", "regent"}), "toy div-control"))
+    print(line("toy", separate, SEEDS, diversity_control(TOY_CORPUS, {"king", "queen", "sovereign"}), "toy div-control"))
     # only what holds with margin: the first run does not reproduce, the separate-context variant widens the general words but also does so without any hierarchy
     _, _, _, gap, acc, *_ = run("toy", shared[0], SEEDS)
     assert (gap < 0).all(), "shared EL on the toy world: animal is narrower than its members"

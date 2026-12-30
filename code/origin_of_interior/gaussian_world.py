@@ -1,4 +1,4 @@
-"""A word as a distribution: Word2Gauss on the toy corpus, in which `regent` covers `king` and `queen` (initial run: the same Gaussian is the word and the context)."""
+"""A word as a distribution: Word2Gauss on the toy corpus, in which `sovereign` covers `king` and `queen` (initial run: the same Gaussian is the word and the context)."""
 import numpy as np
 import torch
 
@@ -49,7 +49,7 @@ def train(seed: int):
 
 
 if __name__ == "__main__":
-    words = ["regent", "king", "queen"]
+    words = ["sovereign", "king", "queen"]
     widths = {w: [] for w in words}
     kl_down, kl_up = {w: [] for w in words[1:]}, {w: [] for w in words[1:]}
     for seed in range(SEEDS):
@@ -57,14 +57,14 @@ if __name__ == "__main__":
         for w in words:
             widths[w].append(float(var[index[w]].mean()))
         for m in words[1:]:
-            a, b = index["regent"], index[m]
-            kl_down[m].append(float(kl(mu[b], var[b], mu[a], var[a])))  # KL(member || regent): small if the member lies inside regent
-            kl_up[m].append(float(kl(mu[a], var[a], mu[b], var[b])))    # KL(regent || member)
+            a, b = index["sovereign"], index[m]
+            kl_down[m].append(float(kl(mu[b], var[b], mu[a], var[a])))  # KL(member || sovereign): small if the member lies inside sovereign
+            kl_up[m].append(float(kl(mu[a], var[a], mu[b], var[b])))    # KL(sovereign || member)
     print(f"mean variance of a coordinate, over {SEEDS} seeds (mean [min, max])")
     for w in words:
         x = np.array(widths[w])
         print(f"  {w:7s} {x.mean():.2f} [{x.min():.2f}, {x.max():.2f}]")
-    print("KL divergences between a member and regent (mean [min, max])")
+    print("KL divergences between a member and sovereign (mean [min, max])")
     for m in words[1:]:
         d, u = np.array(kl_down[m]), np.array(kl_up[m])
-        print(f"  KL({m} || regent) = {d.mean():.2f} [{d.min():.2f}, {d.max():.2f}]   KL(regent || {m}) = {u.mean():.2f} [{u.min():.2f}, {u.max():.2f}]")
+        print(f"  KL({m} || sovereign) = {d.mean():.2f} [{d.min():.2f}, {d.max():.2f}]   KL(sovereign || {m}) = {u.mean():.2f} [{u.min():.2f}, {u.max():.2f}]")

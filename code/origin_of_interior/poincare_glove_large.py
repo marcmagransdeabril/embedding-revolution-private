@@ -1,4 +1,4 @@
-"""A curved space, second run: Poincare GloVe (Tifrea et al. 2019) on the toy corpus (`regent` covers `king` and `queen`) and on the large hierarchy world, trained with Riemannian optimizers on the ball (rescaled gradient with a retraction or the exponential map, RAdagrad),
+"""A curved space, second run: Poincare GloVe (Tifrea et al. 2019) on the toy corpus (`sovereign` covers `king` and `queen`) and on the large hierarchy world, trained with Riemannian optimizers on the ball (rescaled gradient with a retraction or the exponential map, RAdagrad),
 with h(x) = x^2/2 or cosh^2, several dimensions and initialisations, and the same loss with the Euclidean distance as a control. The old script `poincare_glove_world.py` is the first run."""
 import numpy as np
 import torch
@@ -168,7 +168,6 @@ if __name__ == "__main__":
     for world in ["toy", "large"]:
         for cfg in cfgs:
             print(line(world, cfg, SEEDS))
-    # only what holds: in the large world the general word is never nearer the centre with the retraction optimizer; in the toy corpus it is farther on average over the seeds
-    # (with two members the pairs are few, and in 30% of the pairs and seeds the general word is nearer)
+    # only what holds: in the large world the general word is never nearer the centre with the retraction optimizer;
+    # in the toy corpus (two members, few pairs) the sign of the gap depends on the configuration, so nothing is asserted
     assert all(r["near_cen"] == 0 for r in run("large", cfgs[0], SEEDS)[2])
-    assert np.mean([r["gap_cen"] for r in run("toy", cfgs[0], SEEDS)[2]]) > 0

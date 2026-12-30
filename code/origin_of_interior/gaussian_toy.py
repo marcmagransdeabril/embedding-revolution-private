@@ -1,4 +1,4 @@
-"""A word as a distribution, Word2Gauss on the toy corpus: the sixteen sentences of the sky, the court and the regent, whose contexts include those of the king and the queen (a hierarchy),
+"""A word as a distribution, Word2Gauss on the toy corpus: the sixteen sentences of the sky, the court and the sovereign, whose contexts include those of the king and the queen (a hierarchy),
 and the sky words and the nonsense words, which have none.
 
 Prints, for the corpus, the width of every word, its frequency and its number of distinct contexts, the Spearman correlation of the width with each of the two, and the two KL divergences
@@ -10,7 +10,7 @@ from utils import TOY_CORPUS, bootstrap_interval, cooccurrence
 
 SEEDS = 5
 CFG = Config("el", d=5, shared=False)
-PAIRS = [("regent", "king"), ("regent", "queen"), ("king", "queen"), ("dawn", "dusk"), ("regent", "dawn")]
+PAIRS = [("sovereign", "king"), ("sovereign", "queen"), ("king", "queen"), ("dawn", "dusk"), ("sovereign", "dawn")]
 
 
 def spearman(x, y):

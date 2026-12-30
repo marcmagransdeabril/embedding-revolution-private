@@ -17,7 +17,7 @@ from utils import ppmi
 D = 5
 FIGURE = Path("../../figures/origin_of_interior/prediction_toy_pmi.png")
 ORDER = ["dawn", "dusk", "breaks", "falls", "over", "hills", "sea",  # the sky
-         "king", "queen", "regent", "wears", "rules", "reigns", "crown", "land",  # the court
+         "king", "queen", "sovereign", "wears", "rules", "reigns", "crown", "land",  # the court
          "the", "xqzv", "jwk"]
 GROUP_ENDS = [7, 15, 16]  # the figure separates the sky, the court, `the` and the nonsense pair
 assert sorted(ORDER) == sorted(vocab)

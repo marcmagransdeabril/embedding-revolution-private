@@ -53,7 +53,7 @@ def train(seed: int, hyperbolic: bool) -> torch.Tensor:
 
 
 if __name__ == "__main__":
-    words = ["regent", "king", "queen"]
+    words = ["sovereign", "king", "queen"]
     for name, hyp in [("Poincare", True), ("Euclidean", False)]:
         norms = {w: [] for w in words}
         for seed in range(SEEDS):

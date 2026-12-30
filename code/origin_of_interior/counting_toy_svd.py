@@ -37,7 +37,7 @@ assert rows["PPMI"][4] < 0.4 and rows[4][4] > 0.99
 # Coordinates of fourteen words along the first seven patterns (columns of U Sigma), and singular values.
 u, s, _ = np.linalg.svd(pmi)
 coords = u * s
-WORDS = ["dawn", "dusk", "breaks", "falls", "over", "king", "queen", "regent", "wears", "rules", "reigns", "the", "xqzv", "jwk"]
+WORDS = ["dawn", "dusk", "breaks", "falls", "over", "king", "queen", "sovereign", "wears", "rules", "reigns", "the", "xqzv", "jwk"]
 print("\nword      " + "".join(f"{k:>7d}" for k in range(1, 8)))
 for w in WORDS:
     print(f"{w:10s}" + "".join(f"{c:7.2f}" for c in coords[index[w], :7]))
