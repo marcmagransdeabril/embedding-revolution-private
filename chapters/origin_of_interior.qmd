@@ -453,32 +453,25 @@ This asymmetrical picture, where a more general word covers a specific one, is t
 
 How could we represent and estimate these relationships beyond counting shared contexts? A natural candidate could represent words as regions with an extent, as in @fig-origin-hierarchy, and that is what Word2Gauss proposes [@vilnis2015word]. Each word $i$ has two parameters, a mean $\boldsymbol{\mu}_i \in \mathbb{R}^d$ that says where the word is, and a covariance $\boldsymbol{\Sigma}_i$ that says how spread out its company is, so that a general word should come out wide and a specific word narrow. In order to reduce the complexity of the model, we take $\boldsymbol{\Sigma}_i = \mathrm{diag}(\sigma_{i1}^2, \dots, \sigma_{id}^2)$, one variance for each coordinate, as in the paper, and we keep every variance between two bounds, $m \le \sigma_{ik}^2 \le M$, so that no Gaussian collapses to a point or spreads over the whole space. Each word has a second Gaussian $\mathcal{N}(\boldsymbol{\mu}'_j, \boldsymbol{\Sigma}'_j)$ for its role as a context, as the second table of skip-gram does [@mikolov2013distributed]. The parameters are the $4|\mathcal{V}|d$ numbers of the means and the variances of the two roles.
 
-Given the Gaussian representations of words and contexts, we need a way to compare them. An intial approach given that the Gaussians are normalized and are integrable, is to consider their overlap using the dot product between functions:
+Given the Gaussian representations of words and contexts, we need a way to compare them. An intial approach given that the Gaussians are normalized and are integrable, is to consider their overlap using the dot product between functions. The problem is that using the dot product as the interesection between the regions represented by Gaussians will let to a symetric difference measure.
+
+An alternative approach is to use the Kullback–Leibler divergence of the word from the context, which is inherently asymmetric and can capture the notion of inclusion more naturally:
 
 $$
 \begin{aligned}
-\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w) \cdot \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c) &= \log \int \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w)\, \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c)\, d\mathbf{x} \\
-&= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{(\mu_{wk} - \mu'_{ck})^2}{s_k} + \log s_k \right] + \text{const},
-\qquad s_k = \sigma_{wk}^2 + \sigma'^2_{ck},
+D_{\mathrm{KL}}(\mathcal{N}_w \,\|\, \mathcal{N}'_c)
+&= \int_{\mathbb{R}^d} \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w) \,\log \frac{\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w)}{\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c)} \, d\mathbf{x} \\
+&= \frac{1}{2} \sum_{k=1}^{d} \left[ \frac{\sigma_{wk}^2}{\sigma'^2_{ck}} + \frac{(\mu'_{ck} - \mu_{wk})^2}{\sigma'^2_{ck}} - 1 + \log \frac{\sigma'^2_{ck}}{\sigma_{wk}^2} \right],
 \end{aligned}
 $$
 
-Two scores, called energies, compare the Gaussian of a word $w$ with that of a context $c$. The symmetric one is the logarithm of the expected likelihood kernel, the overlap of the two densities,
-$$
-\begin{aligned}
-E_{\mathrm{EL}}(w, c) &= \log \int \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_w, \boldsymbol{\Sigma}_w)\, \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}'_c, \boldsymbol{\Sigma}'_c)\, d\mathbf{x} \\
-&= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{(\mu_{wk} - \mu'_{ck})^2}{s_k} + \log s_k \right] + \text{const},
-\qquad s_k = \sigma_{wk}^2 + \sigma'^2_{ck},
-\end{aligned}
-$$
-where the constant, $-\tfrac{d}{2}\log 2\pi$, does not depend on the parameters ([](#q-origin_of_interior-9) derives it). It is high when the means are close compared with the sum of the variances, and the term $\log s_k$ charges for width: two wide Gaussians overlap everywhere but with a low density. The asymmetric one is minus a Kullback–Leibler divergence,
-$$
-\begin{aligned}
-E_{\mathrm{KL}}(w, c) &= -D_{\mathrm{KL}}(\mathcal{N}'_c \,\|\, \mathcal{N}_w) \\
-&= -\frac{1}{2} \sum_{k=1}^{d} \left[ \frac{\sigma'^2_{ck}}{\sigma_{wk}^2} + \frac{(\mu_{wk} - \mu'_{ck})^2}{\sigma_{wk}^2} - 1 + \log \frac{\sigma_{wk}^2}{\sigma'^2_{ck}} \right],
-\end{aligned}
-$$
-which is high when the mass of the context lies where the word has mass. $D_{\mathrm{KL}}(\text{king} \,\|\, \text{sovereign})$ is small when `king` lies inside `sovereign`, and it differs from the divergence in the other direction, so `sovereign` can contain `king` and not the reverse. Since $\texttt{sovereign}$ appears next to every word that $\texttt{king}$ does, the model should find it cheaper to widen `sovereign` over the contexts than the other way round.
+To read the integral, draw a point $\mathbf{x}$ from the word Gaussian $\mathcal{N}_w$ and look at the ratio of the two densities at that point. If the context Gaussian $\mathcal{N}'_c$ gives $\mathbf{x}$ about as much density as the word does, the ratio is close to 1 and its logarithm close to 0. If the context gives it much less density, the logarithm is large. The divergence is the average of this log ratio over the points drawn from the word, so it is $0$ when the two Gaussians are the same and grows as the word puts mass where the context has almost none. It is the cross-entropy of the context as a model of the word, $-\mathbb{E}_{\mathbf{x}\sim\mathcal{N}_w}[\log \mathcal{N}'_c(\mathbf{x})]$, minus the entropy of the word, $H(\mathcal{N}_w)$, which does not depend on the context. As with the loss of the NNLM, a low divergence means that the context is a good predictive model of the word.
+
+For example, a narrow word inside a wide context will have a low KL divergence, because most points drawn from the word fall where the context has density.
+
+Points where the context has density but the word has none are never drawn, so they cost nothing. In the closed form, the first term grows when the word is more spread out than the context, the second when the centers are far apart relative to the width of the context, and the logarithm adjusts the balance between the two widths.
+
+This explains the asymmetry. A narrow word inside a wide context costs little, because every point drawn from the word falls where the context has density. A wide word over a narrow context costs a lot, because most points drawn from the word fall in the tails of the context. In short, $D_{\mathrm{KL}}(\mathcal{N}_w \,\|\, \mathcal{N}'_c)$ is low when the context covers the word. With the two words of our example, $D_{\mathrm{KL}}(\text{king} \,\|\, \text{sovereign})$ is small when `king` lies inside `sovereign`, and $D_{\mathrm{KL}}(\text{sovereign} \,\|\, \text{king})$ is large, so `sovereign` can contain `king` and not the reverse. Since `sovereign` appears next to every word that `king` does, the model should find it cheaper to widen `sovereign` over the contexts than to narrow it.
 
 The training follows skip-gram with negative sampling [@mikolov2013distributed], with a different loss. For each pair $(w, c)$ observed in the corpus, within one word of each other, we draw a noise context $c'$, and we ask the observed pair to have an energy higher than the noise pair by at least a margin $\delta$ (1 in our runs). The loss is the hinge,
 $$
