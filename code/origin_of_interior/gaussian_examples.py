@@ -13,7 +13,7 @@ from matplotlib.patches import Ellipse
 
 # (title, mean of W, variance of W, mean of C, variance of C); the variance is the same on both coordinates
 CASES = [
-    ("A. Narrow word inside a wide context", (4.3, 3.2), 0.25, (4.0, 3.0), 4.0),
+    ("A. Narrow word inside a wide context", (4.3, 3.2), 0.1936, (4.0, 3.0), 14.2884),
     ("B. Narrow word outside a wide context", (8.5, 2.0), 0.25, (4.0, 3.0), 4.0),
     ("C. Similar Gaussians, close", (4.8, 3.4), 1.0, (4.0, 3.0), 1.0),
     ("D. Similar Gaussians, far apart", (-1.0, 5.0), 1.0, (4.0, 3.0), 1.0),
@@ -72,8 +72,8 @@ def main() -> None:
             ax.set_title(text, fontsize=7)
     for ax in axes.ravel():
         ax.set_aspect("equal")
-        ax.set_xlim(-3, 11)
-        ax.set_ylim(-2.5, 7.5)
+        ax.set_xlim(-5, 13)
+        ax.set_ylim(-5.5, 11.5)
         ax.tick_params(labelsize=5)
     axes[0, 0].plot([], [], color="tab:orange", lw=3, alpha=0.5, label="word W")
     axes[0, 0].plot([], [], color="tab:blue", lw=3, alpha=0.5, label="context C")
