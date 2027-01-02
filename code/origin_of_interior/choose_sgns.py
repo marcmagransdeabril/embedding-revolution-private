@@ -11,7 +11,7 @@ from utils import TOY_CORPUS, bootstrap_interval, cooccurrence, cosine
 
 PAIRS = [("dawn", "dusk"), ("king", "queen"), ("dawn", "king"), ("dawn", "xqzv"), ("breaks", "falls"), ("the", "dawn"), ("the", "xqzv")]
 REL, UNREL = [0, 1, 4], [2, 3, 5, 6]
-D_GRID, K_GRID, SEEDS, STEPS = [2, 3, 4, 5, 6, 8, 10, 12, 16], [1, 2, 5, 10], range(5), 30_000
+D_GRID, K_GRID, SEEDS, STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16], [1, 2, 5, 10], range(5), 30_000
 
 vocab, counts = cooccurrence([line.split() for line in TOY_CORPUS], window=1)
 index = {w: i for i, w in enumerate(vocab)}
@@ -54,7 +54,8 @@ if __name__ == "__main__":
         row = [np.mean([score(res[(d, k, s)]) for s in SEEDS]) for k in K_GRID]
         print(d, " ".join(f"{x:6.3f}" for x in row))
         for k, x in zip(K_GRID, row):
-            if best is None or x > best[0]:
+            # d = 1 is in the table but not in the choice: every cosine of 1-D vectors is +1 or -1, so it wins by the signs alone.
+            if d >= 2 and (best is None or x > best[0]):
                 best = (x, d, k)
     _, d, k = best
     np.save("/tmp/sgns_sweep.npy", np.array([[[res[(dd, kk, s)] for s in SEEDS] for kk in K_GRID] for dd in D_GRID]))
