@@ -357,8 +357,11 @@ We train the network on the sixteen sentences of the toy corpus with five seeds,
 
 Although more computationally friendly, the NNLM does not always improve the representational quality of the embeddings. The comparation with the previous results are mixed and not always an improvement. Is there any way to improve the representational quality of the embedding spaces? The next two sections will explore two additional potential improvement paths.
 
+
 ::: {.test-answer #a-origin-3}
 **ANSWER QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** Computational efficiency, yes. The network learns from a stream of words by small updates and needs no table of counts and no SVD. Its cost per prediction grows linearly with the vocabulary, and its weights grow linearly with the length of the context, where a table of contexts grows as $|\mathcal{V}|^{n-1}$. However, the gain in representational power in this toy corpus is partial. `dawn` and `dusk` end up only somewhat near each other (0.37 at its best $d = 3$, with a wide interval), where the SVD of the PPMI matrix puts them at 0.995. A linear network with the same table does worse on held-out text than the NNLM, 3.74 against 3.28 bits per token with intervals that do not overlap ([](#q-origin_of_interior-7)), so in this corpus the non-linearity helps prediction, although a network that ignores the order of the context does better still (2.93). 
+
+The softmax has a price. Its normalization, $\log_2 \sum_{v \in \mathcal{V}} e^{p_{2,v}}$, sums over every word of the vocabulary, so each prediction and each gradient step touches all $|\mathcal{V}|$ rows of $\mathbf{W}_2$. Contrastive objectives, such as InfoNCE, avoid the full sum by normalizing over a few sampled candidates (@sec-ch-meaning-across-senses).
 :::
 
 ::: {.questions}
