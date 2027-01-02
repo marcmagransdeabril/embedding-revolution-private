@@ -16,9 +16,9 @@ Ideally, the positions would be learned from existing books and corpora, with no
 
 The intuition is that birds of a feather flock together. Take `dawn` and `dusk`. Both show up near words like `sky`, `light`, `horizon` and `colors`, while `xqzv` shows up near nothing in particular. A reader who had never seen `dusk` could still guess it is close to `dawn` just from the sentences it appears in. Words in similar contexts tend to have similar meanings [@harris1954distributional], or as Firth put it, a word is known by the company it keeps [@firth1957synopsis]. This is the distributional hypothesis.
 
-Company is something a machine can count in a large body of text, so the idea needs no human annotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted. What comes out can be a point, or a region of space, in a flat space or in a curved one. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
+Company is something a machine can count in a large body of text, so the idea needs no human annotator. The company of a word can be the documents it appears in or the few words around it. It can be counted or predicted, and what comes out is one vector per word, a point in a flat space. Each choice is an answer to where an interior comes from, and each answer assumes something about what a word is.
 
-In this chapter, we follow five families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest:
+In this chapter, we follow four families of models, in the order in which they answer what the previous one could not. The first question is the oldest and the simplest:
 
 ::: {.test #q-origin-1}
 **QUESTION. Can counting co-occurrence in documents give a word an interior?** If we count the number of times a word appears in each document, can we use the information to keep alike words together (e.g., `dawn` and `dusk`)?
@@ -34,28 +34,20 @@ Raw counts of co-occurrence mostly measure how common a word is. Can we use info
 *See* @sec-origin-ppmi-svd.
 :::
 
-But can we obtain the interior without counting? A count needs the whole text to be read before anything can be factored, its cost grows with the vocabulary, and its rare counts are noisy. A language model instead could read the words in order and predict the next one using a neural network.
+But counting has a cost. A count needs the whole text to be read before anything can be factored, the matrix grows with the square of the vocabulary and its SVD with the cube, and new text means counting again. A model could instead read the pairs of words one at a time, as a stream, and be trained to tell the real pairs from invented ones.
 
-::: {.test #q-origin-3}
+::: {.test #q-origin-sgns}
+**QUESTION. Can a model learn the counts instead of storing them?** If we train vectors to tell a real pair of neighbors from a few random pairs, a pair at a time and with no table of counts, do we end with the matrix that we factorized?
+
+*See* @sec-origin-sgns.
+:::
+
+This model still treats the company of a word as a bag: it sees which words are near, and not the order in which they come. A language model instead could read the words in order and predict the next one using a neural network.
+
+::: {.test #q-origin-neural}
 **QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** If a non-linear network reads `the dawn` and must guess the next word, does the space induced by the network better capture the relation between words?
 
 *See* @sec-origin-neural.
-:::
-
-All these models represent a word by a vector, a point in space. It follows that nearness between points is symmetric. `king` is as near to `sovereign` as `sovereign` is to `king`, although `sovereign`, in fact, covers `king` and not the reverse. A region of space could better represent such hierarchical and/or inclusion relations.
-
-::: {.test #q-origin-4}
-**QUESTION. Can a region better represent the meaning of a word than a point in space?** What would a word with an extent, such as a region around a center, say that a point cannot? For example, `sovereign` could cover `king` and `queen`, while `king` and `queen` should not cover `sovereign`.
-
-*See* @sec-origin-gaussian.
-:::
-
-Until now, we used a Euclidean (flat) space for our word vectors. However, hierarchies are trees, and a flat space cannot perfectly represent the distances in a tree that grows exponentially. Can we improve the representation by using a curved space? 
-
-::: {.test #q-origin-5}
-**QUESTION. Can a curved space hold a hierarchy better than a flat space?** For example, `king` and `queen` are instances of `sovereign`, and each one is a step away from `sovereign`, but two steps away from the other following the hierarchy. Can points in a flat space reproduce these distances exactly when `sovereign` has two instances, three or many more, and does a curved space do better?
-
-*See* @sec-origin-hyperbolic.
 :::
 
 Put simply, *Can the interior of a symbol be known from its company?*
@@ -220,7 +212,7 @@ Fortunately, the SVD of the previous section does not care what the matrix count
 
 Compared with the results of the previous section (@tbl-lsa), the SVD of the PPMI matrix improves where the counts failed. At $d = 4$, `king` and `queen` rise from 0.88 to 1.000 and `the` and `dawn` fall from 0.57 to −0.086, while `dawn` stays away from `king` (−0.048). `dawn` and `dusk` (0.99 to 0.995) and `breaks` and `falls` (0.99 to 0.997) were already together at this rank in the SVD of the counts and stay together. However, two things still do not work well. The first is that the rank-$d$ truncation can leave a word with a zero, or almost zero, vector, like `xqzv` for $d \le 4$. Its cosine with any other word is then undefined or, with rounding errors of $10^{-16}$, a random number, so the cosine is unstable for the words that the patterns do not describe. The second is $d$ itself. The cosine of `dawn` and `dusk` falls from 0.995 at $d = 4$ to −0.013 at $d = 8$, and nothing in the data says which is right, so $d$ is again a hyperparameter, chosen by how the embeddings perform on data they were not fitted to ([](#q-origin_of_interior-4) asks you to read the patterns and to choose $d$). Finally, as we will see in @sec-origin-gaussian, the cosine distance is symmetric, making the distance from `sovereign` to `king` the same as its reverse, and therefore, incapable of representing an inclusion or entailedness relation.
 
-Two well-known models work on the same kind of matrix with other algorithms but are not described in this chapter: Skip-gram with negative sampling (SGNS) [@mikolov2013distributed], and Global Vectors (GloVe) [@pennington2014glove]. SGNS implicitly factorizes a shifted PMI matrix [@levy2014neural], and the SVD of the PPMI matrix gives results comparable to those of SGNS on word similarity tasks [@levy2014neural; @levy2015improving]. Although interesting, we leave these models out of this chapter because they do not change the overall result: 
+Two well-known models work on the same kind of matrix with other algorithms. Skip-gram with negative sampling (SGNS) [@mikolov2013distributed] is the subject of @sec-origin-sgns, where it turns out to factorize a shifted PMI matrix [@levy2014neural], and the SVD of the PPMI matrix gives results comparable to those of SGNS on word similarity tasks [@levy2014neural; @levy2015improving]. Global Vectors (GloVe) [@pennington2014glove] fits the logarithm of the counts directly, and is described in @sec-zoo-glove.
 
 ::: {.test-answer #a-origin-2}
 **ANSWER QUESTION. Does mutual information improve the representation of meaning in the space?** Yes, mutual information with SVD improves the extraction of an embedding space out of the co-occurrence of words. There seems to be still room for improvement, certainly enlarging the text corpus, but as we will see in the next section, also by using algorithms more suited for incremental update and better scalability as the text corpus grows to avoid the quadratic cost of the SVD. 
@@ -309,6 +301,58 @@ Two well-known models work on the same kind of matrix with other algorithms but 
 
 
 
+## Learning the Counts: Skip-Gram With Negative Sampling {#sec-origin-sgns .idea}
+
+The SVD of the PPMI matrix needs the whole matrix in memory, and a new text means counting and factorizing again. Can the same pairs of words be used one at a time, as a stream, and still end at the same place? Mikolov and colleagues proposed to train the vectors to tell real pairs from invented ones [@mikolov2013distributed]. Their skip-gram model takes each word $w$ of the text with each word $c$ within the window, so it reads the same pairs that fill the matrix $\mathbf{C}$, and gives each word two vectors: $\mathbf{e}_w$ when it is the center and $\mathbf{v}_c$ when it is a context. The score of a pair is the dot product $s_{wc} = \langle \mathbf{e}_w, \mathbf{v}_c\rangle$.
+
+A softmax over the vocabulary would turn these scores into the probability $P(c \mid w)$, but the normalization sums over all $|\mathcal{V}|$ words, for every pair of the text. Noise-contrastive estimation (NCE) avoids the sum by a change of question [@gutmann2010noise]. We give the model a real pair $(w, c)$ together with $k$ noise contexts $c'_1, \dots, c'_k$ drawn from a distribution $P_n$ that we can sample, and ask which of the $k+1$ candidates is the real one. Choosing one candidate at random, the real one has probability $1/(k+1)$ and is distributed as $P(c \mid w)$, and a noise one has probability $k/(k+1)$ and is distributed as $P_n(c)$. By Bayes' rule the probability that a candidate $c$ is real is
+
+$$
+P(\text{real} \mid w, c) = \frac{P(c \mid w)}{P(c \mid w) + k\,P_n(c)}.
+$$
+
+Replace $P(c \mid w)$ by the unnormalized model $e^{s_{wc}}$, which costs one dot product, and divide the numerator and the denominator by $e^{s_{wc}}$:
+
+$$
+P(\text{real} \mid w, c) = \sigma\bigl(s_{wc} - \ln(k\,P_n(c))\bigr), \qquad \sigma(t) = \frac{1}{1 + e^{-t}}.
+$$
+
+The sum over the vocabulary is gone, since a candidate is judged against its own noise probability and not against all the other words. Maximizing the probability that the model gives to the labels, the real one as 1 and each noise pair as 0, is minimizing its negative logarithm. Using $1 - \sigma(t) = \sigma(-t)$, the loss of a pair is
+
+$$
+\ell_{w,c} = -\ln \sigma\bigl(s_{wc} - \ln(k\,P_n(c))\bigr) - \sum_{i=1}^{k} \ln \sigma\bigl(-s_{wc'_i} + \ln(k\,P_n(c'_i))\bigr).
+$$
+
+NCE has a minimizer with $s_{wc} = \ln P(c \mid w)$: it learns the language model, and the correction $\ln(k\,P_n(c))$ is what makes the scores self-normalized [@gutmann2010noise]. Mikolov's negative sampling drops the correction. In their words, NCE needs both samples and the numerical probabilities of the noise distribution, and it maximizes the log probability of the softmax, a property that the skip-gram model does not need, since it only wants good vectors [@mikolov2013distributed]. What remains is
+
+$$
+\ell_{w,c} = -\ln \sigma(s_{wc}) - \sum_{i=1}^{k} \ln \sigma(-s_{wc'_i}),
+$$
+
+a logistic regression of real pairs against noise pairs, which touches $k+1$ vectors $\mathbf{v}$ and one vector $\mathbf{e}_w$ whatever the size of the vocabulary. This is skip-gram with negative sampling (SGNS). The noise of Mikolov is the distribution of the words raised to the power $3/4$, and not the distribution itself, because it worked better [@mikolov2013distributed].
+
+What does SGNS learn if it is not a probability? The loss can be studied for all the pairs at once. Each pair $(w, c)$ appears $C_{wc}$ times as real, and as noise it appears on average $k\,C_w\,P_n(c)$ times, where $C_w$ is the sum of the row of $\mathbf{C}$. The expected loss of the pair is then
+
+$$
+-C_{wc} \ln \sigma(s_{wc}) - k\,C_w\,P_n(c) \ln \sigma(-s_{wc}),
+$$
+
+whose minimum over $s_{wc}$ is where the probability $\sigma(s_{wc})$ equals the share of real pairs among the real and the noise ones, $C_{wc} / (C_{wc} + k\,C_w\,P_n(c))$. Solving for the score,
+
+$$
+s^*_{wc} = \ln \frac{C_{wc}}{k\,C_w\,P_n(c)} = \mathrm{PMI}(w, c) - \ln k,
+$$
+
+when $P_n$ is the distribution of the contexts and the PMI is in nats. The score of a pair that is never seen goes to $-\infty$. SGNS implicitly factorizes the PMI matrix shifted by the constant $\ln k$ [@levy2014neural], the matrix of the previous section, with two differences. It finds two matrices $\mathbf{E}$ and $\mathbf{V}$ such that $\mathbf{E}\mathbf{V}^\top$ approaches $\mathrm{PMI} - \ln k$ by descent, a few pairs at a time, and the error of each cell is weighted by how often the pair occurs, while the SVD weights all the cells alike. The power $3/4$ of Mikolov changes the noise distribution and so the shift, which is no longer exactly the PMI. With a stream of text, the vectors are updated as pairs arrive, and new text does not require counting again.
+
+We check it on the toy corpus (script `prediction_toy_sgns.py`). Instead of drawing pairs we minimize the expected loss of all pairs, with $k = 2$, $P_n$ the distribution of the contexts, $d = 5$ and five seeds, so the only randomness is the initialization. The loss reaches the same value in all the seeds, 1.1680 nats per pair. The scores reach the prediction: for `dawn` and `breaks` the score is 1.72 (1.71 in one seed) against a shifted PMI of 1.72, and for `dawn` and `the` it is −0.23 against −0.23, in all the seeds. The pair `dawn`–`king`, which never occurs, is pushed to between −17 and −33, the way that PPMI clips it to zero but without a bound. What the seeds do not agree on is the vectors. The cosine of `dawn` and `dusk` is 0.48, 0.58, 0.60, 0.62 and 0.68, against 0.99 for the SVD of the PPMI matrix with the same $d$, and that of `king` and `queen` is between 0.97 and 0.99. The reason is that the loss depends on the vectors only through the scores $\mathbf{E}\mathbf{V}^\top$. If $\mathbf{E}$ is replaced by $\mathbf{E}\mathbf{A}$ and $\mathbf{V}$ by $\mathbf{V}\mathbf{A}^{-\top}$ for any invertible $\mathbf{A}$, every score and the loss stay the same, and the cosines between the rows of $\mathbf{E}$ do not. With $\mathbf{A} = \mathrm{diag}(1, 2, 3, 4, 5)$ on the last seed, the loss is unchanged at 1.1680 while the cosine of `dawn` and `dusk` goes from 0.62 to −0.04, and that of `king` and `queen` from 0.97 to 0.96. The data fix the scores and not the vectors, and the SVD, which orders the patterns by the size of their singular value, fixes the basis in a way that SGNS does not.
+
+SGNS is thus a way of computing the shifted PMI matrix that uses little memory and reads the text in order of arrival, but it does not look at the order of the words inside the window, since the pair $(w, c)$ is the same whatever the words between them. GloVe takes the other road, fitting the logarithm of the counts directly [@pennington2014glove], and is described in @sec-zoo-glove. The contrast that NCE introduced, a real candidate against sampled ones, reappears with a softmax over the candidates as InfoNCE in @sec-ch-meaning-across-senses. What does not appear yet is any use of the order of the words, which is the subject of the next section.
+
+::: {.test-answer #a-origin-sgns}
+**ANSWER QUESTION. Can a model learn the counts instead of storing them?** In this toy corpus, yes. Skip-gram with negative sampling replaces the sum over the vocabulary by $k$ sampled noise contexts, and its scores reach the PMI shifted by $\ln k$ (1.72 and −0.23 for the two pairs that we checked, in five seeds), so it finds the matrix that the SVD of the previous section factorized, a few pairs at a time. The vectors themselves are not fixed by the loss, and the cosine of `dawn` and `dusk` changes with the seed and with any invertible change of basis that leaves the scores alone. The window is still a bag of words.
+:::
+
 ## Learning by Predicting: Neural Language Models {#sec-origin-neural .provisional}
 
 We have reached the limits with counting co-occurrence and mutual information. First, the storage and computing costs of the counting-based algorithms grow with the square and the cube of the vocabulary, respectively. The matrix has $|\mathcal{V}|^2$ entries and its SVD requires the computing of some inverses. Second, nothing can be computed before the whole text has been processed, and if additional text arrives the counts and the factorization must be redone. Third, although very common words like `the` are handled well, rare counts give a false signal. A pair seen once has a tiny probability and an inflated PMI (see [](#q-origin_of_interior-5)). Fourth and last, we have been simplifying the problem by using Markov chains of order one $P(w_t \mid w_{t-1})$. If we want to use more context the counts must be indexed by the sequence of the words before, and both the number of contexts and the text needed to see each of them often enough grow exponentially with the length of the context. This is the curse of dimensionality: the sentence on which the model is tested is likely to differ from all those seen in training, so most of the contexts it meets have never been counted. It creates both a data, storage, and computation bottleneck when increasing the context size to make the model more expressive. 
@@ -358,7 +402,7 @@ We train the network on the sixteen sentences of the toy corpus with five seeds,
 Although more computationally friendly, the NNLM does not always improve the representational quality of the embeddings. The comparation with the previous results are mixed and not always an improvement. Is there any way to improve the representational quality of the embedding spaces? The next two sections will explore two additional potential improvement paths.
 
 
-::: {.test-answer #a-origin-3}
+::: {.test-answer #a-origin-neural}
 **ANSWER QUESTION. Can non-linear prediction improve both computational efficiency and representational power?** Computational efficiency, yes. The network learns from a stream of words by small updates and needs no table of counts and no SVD. Its cost per prediction grows linearly with the vocabulary, and its weights grow linearly with the length of the context, where a table of contexts grows as $|\mathcal{V}|^{n-1}$. However, the gain in representational power in this toy corpus is partial. `dawn` and `dusk` end up only somewhat near each other (0.37 at its best $d = 3$, with a wide interval), where the SVD of the PPMI matrix puts them at 0.995. A linear network with the same table does worse on held-out text than the NNLM, 3.74 against 3.28 bits per token with intervals that do not overlap ([](#q-origin_of_interior-7)), so in this corpus the non-linearity helps prediction, although a network that ignores the order of the context does better still (2.93). 
 
 The softmax has a price. Its normalization, $\log_2 \sum_{v \in \mathcal{V}} e^{p_{2,v}}$, sums over every word of the vocabulary, so each prediction and each gradient step touches all $|\mathcal{V}|$ rows of $\mathbf{W}_2$. Contrastive objectives, such as InfoNCE, avoid the full sum by normalizing over a few sampled candidates (@sec-ch-meaning-across-senses).
